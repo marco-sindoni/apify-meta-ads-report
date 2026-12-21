@@ -8,9 +8,9 @@
 - [x] T004 `scripts/launch.ts`
 - [x] T005 [US1] Logo 512×512
 - [x] T006 [US2] `setup`: prezzi, memoria, esempio di input, testi, pianificazione della pulizia
-- [ ] T007 [US1] Run con l'input precompilato sulla build di `main`
+- [x] T007 [US1] Run con l'input precompilato sulla build di `main`
 - [x] T008 [US3] Prova dei task (`test-tasks`)
-- [ ] T009 [US1] Pubblicazione
-- [ ] T010 [US3] 7 task pubblici
+- [x] T009 [US1] Pubblicazione
+- [x] T010 [US3] 7 task pubblici
 - [x] T011 `docs/lancio.md`, `docs/requisiti.md`, registro spese, PR e merge
-- [ ] T012 [US4] Pagina con le spunte per i passi manuali
+- [x] T012 [US4] Pagina con le spunte per i passi manuali
