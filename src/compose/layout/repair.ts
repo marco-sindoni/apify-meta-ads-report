@@ -3,7 +3,7 @@ import type { ResultStore } from '../../modules/store.js';
 import { reportLocale } from '../../render/format.js';
 import { DATA_TOOL } from '../config.js';
 import type { RepairKind } from '../types.js';
-import { standardColumnLabel, standardModuleTitle } from './fallback.js';
+import { standardColumnLabel, standardMetricLabel, standardModuleTitle } from './fallback.js';
 import { availableFields } from './fields.js';
 import { matchPlaceholder, numbersInText } from './numbers-in-text.js';
 import { DIGIT, extractPlaceholders, stripPlaceholders } from './placeholders.js';
@@ -252,6 +252,18 @@ function dropElement(program: string, view: ProgramView, call: Call): Edit[] | u
     return statement ? dropStatement(program, view, statement.id) : undefined;
 }
 
+/** The card and metric key when `label` is the text of a card that holds only it and one figure. */
+function statOf(view: ProgramView, label: Call): { card: Call; key: string } | undefined {
+    const card = view.calls[label.parent];
+    if (card?.name !== 'Card') return undefined;
+    const children = view.calls.filter((c) => c.parent === label.parent);
+    const other = children.find((c) => c !== label);
+    if (children.length !== 2 || other?.name !== 'TextContent') return undefined;
+    const texts = view.strings.filter((x) => view.calls[x.call] === other && x.arg === 0);
+    const key = /^\{\{([^{}]+\.metrics\.[^{}.]+)\}\}$/.exec(texts[0]?.value ?? '')?.[1];
+    return key ? { card, key } : undefined;
+}
+
 /**
  * digits-to-placeholder, text-dropped, standard-title (FR-006), and the same drops and standard texts for texts
  * written in another language than the report (wrong-language; never translated by us, never kept).
@@ -295,6 +307,24 @@ function repairDigits(s: Session, ctx: RepairContext): void {
             edits.push({ start: str.start, end: str.end, text: '""' });
             s.repairs.push({ kind: 'text-dropped', place: place! });
             continue;
+        }
+        const stat = place === 'TextContent.text' ? statOf(view, call) : undefined;
+        if (stat) {
+            // The label of a figure: without it the figure would stand alone. Standard label, or no figure at all.
+            const [runId, metric] = [stat.key.split('.')[0]!, stat.key.split('.')[2]!];
+            const module = ctx.store.hasRun(runId) ? ctx.store.composerPackage(runId).module : undefined;
+            const label = module && standardMetricLabel(module, metric, ctx.language, ctx.catalog);
+            if (label && !DIGIT.test(label) && !foreignLanguage(label, ctx.language)) {
+                edits.push({ start: str.start, end: str.end, text: quote(label) });
+                s.repairs.push({ kind: 'standard-title', place: place! });
+                continue;
+            }
+            const drop = dropElement(s.program, view, stat.card);
+            if (drop) {
+                edits.push(...drop);
+                s.repairs.push({ kind: 'text-dropped', place: place! });
+                continue;
+            }
         }
         if (DROPPABLE_ELEMENTS.has(call.name)) {
             const drop = dropElement(s.program, view, call);

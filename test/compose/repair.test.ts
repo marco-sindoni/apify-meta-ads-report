@@ -51,6 +51,20 @@ describe('repairLayout (spec 012, US1, contracts/layout-repair.md)', () => {
         expect(r.ok).toBe(true);
     });
 
+    it('standard-title: the label of a figure is never dropped alone', () => {
+        const program = (metric: string) =>
+            `root = Stack([k, t])\nk = Stack([Card([TextContent("Da oltre 987654 giorni", "small"), TextContent("{{longevity.metrics.${metric}}}", "large-heavy")]), Card([TextContent("Annunci", "small"), TextContent("{{longevity.metrics.activeAds}}", "large-heavy")])], "row")\n${PAGES}\n${TABLE}`;
+        const known = repair(program('over90Share'));
+        expect(known.program).toContain('TextContent("In corso da oltre un trimestre", "small")');
+        expect(known.kinds).toEqual(['standard-title']);
+        expect(known.ok).toBe(true);
+        // No standard label in Italian: the figure goes with its label.
+        const unknown = repair(program('medianActiveDays'));
+        expect(unknown.program).not.toContain('medianActiveDays');
+        expect(unknown.kinds).toEqual(['text-dropped']);
+        expect(unknown.ok).toBe(true);
+    });
+
     it('text-dropped: an optional subtitle with digits is emptied', () => {
         const program = `root = Stack([h, t])\nh = CardHeader("Pagine", "Dati del 2026")\n${PAGES}\n${TABLE}`;
         const r = repair(program);

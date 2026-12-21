@@ -14,7 +14,12 @@ describe('context of the layout step', () => {
             collectedAt: COLLECTED_AT,
         });
         if (outcome.status !== 'ok') throw new Error(outcome.message);
-        const run = { runId: 'longevity', module: 'longevity', source: 'llm', params: { minDays: 0, topK: 10 } } as const;
+        const run = {
+            runId: 'longevity',
+            module: 'longevity',
+            source: 'llm',
+            params: { minDays: 0, topK: 10 },
+        } as const;
         return buildLayoutContext('en', [run], store, catalog);
     };
 

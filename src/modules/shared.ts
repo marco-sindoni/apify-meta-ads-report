@@ -64,7 +64,7 @@ export const repeatsNote = (repeats: number): Note[] =>
         : [
               {
                   code: 'repeated-texts',
-                  message: `Ads left out of the list because they repeat the text of another ad of the same advertiser: ${repeats}. The versions column counts them.`,
+                  message: `Ads left out of the list because they repeat the text of another ad of the same advertiser: ${repeats}.`,
                   values: { count: repeats },
               },
           ];

@@ -37,6 +37,24 @@ export function standardColumnLabel(column: string, language: string): string | 
     return t.texts.columns[column] ?? (t.english ? humanize(column) : undefined);
 }
 
+/** Standard label of a metric in the report language, or undefined. */
+export function standardMetricLabel(
+    module: ModuleId,
+    metric: string,
+    language: string,
+    catalog: Catalog,
+): string | undefined {
+    const t = standardTextsFor(language);
+    if (!t) return undefined;
+    const declared = catalog.declaration(module).headline?.find((h) => h.metric === metric)?.label;
+    return (
+        t.texts.modules?.[module]?.headline[metric] ??
+        (t.english ? declared : undefined) ??
+        t.texts.columns[metric] ??
+        (t.english && !/\d/.test(metric) ? humanize(metric) : undefined)
+    );
+}
+
 /** "reviewsCount" → "Reviews count", "byGap" → "By gap". */
 export function humanize(name: string): string {
     const words = name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();

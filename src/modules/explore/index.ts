@@ -9,6 +9,8 @@ import {
     UntrustedSchema,
     byAdvertisers,
     median,
+    mergeRepeats,
+    repeatsNote,
     share,
     untrusted,
 } from '../shared.js';
@@ -183,7 +185,10 @@ export function runExplore(all: readonly Ad[], params: ExploreParams, ctx: Modul
     const groups = (grouping?.rows ?? [])
         .slice(0, MAX_GROUPS)
         .map((r, i) => ({ rank: i + 1, kind: kindOf(params.groupBy), ...r }));
-    const sorted = params.groupBy === 'none' ? [...matched].sort(compareAds(params)) : [];
+    const { ads: sorted, repeats } = mergeRepeats(
+        params.groupBy === 'none' ? [...matched].sort(compareAds(params)) : [],
+    );
+    notes.push(...repeatsNote(repeats));
     if (grouping && MULTI_VALUE.has(params.groupBy) && groups.length > 0) {
         notes.push({
             code: 'multi-value-groups',
