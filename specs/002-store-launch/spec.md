@@ -13,7 +13,7 @@ Pubblicare l'actor sullo Store di Apify con prezzi, testi e 7 pagine promozional
 
 ## Requisiti
 
-- **FR-001** Eventi `report` (una volta per run) 0,10/0,10/0,08/0,06 $ e `ad-analyzed` (principale) 0,002/0,002/0,0018/0,0016 $; nessun `apify-actor-start` né `apify-default-dataset-item`; costo massimo minimo per run 0,12 $.
+- **FR-001** Eventi `report` (una volta per run) 0,20/0,20/0,17/0,14 $ e `ad-analyzed` (principale) 0,004/0,004/0,0036/0,0032 $; nessun `apify-actor-start` né `apify-default-dataset-item`; costo massimo minimo per run 0,24 $ (listino raddoppiato prima del lancio: Marco ha chiesto prezzi un po' sostenuti, 2026-12-21).
 - **FR-002** Memoria predefinita 1024 MB; esempio di input uguale ai valori precompilati dello schema.
 - **FR-003** Testi in inglese: titolo, descrizione (≤ 300 caratteri), titolo SEO (≤ 60), descrizione SEO (140–156), categorie coerenti con gli actor simili.
 - **FR-004** La run con l'input precompilato riesce in meno di 5 minuti con dataset non vuoto (prova automatica giornaliera dello Store).

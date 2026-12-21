@@ -60,12 +60,13 @@ async function setup(user: string): Promise<void> {
         console.warn(`Categories not set: ${String(err)}`),
     );
     const now = new Date().toISOString();
-    if (!Array.isArray(actor.pricingInfos) || actor.pricingInfos.length === 0) {
+    // Before publishing the price list is replaced freely; after, a change needs a decision and maybe a notice.
+    if (!actor.isPublic) {
         await api('PUT', `/acts/${String(actor.id)}`, {
             pricingInfos: [{ ...pricingInfo(), createdAt: now, startedAt: now }],
         });
     } else {
-        console.warn('A price list exists already: left as it is (changes need a decision and maybe a notice).');
+        console.warn('The Actor is public: price list left as it is.');
     }
 
     const cleanup = await api('GET', `/acts/${user}~${CLEANUP.actorName}`);

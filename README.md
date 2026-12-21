@@ -79,11 +79,11 @@ You pay per report and per analyzed ad. With a new collection you also pay the [
 
 | Ads | Report events | Ad Library scraper (new search only) | AI     | Total, new search | Total, your own dataset |
 | --- | ------------- | ------------------------------------ | ------ | ----------------- | ----------------------- |
-| 20  | $0.140        | $0.038                               | $0.054 | $0.232            | $0.194                  |
-| 100 | $0.300        | $0.098                               | $0.054 | $0.452            | $0.354                  |
-| 500 | $1.100        | $0.398                               | $0.054 | $1.552            | $1.154                  |
+| 20  | $0.280        | $0.038                               | $0.054 | $0.372            | $0.334                  |
+| 100 | $0.600        | $0.098                               | $0.054 | $0.752            | $0.654                  |
+| 500 | $2.200        | $0.398                               | $0.054 | $2.652            | $2.254                  |
 
-Prices on the Apify free plan. Paid plans get Store discounts: report $0.06–$0.10, $0.0016–$0.0020 per ad, the scraper costs $0.00075 per ad on every plan and may return, and bill, up to 30 ads more than the limit of each page or keyword (counted once in the table). Scraper price as listed by its developer on 2026-12-21; AI cost is the highest measured on real runs, at the free-plan rate of Apify's OpenRouter Actor (10× its paid-plan rate).
+Prices on the Apify free plan. Paid plans get Store discounts: report $0.14–$0.20, $0.0032–$0.0040 per ad, the scraper costs $0.00075 per ad on every plan and may return, and bill, up to 30 ads more than the limit of each page or keyword (counted once in the table). Scraper price as listed by its developer on 2026-12-21; AI cost is the highest measured on real runs, at the free-plan rate of Apify's OpenRouter Actor (10× its paid-plan rate).
 <!-- pricing:end -->
 
 **Maximum cost per run**: if you set one, it covers everything: the scraper run, the report and the AI. When it is not enough for the ads you asked for, the Actor collects fewer ads and the report says so; when it does not cover even 10 ads, the run stops before scraping, without charges, and tells you the minimum to set.

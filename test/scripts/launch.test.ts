@@ -25,7 +25,7 @@ describe('store page (spec 002 FR-001, FR-003)', () => {
         expect(events['ad-analyzed'].eventTieredPricingUsd.DIAMOND).toEqual({
             tieredEventPriceUsd: PRICES.events.adAnalyzed.GOLD,
         });
-        expect(minimalMaxTotalChargeUsd).toBe(0.12);
+        expect(minimalMaxTotalChargeUsd).toBe(0.24);
     });
 
     it('uses the prefilled values as example input', () => {

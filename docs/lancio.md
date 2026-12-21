@@ -13,7 +13,7 @@ Quasi tutto passa da `scripts/launch.ts` (spec 002), che si può rilanciare senz
 
 - Logo: Publishing → Display information (`docs/lancio/logo-actor-512.png`).
 - Telemetria: variabili dell'actor (`docs/sviluppo.md`), poi nuova build. Senza variabili la telemetria resta spenta.
-- Prova di addebito da un conto diverso da quello del gestore: con 20 annunci attesi `report` 1 × 0,10 $ e `ad-analyzed` 20 × 0,002 $; lo scraper e l'AI vanno sul conto di prova.
+- Prova di addebito da un conto diverso da quello del gestore: con 20 annunci attesi `report` 1 × 0,20 $ e `ad-analyzed` 20 × 0,004 $; lo scraper e l'AI vanno sul conto di prova.
 
 ## Dopo il lancio
 

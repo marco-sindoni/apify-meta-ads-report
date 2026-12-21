@@ -19,7 +19,7 @@ interface Draft extends Omit<PublicTask, 'faq'> {
 }
 
 const KEYWORD_COST =
-    'analyzes up to 100 ads. On the Apify Free plan a run costs about $0.30 for the report plus about $0.10 to $0.15 for the ad scraper and the AI, billed to your account. Fewer ads cost less.';
+    'analyzes up to 100 ads. On the Apify Free plan a run costs about $0.60 for the report plus about $0.10 to $0.15 for the ad scraper and the AI, billed to your account. Fewer ads cost less.';
 const KEYWORD_CHANGE =
     'is a starting point: copy it, then change the keyword, the country or the question, or give competitor pages instead. It also runs through the API or on a schedule.';
 
@@ -53,7 +53,7 @@ export const PUBLIC_TASKS: readonly PublicTask[] = [
             maxAdsPerAdvertiser: 30,
         },
         output: 'an interactive HTML report that compares the three brands, a JSON file with every ad analyzed, and a one-row summary with key findings and links.',
-        cost: 'analyzes up to 90 ads. On the Apify Free plan a run costs about $0.28 for the report plus about $0.15 to $0.20 for the ad scraper and the AI, billed to your account.',
+        cost: 'analyzes up to 90 ads. On the Apify Free plan a run costs about $0.56 for the report plus about $0.15 to $0.20 for the ad scraper and the AI, billed to your account.',
         change: 'is a starting point: copy it and replace the Facebook page URLs with up to 10 competitors of yours. It also runs through the API or on a schedule.',
     }),
     task({
