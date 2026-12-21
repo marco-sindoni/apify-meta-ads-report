@@ -1,7 +1,7 @@
 {
-  "name": "apify-gmaps-report-actor",
+  "name": "apify-meta-ads-report",
   "version": "0.1.0",
-  "description": "Apify actor: interactive generative-UI market and lead reports from Google Maps Scraper data",
+  "description": "Apify actor: interactive generative-UI competitor ad reports from Meta Ad Library data",
   "type": "module",
   "private": true,
   "engines": {
@@ -22,10 +22,8 @@
     "test:browser": "vitest run --project browser"
   },
   "dependencies": {
-    "@mapbox/vector-tile": "^3.0.0",
     "@openuidev/lang-core": "^1.3.0",
     "apify": "^4.0.0",
-    "pbf": "^5.2.1",
     "zod": "^4.1.0"
   },
   "devDependencies": {

@@ -7,12 +7,12 @@ import { createApifyCharger, createApifyOutputStore } from '../../src/output/ind
 import { runActor } from '../../src/pipeline.js';
 import { createFakeGateway } from '../acquire/fake-gateway.js';
 import { FakeLlm } from '../compose/fake-llm.js';
-import { newYorkRows } from '../data/helpers.js';
+import { curiousRows } from '../data/helpers.js';
 
 await Actor.init();
 log.setLevel(log.LEVELS.WARNING);
 const outcome = await runActor(JSON.parse(process.argv[2] ?? '{}'), {
-    gateway: createFakeGateway({ datasets: { ny: newYorkRows() } }),
+    gateway: createFakeGateway({ datasets: { curious: curiousRows() } }),
     llm: new FakeLlm([{ error: 'http' }, { error: 'http' }]),
     logger: log,
     output: createApifyOutputStore(),
@@ -20,6 +20,6 @@ const outcome = await runActor(JSON.parse(process.argv[2] ?? '{}'), {
     runId: 'local-test',
 });
 process.stdout.write(
-    `OUTCOME ${JSON.stringify({ status: outcome.status, ...(outcome.status === 'failed' ? { message: outcome.message } : { placesAnalyzed: outcome.summary.placesAnalyzed, charged: outcome.charged }) })}\n`,
+    `OUTCOME ${JSON.stringify({ status: outcome.status, ...(outcome.status === 'failed' ? { message: outcome.message } : { adsAnalyzed: outcome.summary.adsAnalyzed, charged: outcome.charged }) })}\n`,
 );
 await Actor.exit({ exit: false });

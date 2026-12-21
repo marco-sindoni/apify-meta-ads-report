@@ -11,7 +11,7 @@ const PRICING = JSON.stringify({
     pricingPerEvent: {
         actorChargeEvents: {
             report: { eventTitle: 'Report', eventPriceUsd: 0.5 },
-            'place-analyzed': { eventTitle: 'Place analyzed', eventPriceUsd: 0.01 },
+            'ad-analyzed': { eventTitle: 'Ad analyzed', eventPriceUsd: 0.01 },
         },
     },
 });
@@ -19,7 +19,7 @@ const dirs: string[] = [];
 
 /** Runs test/output/sdk-run.ts in a child process with local storage; no network (no token, not on Apify). */
 function run(input: object, extraEnv: Record<string, string> = {}) {
-    const storage = mkdtempSync(join(tmpdir(), 'gmaps-sdk-'));
+    const storage = mkdtempSync(join(tmpdir(), 'meta-ads-sdk-'));
     dirs.push(storage);
     const env: NodeJS.ProcessEnv = {
         PATH: process.env.PATH,
@@ -59,13 +59,13 @@ afterAll(() => {
 });
 
 describe('real SDK store and charger, local simulated charging (FR-016, T029)', () => {
-    it('saves the three outputs and charges 1 report + n places in the charging log', () => {
-        const { storage, outcome } = run({ datasetId: 'ny' });
+    it('saves the three outputs and charges 1 report + n ads in the charging log', () => {
+        const { storage, outcome } = run({ datasetId: 'curious' });
         expect(outcome.status).toBe('delivered');
         const kv = join(storage, 'key_value_stores', 'default');
         const files = readdirSync(kv);
         expect(files.some((f) => f.startsWith('report.html'))).toBe(true);
-        expect(files.some((f) => f.startsWith('places.json'))).toBe(true);
+        expect(files.some((f) => f.startsWith('ads.json'))).toBe(true);
         const summary = datasetItems(storage, 'default');
         expect(summary).toHaveLength(1);
         expect(summary[0]?.formatVersion).toBe(1);
@@ -73,14 +73,14 @@ describe('real SDK store and charger, local simulated charging (FR-016, T029)', 
         const total = (event: string) =>
             log.filter((l) => l.eventName === event).reduce((s, l) => s + Number(l.chargedCount), 0);
         expect(total('report')).toBe(1);
-        expect(total('place-analyzed')).toBe(outcome.placesAnalyzed);
+        expect(total('ad-analyzed')).toBe(outcome.adsAnalyzed);
     }, 60_000);
 
-    it('reduces maxPlaces under a spending limit and stops when the limit is too low', () => {
-        const reduced = run({ datasetId: 'ny' }, { ACTOR_MAX_TOTAL_CHARGE_USD: '0.8' });
+    it('reduces the ads under a spending limit and stops when the limit is too low', () => {
+        const reduced = run({ datasetId: 'curious' }, { ACTOR_MAX_TOTAL_CHARGE_USD: '0.8' });
         expect(reduced.outcome.status).toBe('delivered');
-        expect(Number(reduced.outcome.placesAnalyzed)).toBeLessThanOrEqual(30);
-        const stopped = run({ datasetId: 'ny' }, { ACTOR_MAX_TOTAL_CHARGE_USD: '0.55' });
+        expect(Number(reduced.outcome.adsAnalyzed)).toBeLessThanOrEqual(30);
+        const stopped = run({ datasetId: 'curious' }, { ACTOR_MAX_TOTAL_CHARGE_USD: '0.55' });
         expect(stopped.outcome).toEqual({ status: 'failed', message: expect.stringContaining('at least 0.60 $') });
         // Nothing charged: the charging log has no entries (the dataset may not even exist).
         const entries = existsSync(join(stopped.storage, 'datasets', 'charging-log'))

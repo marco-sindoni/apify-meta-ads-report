@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseInputOrError } from '../src/input.js';
+import { INPUT_LIMITS, parseInputOrError } from '../src/input.js';
 import { EVENTS } from '../src/output/constants.js';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -10,7 +10,7 @@ const inputSchema = JSON.parse(read('.actor/input_schema.json')) as {
 };
 const readme = read('README.md');
 
-describe('actor configuration (spec 010 FR-017)', () => {
+describe('actor configuration', () => {
     it('caps the memory a customer can choose: the developer pays the platform usage', () => {
         expect(actor).toMatchObject({ minMemoryMbytes: 512, maxMemoryMbytes: 1024, defaultMemoryMbytes: 1024 });
     });
@@ -25,16 +25,37 @@ describe('Store automated test input', () => {
             .map(([name, field]) => [name, field.prefill]),
     );
 
-    it('prefills a small new search that passes our own input validation', () => {
-        expect(prefilled).toMatchObject({ searchTerms: ['pizza'], location: 'Bergamo, Italy', maxPlaces: 20 });
+    it('prefills a small new collection that passes our own input validation', () => {
+        expect(prefilled).toMatchObject({ advertisers: ['https://www.facebook.com/Gymshark'], maxAdsPerAdvertiser: 20 });
         expect(prefilled).not.toHaveProperty('datasetId');
         expect(parseInputOrError(prefilled)).toMatchObject({ ok: true });
     });
 
-    it('keeps the prefilled place limit inside the schema bounds', () => {
-        const { minimum = 0, maximum = Infinity } = inputSchema.properties.maxPlaces!;
-        expect(prefilled.maxPlaces).toBeGreaterThanOrEqual(minimum);
-        expect(prefilled.maxPlaces).toBeLessThanOrEqual(maximum);
+    it('keeps the prefilled ad limit inside the schema bounds', () => {
+        const { minimum = 0, maximum = Infinity } = inputSchema.properties.maxAdsPerAdvertiser!;
+        expect(prefilled.maxAdsPerAdvertiser).toBeGreaterThanOrEqual(minimum);
+        expect(prefilled.maxAdsPerAdvertiser).toBeLessThanOrEqual(maximum);
+    });
+});
+
+describe('input schema and code agree', () => {
+    it('has the same fields, limits, defaults and choices', () => {
+        const p = inputSchema.properties as Record<string, Record<string, unknown>>;
+        expect(p.advertisers?.maxItems).toBe(INPUT_LIMITS.maxAdvertisers);
+        const range = (f: string) => ({ min: p[f]?.minimum, max: p[f]?.maximum, default: p[f]?.default });
+        expect(range('maxAdsPerAdvertiser')).toEqual(INPUT_LIMITS.perAdvertiser);
+        expect(range('maxAds')).toEqual(INPUT_LIMITS.maxAds);
+        const defaults = Object.fromEntries(
+            Object.entries(p)
+                .filter(([, f]) => 'default' in f)
+                .map(([k, f]) => [k, f.default]),
+        );
+        expect(parseInputOrError({ keyword: 'x' })).toEqual({ ok: true, input: { keyword: 'x', ...defaults } });
+        for (const field of ['activeStatus', 'reportLanguage']) {
+            for (const value of p[field]?.enum as string[]) {
+                expect(parseInputOrError({ keyword: 'x', [field]: value }).ok).toBe(true);
+            }
+        }
     });
 });
 
@@ -50,11 +71,11 @@ describe('public README matches the actor (spec 010 FR-014, SC-006)', () => {
     });
 
     it('names the real outputs', () => {
-        for (const name of ['report.html', 'places.json']) expect(readme).toContain(`\`${name}\``);
+        for (const name of ['report.html', 'ads.json']) expect(readme).toContain(`\`${name}\``);
     });
 
     it('carries no operator setting: those live in docs/sviluppo.md', () => {
-        expect(readme).not.toMatch(/REPORT_[A-Z_]+|GEOAPIFY|APIFY_TOKEN/);
+        expect(readme).not.toMatch(/REPORT_[A-Z_]+|APIFY_TOKEN/);
     });
 
     it('has the Privacy section the input schema points to, and the question field points to it', () => {
@@ -63,7 +84,7 @@ describe('public README matches the actor (spec 010 FR-014, SC-006)', () => {
     });
 
     it('keeps the charged events the README describes in step with the code', () => {
-        expect(Object.values(EVENTS).sort()).toEqual(['place-analyzed', 'report']);
-        expect(readme).toMatch(/per report and per analyzed place/);
+        expect(Object.values(EVENTS).sort()).toEqual(['ad-analyzed', 'report']);
+        expect(readme).toMatch(/per report and per analyzed ad/);
     });
 });

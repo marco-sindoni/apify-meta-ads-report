@@ -67,35 +67,38 @@ const advertiserList = z.preprocess(
 );
 
 export const ActorInputSchema = z
-    .object({
-        question: optionalText('question').refine((q) => q === undefined || q.length <= QUESTION_MAX_LENGTH, {
-            error: QUESTION_TOO_LONG,
-        }),
-        advertisers: advertiserList,
-        keyword: optionalText('keyword').refine((k) => k === undefined || k.length <= KEYWORD_MAX_LENGTH, {
-            error: `"keyword" must be at most ${KEYWORD_MAX_LENGTH} characters.`,
-        }),
-        country: optionalText('country')
-            .transform((c) => (c === undefined ? 'ALL' : c.toUpperCase()))
-            .refine((c) => c === 'ALL' || /^[A-Z]{2}$/.test(c), { error: COUNTRY_FORMAT }),
-        datasetId: optionalText('datasetId'),
-        maxAdsPerAdvertiser: z
-            .number({ error: PER_ADVERTISER_RANGE })
-            .int({ error: PER_ADVERTISER_RANGE })
-            .min(INPUT_LIMITS.perAdvertiser.min, { error: PER_ADVERTISER_RANGE })
-            .max(INPUT_LIMITS.perAdvertiser.max, { error: PER_ADVERTISER_RANGE })
-            .default(INPUT_LIMITS.perAdvertiser.default),
-        maxAds: z
-            .number({ error: MAX_ADS_RANGE })
-            .int({ error: MAX_ADS_RANGE })
-            .min(INPUT_LIMITS.maxAds.min, { error: MAX_ADS_RANGE })
-            .max(INPUT_LIMITS.maxAds.max, { error: MAX_ADS_RANGE })
-            .default(INPUT_LIMITS.maxAds.default),
-        activeStatus: z
-            .enum(['active', 'all'], { error: '"activeStatus" must be "active" or "all".' })
-            .default('active'),
-        reportLanguage: z.enum(['en', 'it'], { error: '"reportLanguage" must be "en" or "it".' }).default('en'),
-    })
+    .object(
+        {
+            question: optionalText('question').refine((q) => q === undefined || q.length <= QUESTION_MAX_LENGTH, {
+                error: QUESTION_TOO_LONG,
+            }),
+            advertisers: advertiserList,
+            keyword: optionalText('keyword').refine((k) => k === undefined || k.length <= KEYWORD_MAX_LENGTH, {
+                error: `"keyword" must be at most ${KEYWORD_MAX_LENGTH} characters.`,
+            }),
+            country: optionalText('country')
+                .transform((c) => (c === undefined ? 'ALL' : c.toUpperCase()))
+                .refine((c) => c === 'ALL' || /^[A-Z]{2}$/.test(c), { error: COUNTRY_FORMAT }),
+            datasetId: optionalText('datasetId'),
+            maxAdsPerAdvertiser: z
+                .number({ error: PER_ADVERTISER_RANGE })
+                .int({ error: PER_ADVERTISER_RANGE })
+                .min(INPUT_LIMITS.perAdvertiser.min, { error: PER_ADVERTISER_RANGE })
+                .max(INPUT_LIMITS.perAdvertiser.max, { error: PER_ADVERTISER_RANGE })
+                .default(INPUT_LIMITS.perAdvertiser.default),
+            maxAds: z
+                .number({ error: MAX_ADS_RANGE })
+                .int({ error: MAX_ADS_RANGE })
+                .min(INPUT_LIMITS.maxAds.min, { error: MAX_ADS_RANGE })
+                .max(INPUT_LIMITS.maxAds.max, { error: MAX_ADS_RANGE })
+                .default(INPUT_LIMITS.maxAds.default),
+            activeStatus: z
+                .enum(['active', 'all'], { error: '"activeStatus" must be "active" or "all".' })
+                .default('active'),
+            reportLanguage: z.enum(['en', 'it'], { error: '"reportLanguage" must be "en" or "it".' }).default('en'),
+        },
+        { error: 'The input must be a JSON object.' },
+    )
     .superRefine((input, ctx) => {
         if (!input.datasetId && !input.advertisers?.length && !input.keyword) {
             ctx.addIssue({ code: 'custom', message: SOURCE_REQUIRED });

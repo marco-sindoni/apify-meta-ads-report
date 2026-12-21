@@ -166,27 +166,23 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
             llmReserveUsd: ACQUIRE.llmReserveUsd,
         };
     }
-    const cap = spendingCap(
+    const limit = spendingCap(
         pricing,
         parsed.input.datasetId ? INPUT_LIMITS.datasetMaxAds : requestedAds(parsed.input),
         search,
     );
-    if (cap.kind === 'insufficient') {
-        logger.error('Spending limit too low for a report', { limitUsd: cap.limitUsd, requiredUsd: cap.requiredUsd });
-        return failed('spending-limit', 'spending-limit', spendingLimitMessage(cap));
+    if (limit.kind === 'insufficient') {
+        logger.error('Spending limit too low for a report', { limitUsd: limit.limitUsd, requiredUsd: limit.requiredUsd });
+        return failed('spending-limit', 'spending-limit', spendingLimitMessage(limit));
     }
-    if (trace) trace.cap = cap;
-    if (cap.kind === 'reduced') {
-        logger.warning(spendingReducedMessage(cap));
-    }
-    const input = withAdLimit(parsed.input, cap.applied);
+    const input = withAdLimit(parsed.input, limit.applied);
     lap('input');
     trace?.enter('acquire');
 
     const request = toAcquisitionRequest(input);
-    if (request.mode === 'dataset') request.maxAds = Math.min(request.maxAds, cap.applied);
-    if (request.mode === 'search' && cap.scraperBudgetUsd !== undefined) {
-        request.maxTotalChargeUsd = cap.scraperBudgetUsd;
+    if (request.mode === 'dataset') request.maxAds = Math.min(request.maxAds, limit.applied);
+    if (request.mode === 'search' && limit.scraperBudgetUsd !== undefined) {
+        request.maxTotalChargeUsd = limit.scraperBudgetUsd;
     }
     if (request.mode === 'dataset' && request.ignoredSearch) {
         logger.warning('Both a dataset ID and a search were given: using the dataset, the search is ignored.');
@@ -213,7 +209,14 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
         logger.error('Dataset rejected', { reason: validation.reason, ...validation.details });
         return failed('validate', validation.reason, validation.message);
     }
+    // An existing dataset may be smaller than what the limit covers: then nothing was reduced.
+    const cap: SpendingCap =
+        request.mode === 'dataset' && validation.quality.truncatedByLimit === 0
+            ? { kind: 'none', requested: limit.applied, applied: limit.applied }
+            : limit;
+    if (cap.kind === 'reduced') logger.warning(spendingReducedMessage(cap));
     if (trace) {
+        trace.cap = cap;
         trace.quality = validation.quality;
         trace.adsAnalyzed = validation.ads.length;
     }

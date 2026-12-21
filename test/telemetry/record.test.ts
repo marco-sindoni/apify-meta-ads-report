@@ -9,8 +9,8 @@ import {
 
 describe('telemetry record (spec 013 data-model.md)', () => {
     it('names the dataset by UTC month', () => {
-        expect(datasetName('gmaps-report-telemetry', new Date('2027-01-31T23:30:00Z'))).toBe(
-            'gmaps-report-telemetry-2027-01',
+        expect(datasetName('meta-ads-report-telemetry', new Date('2027-01-31T23:30:00Z'))).toBe(
+            'meta-ads-report-telemetry-2027-01',
         );
         expect(datasetName('p', new Date('2026-12-31T23:59:59Z'))).toBe('p-2026-12');
         expect(datasetName('p', new Date('2027-02-01T00:00:00Z'))).toBe('p-2027-02');
@@ -30,7 +30,7 @@ describe('telemetry record (spec 013 data-model.md)', () => {
 
     it('cuts a record over the size cap and keeps it valid', () => {
         const trace = createRunTrace(0);
-        trace.input = { maxPlaces: 50, datasetId: 'd', question: 'q' } as never;
+        trace.input = { datasetId: 'd', question: 'q' } as never;
         trace.composition = {
             language: 'en',
             runs: [{ runId: 'explore', module: 'explore', params: { big: 'x'.repeat(400).repeat(1) }, source: 'llm' }],

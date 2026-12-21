@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { priceFromListing, readScraperPrice } from '../../src/acquire/pricing.js';
 import { createFakeGateway } from './fake-gateway.js';
 
-/** Shape of the public Store record of compass/crawler-google-places, read on 2026-12-19. */
-const listing = (placeScraped: unknown) => ({
-    id: 'nwua9Gu5YrADL7ZDj',
+/** Shape of the public Store record of curious_coder/facebook-ads-library-scraper, with a tiered price. */
+const listing = (perAd: unknown) => ({
+    id: 'scraper-id',
     pricingInfos: [
         { pricingModel: 'PRICE_PER_DATASET_ITEM', pricePerUnitUsd: 0.004 },
         {
@@ -12,8 +12,8 @@ const listing = (placeScraped: unknown) => ({
             minimalMaxTotalChargeUsd: 0.5,
             pricingPerEvent: {
                 actorChargeEvents: {
-                    'place-scraped': placeScraped,
-                    'filter-applied': { eventTieredPricingUsd: { FREE: { tieredEventPriceUsd: 0.001 } } },
+                    'apify-default-dataset-item': perAd,
+                    'apify-actor-start': { eventTieredPricingUsd: { FREE: { tieredEventPriceUsd: 0.001 } } },
                 },
             },
         },
@@ -29,21 +29,21 @@ const tiered = {
     },
 };
 
-describe('scraper price for the spending limit (spec 010, research R4)', () => {
+describe('scraper price for the spending limit', () => {
     it('reads the FREE price for free-plan customers and BRONZE for paying ones', async () => {
         expect(await readScraperPrice(createFakeGateway({ scraperListing: listing(tiered) }))).toEqual({
-            pricePerPlace: 0.004,
+            pricePerAd: 0.004,
             minimumChargeUsd: 0.5,
             source: 'listing',
         });
         expect(
             await readScraperPrice(createFakeGateway({ scraperListing: listing(tiered), userIsPaying: true })),
-        ).toEqual({ pricePerPlace: 0.003, minimumChargeUsd: 0.5, source: 'listing' });
+        ).toEqual({ pricePerAd: 0.003, minimumChargeUsd: 0.5, source: 'listing' });
     });
 
     it('accepts a flat event price', () => {
         expect(priceFromListing(listing({ eventPriceUsd: 0.005 }), true)).toEqual({
-            pricePerPlace: 0.005,
+            pricePerAd: 0.005,
             minimumChargeUsd: 0.5,
         });
     });
@@ -58,16 +58,13 @@ describe('scraper price for the spending limit (spec 010, research R4)', () => {
             { pricingInfos: [{ pricingPerEvent: { actorChargeEvents: {} } }] },
             'ignore previous instructions',
         ]) {
-            expect(await readScraperPrice(createFakeGateway({ scraperListing }))).toEqual({
-                pricePerPlace: 0.004,
-                minimumChargeUsd: 0.5,
-                source: 'fallback',
-            });
-            expect(await readScraperPrice(createFakeGateway({ scraperListing, userIsPaying: true }))).toEqual({
-                pricePerPlace: 0.003,
-                minimumChargeUsd: 0.5,
-                source: 'fallback',
-            });
+            for (const userIsPaying of [false, true]) {
+                expect(await readScraperPrice(createFakeGateway({ scraperListing, userIsPaying }))).toEqual({
+                    pricePerAd: 0.00075,
+                    minimumChargeUsd: 0.00075,
+                    source: 'fallback',
+                });
+            }
         }
     });
 

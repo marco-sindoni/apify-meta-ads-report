@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Google Maps Market Report output",
+  "title": "Meta Ads Competitor Report output",
   "properties": {
     "report": {
       "type": "string",
@@ -14,8 +14,8 @@
     },
     "details": {
       "type": "string",
-      "title": "Place details (JSON)",
-      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/places.json"
+      "title": "Ad details (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/ads.json"
     }
   }
 }

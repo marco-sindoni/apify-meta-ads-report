@@ -11,4 +11,4 @@ export function estimateTokens(value: unknown): number {
 }
 
 /** Size cap (estimated tokens) of the composer package of one run with default settings. */
-export const COMPOSER_TOKEN_CAP = 2500;
+export const COMPOSER_TOKEN_CAP = 3000;

@@ -7,7 +7,7 @@ export const AdvertisersParamSchema = z
     .array(z.string().trim().min(1).max(120))
     .max(10)
     .default([])
-    .describe('Only ads of these advertisers (page names from the "categories" list, case-insensitive); empty = all');
+    .describe('Only ads of these advertisers (page names from the "advertisers" list, case-insensitive); empty = all');
 
 /** Description of `topK`, identical in every module so the structured output schema has a single entry. */
 export const TOP_K_DESCRIPTION = 'Rows in the selection for the composer';

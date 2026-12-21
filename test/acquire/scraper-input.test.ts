@@ -1,52 +1,46 @@
 import { describe, expect, it } from 'vitest';
-import { buildScraperInput } from '../../src/acquire/scraper-input.js';
-import type { SearchRequest } from '../../src/acquire/types.js';
-
-const request = (searchTerms: string[], maxPlaces: number): SearchRequest => ({
-    mode: 'search',
-    searchTerms,
-    location: 'New York, USA',
-    maxPlaces,
-});
+import { buildScraperInput, keywordSearchUrl } from '../../src/acquire/scraper-input.js';
 
 describe('buildScraperInput', () => {
-    it('sets every fixed value of the contract', () => {
-        expect(buildScraperInput(request(['restaurant', 'steakhouse'], 100))).toEqual({
-            searchStringsArray: ['restaurant', 'steakhouse'],
-            locationQuery: 'New York, USA',
-            language: 'en',
-            maxCrawledPlacesPerSearch: 50,
-            skipClosedPlaces: false,
-            scrapePlaceDetailPage: false,
-            maxReviews: 0,
-            maxImages: 0,
-            maxQuestions: 0,
-            scrapeReviewsPersonalData: false,
-            scrapeContacts: false,
-            scrapeDirectories: false,
-            includeWebResults: false,
-            scrapeTableReservationProvider: false,
-            scrapeOrderOnline: false,
-            scrapeImageAuthors: false,
-            enableCompetitorAnalysis: false,
-            maximumLeadsEnrichmentRecords: 0,
+    it('passes the pages with the limits, reach details and sorting', () => {
+        const urls = ['https://www.facebook.com/Gymshark', 'https://www.facebook.com/Nike'];
+        expect(
+            buildScraperInput({
+                mode: 'search',
+                sources: { kind: 'advertisers', urls },
+                perSource: 20,
+                maxAds: 40,
+                activeStatus: 'all',
+            }),
+        ).toEqual({
+            urls: urls.map((url) => ({ url })),
+            limitPerSource: 20,
+            count: 40,
+            scrapeAdDetails: true,
+            'scrapePageAds.activeStatus': 'all',
+            'scrapePageAds.countryCode': 'ALL',
+            'scrapePageAds.sortBy': 'impressions_desc',
         });
     });
 
-    it.each([
-        [100, 2, 50],
-        [10, 3, 4],
-        [10, 20, 1],
-        [1000, 1, 1000],
-    ])('splits a limit of %i over %i terms as %i per term', (maxPlaces, terms, perTerm) => {
-        const searchTerms = Array.from({ length: terms }, (_, i) => `term ${i}`);
-        expect(buildScraperInput(request(searchTerms, maxPlaces)).maxCrawledPlacesPerSearch).toBe(perTerm);
+    it('turns a keyword into one Ad Library URL', () => {
+        const input = buildScraperInput({
+            mode: 'search',
+            sources: { kind: 'keyword', keyword: 'materasso', country: 'IT' },
+            perSource: 60,
+            maxAds: 60,
+            activeStatus: 'active',
+        });
+        expect(input.urls).toHaveLength(1);
+        expect(input['scrapePageAds.countryCode']).toBe('IT');
     });
 
-    it('copies the terms array instead of sharing it', () => {
-        const terms = ['gym'];
-        const input = buildScraperInput(request(terms, 10));
-        terms.push('pool');
-        expect(input.searchStringsArray).toEqual(['gym']);
+    it('escapes the keyword: it cannot add or change URL parameters', () => {
+        const url = new URL(keywordSearchUrl('a&country=US#x "y"', 'IT', 'active'));
+        expect(url.hostname).toBe('www.facebook.com');
+        expect(url.hash).toBe('');
+        expect(url.searchParams.getAll('country')).toEqual(['IT']);
+        expect(url.searchParams.get('q')).toBe('a&country=US#x "y"');
+        expect(url.searchParams.get('active_status')).toBe('active');
     });
 });

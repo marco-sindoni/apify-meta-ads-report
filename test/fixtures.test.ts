@@ -1,42 +1,23 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { curiousRows, officialRows } from './data/helpers.js';
 
-/** Guards the shape of the real-run fixture other tests will rely on. */
-describe('fixture: milano-ristoranti-farmacie', () => {
-    const rows = JSON.parse(
-        readFileSync(new URL('./fixtures/milano-ristoranti-farmacie.json', import.meta.url), 'utf8'),
-    ) as Array<Record<string, unknown>>;
-
-    it('holds the 100 places of the test run', () => {
-        expect(rows).toHaveLength(100);
-    });
-
-    it('has the core fields on every row', () => {
-        for (const r of rows) {
-            expect(r).toHaveProperty('title');
-            expect(r).toHaveProperty('placeId');
-            expect(r).toHaveProperty('location');
-            expect(r).toHaveProperty('openingHours');
+/** Guards the shape of the real-run fixtures other tests rely on. */
+describe('fixtures', () => {
+    it('curious_coder: 120 ads and one private page, from a page search and a keyword search', () => {
+        const rows = curiousRows();
+        expect(rows).toHaveLength(121);
+        expect(rows.filter((r) => 'error' in r)).toHaveLength(1);
+        expect(rows.filter((r) => r.page_name === 'Gymshark')).toHaveLength(60);
+        for (const r of rows.filter((x) => !('error' in x))) {
+            for (const key of ['ad_archive_id', 'page_id', 'start_date', 'snapshot', 'url']) {
+                expect(r).toHaveProperty(key);
+            }
         }
     });
-});
 
-describe('fixture: new-york-restaurants', () => {
-    const rows = JSON.parse(
-        readFileSync(new URL('./fixtures/new-york-restaurants.json', import.meta.url), 'utf8'),
-    ) as Array<Record<string, unknown>>;
-
-    it('holds the 100 places of the English test run', () => {
-        expect(rows).toHaveLength(100);
-        expect(rows.every((r) => r.language === 'en')).toBe(true);
-    });
-
-    it('has the core fields on every row', () => {
-        for (const r of rows) {
-            expect(r).toHaveProperty('title');
-            expect(r).toHaveProperty('placeId');
-            expect(r).toHaveProperty('location');
-            expect(r).toHaveProperty('openingHours');
-        }
+    it('apify official: 20 ads in the other format', () => {
+        const rows = officialRows();
+        expect(rows).toHaveLength(20);
+        for (const r of rows) expect(r).toHaveProperty('adArchiveID');
     });
 });

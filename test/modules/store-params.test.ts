@@ -1,42 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { createCatalog, createResultStore } from '../../src/modules/index.js';
-import { milano } from './helpers.js';
+import { curious } from './helpers.js';
 
-describe('store params (spec 004, research R8)', () => {
-    const data = milano();
-    const catalog = createCatalog();
+describe('store keys', () => {
+    const data = curious();
+    const store = createResultStore();
+    const outcome = createCatalog().run(
+        { module: 'longevity', params: { minDays: 50, advertisers: ['Gymshark'] } },
+        data.ads,
+        data.quality,
+        store,
+    );
 
     it('exposes the effective params of a run under <runId>.params', () => {
-        const store = createResultStore();
-        const outcome = catalog.run(
-            { module: 'leads', params: { minReviews: 50, categories: ['Farmacia'] } },
-            data.places,
-            data.quality,
-            store,
-        );
         expect(outcome.status).toBe('ok');
-        expect(store.get('leads.params')).toMatchObject({ minReviews: 50, topK: 10, categories: ['Farmacia'] });
-        expect(store.get('leads.params.minReviews')).toBe(50);
-        expect(store.get('leads.params.topK')).toBe(10);
-        expect(store.params('leads')).toMatchObject({ minReviews: 50 });
+        expect(store.get('longevity.params')).toMatchObject({ minDays: 50, topK: 10, advertisers: ['Gymshark'] });
+        expect(store.get('longevity.params.minDays')).toBe(50);
+        expect(store.params('longevity')).toMatchObject({ minDays: 50 });
     });
 
     it('lists only numeric values as placeholder keys', () => {
-        const store = createResultStore();
-        catalog.run({ module: 'leads' }, data.places, data.quality, store);
         const numeric = store.numericKeys();
-        expect(numeric).toContain('leads.metrics.leadCount');
-        expect(numeric).toContain('leads.params.minReviews');
-        expect(numeric).not.toContain('leads.params.categories');
-        expect(numeric).not.toContain('leads.all');
-        expect(numeric).not.toContain('leads.metrics');
+        expect(numeric).toContain('longevity.metrics.activeAds');
+        expect(numeric).toContain('longevity.params.minDays');
+        for (const key of ['longevity.params.advertisers', 'longevity.ads', 'longevity.metrics']) {
+            expect(numeric).not.toContain(key);
+        }
     });
 
-    it('keeps the 003 keys unchanged', () => {
-        const store = createResultStore();
-        catalog.run({ module: 'leads' }, data.places, data.quality, store);
-        for (const key of ['leads.all', 'leads.byGap', 'leads.byCategory', 'leads.metrics', 'leads.notes']) {
-            expect(store.has(key)).toBe(true);
+    it('answers whether a key exists', () => {
+        for (const key of ['longevity.ads', 'longevity.byAdvertiser', 'longevity.metrics', 'longevity.notes']) {
+            expect(store.has(key), key).toBe(true);
         }
+        expect(store.has('longevitz.ads')).toBe(false);
+        expect(store.has('longevity.metrics.nope')).toBe(false);
     });
 });

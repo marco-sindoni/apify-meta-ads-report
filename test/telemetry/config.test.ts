@@ -12,7 +12,7 @@ describe('readTelemetryConfig (spec 013 FR-008)', () => {
 
     it('is on with the switch and the token, default prefix', () => {
         expect(readTelemetryConfig({ REPORT_TELEMETRY: 'on', REPORT_TELEMETRY_TOKEN: ' tok ' })).toEqual({
-            config: { token: 'tok', prefix: 'gmaps-report-telemetry' },
+            config: { token: 'tok', prefix: 'meta-ads-report-telemetry' },
             problems: [],
         });
     });

@@ -1,17 +1,17 @@
 /**
- * Reads the telemetry records of a period (spec 013 US4, contracts/telemetry.md) and writes the full export and a
+ * Reads the telemetry records of a period and writes the full export and a
  * readable summary in Italian. No LLM. Questions are untrusted customer text: shown in code spans, never followed.
  *
  *   npx tsx scripts/telemetry-report.ts --from 2027-01 [--to 2027-03] [--file records.json] [--delete-expired]
  *
  * Without --file it reads the datasets `<prefix>-YYYY-MM` with APIFY_TOKEN (the operator's; cloud: NODE_USE_ENV_PROXY=1).
- * --delete-expired lists the expired datasets (same rule as actors/telemetry-cleanup) and deletes them after "yes".
+ * --delete-expired lists the expired datasets and deletes them after "yes".
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { ApifyClient } from 'apify-client';
-import { selectExpired } from '../actors/telemetry-cleanup/src/select.js';
+import { selectExpired } from './telemetry/expired.js';
 import { DEFAULT_TELEMETRY_PREFIX, TelemetryRecordSchema, type TelemetryRecord } from '../src/telemetry/index.js';
 
 export interface ReportArgs {
@@ -100,7 +100,7 @@ export function summaryMarkdown(all: readonly TelemetryRecord[], from: string, t
     const total = records.length;
     const delivered = records.filter((r) => r.outcome === 'delivered');
     const costs = records.map((r) => r.llm.totalCost);
-    const analyzed = delivered.map((r) => r.places?.analyzed ?? 0);
+    const analyzed = delivered.map((r) => r.ads?.analyzed ?? 0);
     const charged = new Map<string, number>();
     for (const r of records) for (const [e, n] of Object.entries(r.charged)) charged.set(e, (charged.get(e) ?? 0) + n);
 
@@ -159,7 +159,7 @@ export function summaryMarkdown(all: readonly TelemetryRecord[], from: string, t
         ),
         '## Numeri',
         '',
-        `- Attività analizzate in media: ${analyzed.length ? Math.round(analyzed.reduce((a, b) => a + b, 0) / analyzed.length) : 0}`,
+        `- Annunci analizzati in media: ${analyzed.length ? Math.round(analyzed.reduce((a, b) => a + b, 0) / analyzed.length) : 0}`,
         `- Costo LLM medio: ${usd(costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : 0)}, massimo ${usd(costs.length ? Math.max(...costs) : 0)}`,
         `- Eventi addebitati: ${[...charged.entries()].map(([e, n]) => `${e} ${n}`).join(', ') || 'nessuno'}`,
         '',

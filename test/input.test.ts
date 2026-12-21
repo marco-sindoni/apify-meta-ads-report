@@ -1,104 +1,100 @@
 import { describe, expect, it } from 'vitest';
-import { parseInput, parseInputOrError } from '../src/input.js';
+import { isAdvertiserUrl, parseInput, parseInputOrError, requestedAds } from '../src/input.js';
 
-describe('parseInput', () => {
-    it('accepts search mode and applies the default limit', () => {
-        const input = parseInput({ searchTerms: ['gym'], location: 'Bergamo, Italy' });
-        expect(input.maxPlaces).toBe(100);
-    });
+const PAGE = 'https://www.facebook.com/Gymshark';
+const message = (raw: unknown) => {
+    const result = parseInputOrError(raw);
+    if (result.ok) throw new Error('expected an input error');
+    return result.message;
+};
 
-    it('accepts dataset mode', () => {
-        expect(parseInput({ datasetId: 'abc123' }).datasetId).toBe('abc123');
-    });
-
-    it('rejects input with neither a dataset nor a search', () => {
-        expect(() => parseInput({ question: 'Where should I open a gym?' })).toThrow();
-    });
-
-    it('rejects a limit above the hard maximum', () => {
-        expect(() => parseInput({ datasetId: 'x', maxPlaces: 5000 })).toThrow();
-    });
-});
-
-describe('search terms cleaning', () => {
-    it('trims terms, drops empty ones and case-insensitive duplicates, keeping the first spelling', () => {
-        const input = parseInput({
-            searchTerms: ['gym', ' gym ', '', '  ', 'Gym', 'Yoga studio'],
-            location: 'Bergamo',
+describe('sources', () => {
+    it('applies the defaults', () => {
+        expect(parseInput({ advertisers: [PAGE] })).toEqual({
+            advertisers: [PAGE],
+            country: 'ALL',
+            maxAdsPerAdvertiser: 50,
+            maxAds: 100,
+            activeStatus: 'active',
+            reportLanguage: 'en',
         });
-        expect(input.searchTerms).toEqual(['gym', 'Yoga studio']);
     });
 
-    it('treats a list of only empty terms as no search', () => {
-        const result = parseInputOrError({ searchTerms: ['', ' '], location: 'Bergamo' });
-        expect(result.ok).toBe(false);
+    it('names the three sources when none is given', () => {
+        for (const raw of [undefined, {}, { question: 'Who advertises?' }, { advertisers: [], keyword: ' ' }]) {
+            const text = message(raw);
+            for (const field of ['"advertisers"', '"keyword"', '"datasetId"']) expect(text).toContain(field);
+        }
+    });
+
+    it('accepts strings and { url } objects, trimmed, without duplicates', () => {
+        const input = parseInput({ advertisers: [PAGE, { url: ` ${PAGE}/ ` }, '', { url: 'https://facebook.com/Nike' }] });
+        expect(input.advertisers).toHaveLength(2);
+    });
+
+    it('rejects more than 10 pages', () => {
+        const advertisers = Array.from({ length: 11 }, (_, i) => `https://www.facebook.com/page${i}`);
+        expect(message({ advertisers })).toContain('from 1 to 10');
+    });
+
+    it('counts the ads requested by each source', () => {
+        const pages = [PAGE, 'https://www.facebook.com/Nike'];
+        expect(requestedAds(parseInput({ advertisers: pages, maxAdsPerAdvertiser: 30 }))).toBe(60);
+        expect(requestedAds(parseInput({ keyword: 'shoes', maxAds: 40 }))).toBe(40);
+        expect(requestedAds(parseInput({ datasetId: 'd' }))).toBe(1000);
     });
 });
 
-describe('parseInputOrError', () => {
-    const message = (raw: unknown) => {
-        const result = parseInputOrError(raw);
-        if (result.ok) throw new Error('expected an input error');
-        return result.message;
-    };
+describe('advertiser URLs: only https on facebook.com reaches the scraper', () => {
+    it.each([PAGE, 'https://m.facebook.com/Nike', 'https://www.facebook.com/ads/library/?view_all_page_id=1'])(
+        'accepts %s',
+        (url) => expect(isAdvertiserUrl(url)).toBe(true),
+    );
 
-    it('returns the parsed input when it is valid', () => {
-        expect(parseInputOrError({ datasetId: 'abc' })).toMatchObject({ ok: true, input: { datasetId: 'abc' } });
+    it.each([
+        'Gymshark',
+        'http://www.facebook.com/Gymshark',
+        'https://www.facebook.com/',
+        'https://facebook.com.evil.example/Gymshark',
+        'https://evilfacebook.com/Gymshark',
+        'https://www.instagram.com/gymshark',
+        'javascript:alert(1)',
+    ])('rejects %s', (url) => {
+        expect(isAdvertiserUrl(url)).toBe(false);
+        expect(message({ advertisers: [url] })).toContain('Facebook page URL');
+    });
+});
+
+describe('options', () => {
+    it('normalizes the country code and rejects names', () => {
+        expect(parseInput({ keyword: 'x', country: 'it' }).country).toBe('IT');
+        expect(parseInput({ keyword: 'x', country: '' }).country).toBe('ALL');
+        expect(message({ keyword: 'x', country: 'Italy' })).toContain('two-letter');
     });
 
-    it('asks for the location when search terms have none', () => {
-        const text = message({ searchTerms: ['gym'] });
-        expect(text).toMatch(/"location" is required/);
-        expect(text).toContain('Bergamo, Italy');
+    it.each([
+        ['maxAds', 19],
+        ['maxAds', 501],
+        ['maxAds', 20.5],
+        ['maxAdsPerAdvertiser', 9],
+        ['maxAdsPerAdvertiser', 201],
+        ['maxAdsPerAdvertiser', 'many'],
+        ['activeStatus', 'running'],
+        ['reportLanguage', 'fr'],
+    ])('explains a bad %s = %s', (field, value) => {
+        expect(message({ keyword: 'x', [field]: value })).toContain(`"${field}"`);
     });
 
-    it('treats a blank location as missing', () => {
-        expect(message({ searchTerms: ['gym'], location: '  ' })).toMatch(/"location" is required/);
-    });
-
-    it('names both options when there is neither a dataset nor a search', () => {
-        const text = message({ question: 'Where should I open a gym?' });
-        expect(text).toContain('"datasetId"');
-        expect(text).toContain('"searchTerms"');
-        expect(text).toContain('"location"');
-    });
-
-    it.each([5000, 5, 10.5])('explains the allowed range for maxPlaces = %s', (maxPlaces) => {
-        const text = message({ datasetId: 'x', maxPlaces });
-        expect(text).toContain('"maxPlaces"');
-        expect(text).toContain('10');
-        expect(text).toContain('1000');
-    });
-
-    it('accepts a dataset with a location-less search, since the dataset wins', () => {
-        expect(parseInputOrError({ datasetId: 'abc', searchTerms: ['gym'] }).ok).toBe(true);
+    it('keeps question and keyword within their length', () => {
+        expect(parseInput({ datasetId: 'x', question: 'a'.repeat(500) }).question).toHaveLength(500);
+        expect(message({ datasetId: 'x', question: 'a'.repeat(501) })).toContain('at most 500 characters');
+        expect(message({ keyword: 'a'.repeat(101) })).toContain('at most 100 characters');
+        expect(parseInput({ datasetId: 'x', question: '   ' }).question).toBeUndefined();
     });
 
     it('never leaks raw validation output', () => {
-        for (const raw of [
-            {},
-            { searchTerms: ['gym'] },
-            { datasetId: 'x', maxPlaces: 'many' },
-            { searchTerms: 'gym' },
-        ]) {
-            const text = message(raw);
-            expect(text).not.toMatch(/invalid_type|too_big|too_small|"code"|"path"|expected/i);
+        for (const raw of [{}, 'text', { advertisers: 'x' }, { advertisers: [5] }, { keyword: 5 }, { datasetId: 5 }]) {
+            expect(message(raw)).not.toMatch(/invalid_type|too_big|too_small|"code"|"path"|expected/i);
         }
-    });
-});
-
-describe('question length (spec 004, FR-001)', () => {
-    it('accepts 500 characters', () => {
-        expect(parseInput({ datasetId: 'x', question: 'a'.repeat(500) }).question).toHaveLength(500);
-    });
-
-    it('rejects 501 characters with a clear message', () => {
-        const result = parseInputOrError({ datasetId: 'x', question: 'a'.repeat(501) });
-        expect(result.ok).toBe(false);
-        if (!result.ok) expect(result.message).toContain('at most 500 characters');
-    });
-
-    it('treats a blank question as absent', () => {
-        expect(parseInput({ datasetId: 'x', question: '   ' }).question).toBeUndefined();
     });
 });

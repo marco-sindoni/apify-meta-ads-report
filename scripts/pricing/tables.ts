@@ -2,11 +2,11 @@ import { format, resolveConfig } from 'prettier';
 import { MEASURED, OPENROUTER, PRICES, SCRAPER, TIERS, type Tier } from './prices.js';
 
 export type Mode = 'search' | 'dataset';
-export const PLACE_COUNTS = [10, 100, 1000] as const;
+export const AD_COUNTS = [20, 100, 500] as const;
 
-/** One row of the cost tables (data-model.md CostEstimate). */
+/** One row of the cost tables . */
 export interface CostEstimate {
-    places: number;
+    ads: number;
     mode: Mode;
     tier: Tier;
     eventsUsd: number;
@@ -17,20 +17,22 @@ export interface CostEstimate {
     operatorNetUsd: number;
 }
 
-/** Developer's cost per report for a mode, with a safety factor on compute (FR-003 uses 3). */
+/** Developer's cost per report for a mode, with a safety factor on compute . */
 export function operatorCostUsd(mode: Mode, computeFactor = 1): number {
     const compute = mode === 'search' ? MEASURED.computeSearchUsd : MEASURED.computeDatasetUsd;
     return compute * computeFactor + MEASURED.telemetryUsd;
 }
 
-export function costEstimate(places: number, mode: Mode, tier: Tier, computeFactor = 1): CostEstimate {
-    const eventsUsd = PRICES.events.report[tier] + places * PRICES.events.placeAnalyzed[tier];
-    const scraperUsd = mode === 'search' ? places * SCRAPER.placeScraped[tier] : 0;
+export function costEstimate(ads: number, mode: Mode, tier: Tier, computeFactor = 1): CostEstimate {
+    const eventsUsd = PRICES.events.report[tier] + ads * PRICES.events.adAnalyzed[tier];
+    // One source (a page or a keyword) at its worst: the scraper may bill some ads over the limit.
+    const scraperUsd =
+        mode === 'search' ? (ads + SCRAPER.overshootPerSource) * SCRAPER.adScrapedUsd + SCRAPER.startUsd : 0;
     const llmUsd = MEASURED.llmUsd * OPENROUTER.tokenCostMultiplier[tier] + OPENROUTER.actorStartUsd[tier];
     const operatorNetUsd =
         tier === 'FREE' ? 0 : PRICES.developerShare * eventsUsd - operatorCostUsd(mode, computeFactor);
     return {
-        places,
+        ads,
         mode,
         tier,
         eventsUsd,
@@ -43,8 +45,8 @@ export function costEstimate(places: number, mode: Mode, tier: Tier, computeFact
 
 export function costEstimates(computeFactor = 1): CostEstimate[] {
     return TIERS.flatMap((tier) =>
-        PLACE_COUNTS.flatMap((places) =>
-            (['search', 'dataset'] as const).map((mode) => costEstimate(places, mode, tier, computeFactor)),
+        AD_COUNTS.flatMap((ads) =>
+            (['search', 'dataset'] as const).map((mode) => costEstimate(ads, mode, tier, computeFactor)),
         ),
     );
 }
@@ -65,26 +67,26 @@ export function italianTables(): string {
     const lines: string[] = [
         `Listino approvato il ${PRICES.listedAt}; prezzi dello scraper letti il ${SCRAPER.readAt}.`,
         '',
-        '| Livello | `report` | `place-analyzed` | Scraper per attività |',
+        '| Livello | `report` | `ad-analyzed` | Scraper per annuncio |',
         '|---|---|---|---|',
     ];
     for (const tier of TIERS) {
         lines.push(
-            `| ${tier} | ${usd('it', PRICES.events.report[tier], 2)} | ${usd('it', PRICES.events.placeAnalyzed[tier], 4)} | ${usd('it', SCRAPER.placeScraped[tier], 4)} |`,
+            `| ${tier} | ${usd('it', PRICES.events.report[tier], 2)} | ${usd('it', PRICES.events.adAnalyzed[tier], 4)} | ${usd('it', SCRAPER.adScrapedUsd, 5)} |`,
         );
     }
     lines.push(
         '',
-        '| Livello | Attività | Eventi | Scraper | LLM | Totale cliente (ricerca) | Totale cliente (dataset) | Netto gestore (ricerca) | Netto gestore (dataset) |',
+        '| Livello | Annunci | Eventi | Scraper | LLM | Totale cliente (ricerca) | Totale cliente (dataset) | Netto gestore (ricerca) | Netto gestore (dataset) |',
         '|---|---|---|---|---|---|---|---|---|',
     );
     for (const tier of TIERS) {
-        for (const places of PLACE_COUNTS) {
-            const s = costEstimate(places, 'search', tier);
-            const d = costEstimate(places, 'dataset', tier);
+        for (const ads of AD_COUNTS) {
+            const s = costEstimate(ads, 'search', tier);
+            const d = costEstimate(ads, 'dataset', tier);
             const net = (e: CostEstimate) => (tier === 'FREE' ? '— (piano gratuito)' : usd('it', e.operatorNetUsd));
             lines.push(
-                `| ${tier} | ${count('it', places)} | ${usd('it', s.eventsUsd)} | ${usd('it', s.scraperUsd)} | ${usd('it', s.llmUsd)} | ${usd('it', s.customerTotalUsd)} | ${usd('it', d.customerTotalUsd)} | ${net(s)} | ${net(d)} |`,
+                `| ${tier} | ${count('it', ads)} | ${usd('it', s.eventsUsd)} | ${usd('it', s.scraperUsd)} | ${usd('it', s.llmUsd)} | ${usd('it', s.customerTotalUsd)} | ${usd('it', d.customerTotalUsd)} | ${net(s)} | ${net(d)} |`,
             );
         }
     }
@@ -94,23 +96,23 @@ export function italianTables(): string {
 /** English table for README.md: what a customer on the free plan pays, with the scraper apart. */
 export function englishTable(): string {
     const lines: string[] = [
-        '| Places | Report events | Google Maps Scraper (new search only) | AI | Total, new search | Total, your own dataset |',
+        '| Ads | Report events | Ad Library scraper (new search only) | AI | Total, new search | Total, your own dataset |',
         '|---|---|---|---|---|---|',
     ];
-    for (const places of PLACE_COUNTS) {
-        const s = costEstimate(places, 'search', 'FREE');
-        const d = costEstimate(places, 'dataset', 'FREE');
+    for (const ads of AD_COUNTS) {
+        const s = costEstimate(ads, 'search', 'FREE');
+        const d = costEstimate(ads, 'dataset', 'FREE');
         lines.push(
-            `| ${count('en', places)} | ${usd('en', s.eventsUsd)} | ${usd('en', s.scraperUsd)} | ${usd('en', s.llmUsd)} | ${usd('en', s.customerTotalUsd)} | ${usd('en', d.customerTotalUsd)} |`,
+            `| ${count('en', ads)} | ${usd('en', s.eventsUsd)} | ${usd('en', s.scraperUsd)} | ${usd('en', s.llmUsd)} | ${usd('en', s.customerTotalUsd)} | ${usd('en', d.customerTotalUsd)} |`,
         );
     }
     const e = PRICES.events;
     lines.push(
         '',
         `Prices on the Apify free plan. Paid plans get Store discounts: report ${usd('en', e.report.GOLD, 2)}–${usd('en', e.report.BRONZE, 2)}, ` +
-            `${usd('en', e.placeAnalyzed.GOLD, 4)}–${usd('en', e.placeAnalyzed.BRONZE, 4)} per place, ` +
-            `scraper ${usd('en', SCRAPER.placeScraped.GOLD, 4)}–${usd('en', SCRAPER.placeScraped.BRONZE, 4)} per place. ` +
-            `Scraper prices as listed by its developer on ${SCRAPER.readAt}; AI cost is the highest measured on real runs, at the free-plan rate of Apify's OpenRouter Actor (10× its paid-plan rate).`,
+            `${usd('en', e.adAnalyzed.GOLD, 4)}–${usd('en', e.adAnalyzed.BRONZE, 4)} per ad, ` +
+            `the scraper costs ${usd('en', SCRAPER.adScrapedUsd, 5)} per ad on every plan and may return, and bill, up to ${SCRAPER.overshootPerSource} ads more than the limit of each page or keyword (counted once in the table). ` +
+            `Scraper price as listed by its developer on ${SCRAPER.readAt}; AI cost is the highest measured on real runs, at the free-plan rate of Apify's OpenRouter Actor (10× its paid-plan rate).`,
     );
     return lines.join('\n');
 }
@@ -118,7 +120,7 @@ export function englishTable(): string {
 export const START = '<!-- pricing:start -->';
 export const END = '<!-- pricing:end -->';
 
-/** Replaces the block between the markers; throws if the markers are missing. */
+/** Reads the block between the markers; throws if the markers are missing. */
 export function replaceBlock(text: string, block: string): string {
     const start = text.indexOf(START);
     const end = text.indexOf(END);

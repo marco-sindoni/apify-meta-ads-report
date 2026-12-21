@@ -16,7 +16,7 @@ function sampleRecord(): TelemetryRecord {
     return buildTelemetryRecord(trace, { env: {}, now: new Date('2027-03-10T08:00:20Z') });
 }
 
-const config = { token: 'tok-secret', prefix: 'gmaps-report-telemetry' };
+const config = { token: 'tok-secret', prefix: 'meta-ads-report-telemetry' };
 
 afterEach(() => {
     vi.useRealTimers();
@@ -90,6 +90,6 @@ describe('createApifyTelemetrySink (research R3, R6)', () => {
             }),
         };
         await createApifyTelemetrySink(config, client).write(sampleRecord());
-        expect(calls).toEqual(['getOrCreate:gmaps-report-telemetry-2027-03', 'push:ds1:1']);
+        expect(calls).toEqual(['getOrCreate:meta-ads-report-telemetry-2027-03', 'push:ds1:1']);
     });
 });
