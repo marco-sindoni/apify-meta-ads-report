@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.specify
+specs
+docs
+test
+storage
+node_modules
+dist

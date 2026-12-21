@@ -1,0 +1,10 @@
+dist
+storage
+node_modules
+.specify
+.claude
+test/fixtures
+docs
+specs
+spike/openui/out
+src/compose/openui/library.json
