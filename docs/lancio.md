@@ -21,4 +21,4 @@ Quasi tutto passa da `scripts/launch.ts` (spec 002), che si può rilanciare senz
 
 ## Stato
 
-Pubblicato il 2026-12-21 (build 0.1.13) con i 7 task pubblici. Restano i passi manuali di Marco: https://claude.ai/artifact/FqV9dsfdc5vaVUKwZETkeB
+Pubblicato il 2026-12-21 (build 0.1.13) con i 7 task pubblici; build 0.1.14 dopo la revisione dello stesso giorno. Restano i passi manuali di Marco: https://claude.ai/artifact/FqV9dsfdc5vaVUKwZETkeB
