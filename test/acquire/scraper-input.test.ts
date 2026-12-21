@@ -15,7 +15,7 @@ describe('buildScraperInput', () => {
         ).toEqual({
             urls: urls.map((url) => ({ url })),
             limitPerSource: 20,
-            count: 40,
+            count: 100, // 2 pages × (20 + 30 over the limit)
             scrapeAdDetails: true,
             'scrapePageAds.activeStatus': 'all',
             'scrapePageAds.countryCode': 'ALL',

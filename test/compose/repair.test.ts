@@ -9,7 +9,7 @@ import { italian } from './helpers.js';
 
 const catalog = createCatalog();
 const store = createResultStore();
-catalog.run({ module: 'longevity', params: { topK: 7 } }, italian.ads, italian.quality, store);
+catalog.run({ module: 'longevity', params: { minDays: 7 } }, italian.ads, italian.quality, store);
 const runs: ExecutedRun[] = [
     { runId: 'longevity', module: 'longevity', params: store.params('longevity'), source: 'llm' },
 ];
@@ -30,7 +30,7 @@ describe('repairLayout (spec 012, US1, contracts/layout-repair.md)', () => {
         expect(valid(program)).toBe(false);
         const r = repair(program);
         expect(r.kinds).toEqual(['digits-to-placeholder']);
-        expect(r.program).toContain('CardHeader("Le {{longevity.params.topK}} pagine più costanti")');
+        expect(r.program).toContain('CardHeader("Le {{longevity.params.minDays}} pagine più costanti")');
         expect(r.ok).toBe(true);
     });
 

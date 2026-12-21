@@ -5,6 +5,14 @@ See what your competitors are advertising on Facebook and Instagram. Give their 
 ## What you get
 
 <!-- examples:start -->
+
+Example reports built from real Meta Ad Library data (open in your browser, no sign-in):
+
+- [Compare these activewear brands: who keeps ads running the longest, and which offers does each one use?](https://api.apify.com/v2/key-value-stores/iT1eO79xDWdmAbuew/records/example-activewear-en.html) (Gymshark, Vuori and lululemon, English)
+- [Quali sconti e offerte promuovono i marchi di materassi, e a chi?](https://api.apify.com/v2/key-value-stores/iT1eO79xDWdmAbuew/records/example-materassi-it.html) (keyword search in Italy, Italian: offers and audience)
+
+[![Top of the activewear example report](https://api.apify.com/v2/key-value-stores/iT1eO79xDWdmAbuew/records/example-activewear-en.png)](https://api.apify.com/v2/key-value-stores/iT1eO79xDWdmAbuew/records/example-activewear-en.html)
+
 <!-- examples:end -->
 
 Each run saves:
@@ -71,9 +79,9 @@ You pay per report and per analyzed ad. With a new collection you also pay the [
 
 | Ads | Report events | Ad Library scraper (new search only) | AI     | Total, new search | Total, your own dataset |
 | --- | ------------- | ------------------------------------ | ------ | ----------------- | ----------------------- |
-| 20  | $0.140        | $0.038                               | $0.034 | $0.212            | $0.174                  |
-| 100 | $0.300        | $0.098                               | $0.034 | $0.432            | $0.334                  |
-| 500 | $1.100        | $0.398                               | $0.034 | $1.532            | $1.134                  |
+| 20  | $0.140        | $0.038                               | $0.054 | $0.232            | $0.194                  |
+| 100 | $0.300        | $0.098                               | $0.054 | $0.452            | $0.354                  |
+| 500 | $1.100        | $0.398                               | $0.054 | $1.552            | $1.154                  |
 
 Prices on the Apify free plan. Paid plans get Store discounts: report $0.06–$0.10, $0.0016–$0.0020 per ad, the scraper costs $0.00075 per ad on every plan and may return, and bill, up to 30 ads more than the limit of each page or keyword (counted once in the table). Scraper price as listed by its developer on 2026-12-21; AI cost is the highest measured on real runs, at the free-plan rate of Apify's OpenRouter Actor (10× its paid-plan rate).
 <!-- pricing:end -->

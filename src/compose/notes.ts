@@ -4,7 +4,7 @@ import type { GeneratedText, UserNote, UserNoteCode } from './types.js';
 const MESSAGES: Record<UserNoteCode, string> = {
     'no-module-available': 'No analysis can run on this dataset.',
     'question-not-covered':
-        'Part of the question is not covered by the available analyses; the standard report is shown.',
+        'Part of the question is not covered by the available analyses; the report shows what the data can answer.',
     'advertiser-not-found': 'An advertiser in the question is not present in the data.',
     'module-unavailable': 'The analysis needed for the question cannot run on this dataset.',
     'selection-fallback': 'The question could not be turned into a valid analysis; the standard report is shown.',

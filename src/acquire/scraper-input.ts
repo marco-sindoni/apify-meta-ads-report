@@ -1,3 +1,4 @@
+import { ACQUIRE } from './constants.js';
 import type { AdSources, ScraperInput, SearchRequest } from './types.js';
 
 /** Meta Ad Library search URL for a keyword (plan R2). */
@@ -28,7 +29,9 @@ export function buildScraperInput(request: SearchRequest): ScraperInput {
     return {
         urls: urls.map((url) => ({ url })),
         limitPerSource: request.perSource,
-        count: request.maxAds,
+        // `count` stops the whole run and also counts the ads over the limit of each page: with several pages, room is
+        // left for them, or the last pages would get no ads (seen on a real run).
+        count: urls.length > 1 ? urls.length * (request.perSource + ACQUIRE.scraperOvershootPerSource) : request.maxAds,
         scrapeAdDetails: true,
         'scrapePageAds.activeStatus': request.activeStatus,
         'scrapePageAds.countryCode': request.sources.kind === 'keyword' ? request.sources.country : 'ALL',

@@ -53,10 +53,15 @@
 
 - [x] T030 Codice morto e test vecchi rimossi; script non più validi rimossi
 - [x] T031 Prezzi in `scripts/pricing/prices.ts`, README provvisorio, `docs/sviluppo.md`, CLAUDE.md aggiornato
-- [ ] T032 `npm run check` verde, CI verde, PR aperta
+- [x] T032 `npm run check` verde, CI verde, PR aperta
 
 ## Fase 8 – Run reali (tetto 5 $, registro in `docs/spese.md`)
 
-- [ ] T033 Actor privato sull'account di Marco, build dal branch
-- [ ] T034 10 domande reali su due casi (inserzionisti inglesi, parola chiave italiana); `docs/run-reali.md`
-- [ ] T035 Correzioni dalle run reali, merge su `main`
+- [x] T033 Actor privato sull'account di Marco, build dal branch
+- [x] T034 10 domande reali su due casi (inserzionisti inglesi, parola chiave italiana); `docs/run-reali.md`
+- [x] T035 Correzioni dalle run reali, merge su `main`
+
+## Esito delle run reali (2026-12-21)
+
+- 10 scelte attese su 10 e 10 impaginazioni scritte dall'AI su 10 (`docs/run-reali.md`), costo totale nel registro `docs/spese.md`.
+- Corretti: grafico a torta sempre "No data" (difetto ereditato dal primo actor), etichette sovrapposte sul telefono, filtri della domanda non applicati, titoli "Top 10" sopra tabelle più lunghe, terzo concorrente senza annunci quando le pagine precedenti superavano il limite (`count` dello scraper), testo della nota sulla domanda coperta solo in parte.

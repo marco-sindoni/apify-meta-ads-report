@@ -18,15 +18,15 @@ describe('pricing tables', () => {
         // 0.10 + 100 × 0.002 = 0.30 events; (100 + 30) × 0.00075 + 0.00005 scraper; LLM 10 × 0.0033 + 0.001 start.
         expect(search.eventsUsd).toBeCloseTo(0.3, 6);
         expect(search.scraperUsd).toBeCloseTo(0.09755, 6);
-        expect(search.customerTotalUsd).toBeCloseTo(0.43155, 6);
-        expect(costEstimate(100, 'dataset', 'FREE').customerTotalUsd).toBeCloseTo(0.334, 6);
+        expect(search.customerTotalUsd).toBeCloseTo(0.45155, 6);
+        expect(costEstimate(100, 'dataset', 'FREE').customerTotalUsd).toBeCloseTo(0.354, 6);
     });
 
     it('matches hand-computed developer margins', () => {
-        // GOLD, 20 ads, search: 0.8 × (0.06 + 0.032) − (0.0014 + 0.0001) = 0.0721.
-        expect(costEstimate(20, 'search', 'GOLD').operatorNetUsd).toBeCloseTo(0.0721, 6);
-        // BRONZE, 500 ads, dataset: 0.8 × 1.10 − 0.0009 = 0.8791.
-        expect(costEstimate(500, 'dataset', 'BRONZE').operatorNetUsd).toBeCloseTo(0.8791, 6);
+        // GOLD, 20 ads, search: 0.8 × (0.06 + 0.032) − (0.0025 + 0.0001) = 0.0710.
+        expect(costEstimate(20, 'search', 'GOLD').operatorNetUsd).toBeCloseTo(0.071, 6);
+        // BRONZE, 500 ads, dataset: 0.8 × 1.10 − 0.0014 = 0.8786.
+        expect(costEstimate(500, 'dataset', 'BRONZE').operatorNetUsd).toBeCloseTo(0.8786, 6);
         expect(costEstimate(100, 'search', 'FREE').operatorNetUsd).toBe(0);
     });
 

@@ -44,7 +44,7 @@ export const UNTRUSTED_RULE =
  */
 const LAYOUT_HINTS: Record<string, string> = {
     'digits-in-text':
-        'Digits in text: WRONG CardHeader("Top 5 ads"), RIGHT CardHeader("Top {{<run>.params.topK}} ads") or CardHeader("Longest-running ads"). Use only placeholders of "placeholders", or words without numbers; drop names with digits.',
+        'Digits in text: WRONG CardHeader("Top 5 ads"), RIGHT CardHeader("Longest-running ads"). Use only placeholders of "placeholders", or words without numbers; drop names with digits.',
     'wrong-language':
         'Every text (titles, subtitles, labels, captions, notes) must be in the language given by "language", also short ones: WRONG CardHeader("Offerte", "Ads found") in an Italian report, RIGHT CardHeader("Offerte", "Annunci trovati"). Translate the words of the data keys, never copy them.',
     'unresolved-reference':

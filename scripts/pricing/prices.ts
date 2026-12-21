@@ -43,15 +43,15 @@ export const OPENROUTER = Object.freeze({
 
 /** Highest costs measured on real runs, in USD per report (source files in `source`). */
 export const MEASURED = Object.freeze({
-    /** Platform usage of our run in dataset mode (100 ads). */
-    computeDatasetUsd: 0.0008,
+    /** Platform usage of our run in dataset mode (60 ads). */
+    computeDatasetUsd: 0.0013,
     /** Platform usage of our run in search mode (the run waits for the scraper). */
-    computeSearchUsd: 0.0014,
+    computeSearchUsd: 0.0025,
     /** LLM through Apify's OpenRouter proxy, whole composition, model token cost (paid-tier rate). */
-    llmUsd: 0.0033,
+    llmUsd: 0.0053,
     /** Anonymous run record (spec 013), paid by the developer. */
     telemetryUsd: 0.0001,
-    source: 'docs/run-reali.md, docs/run-reali-007.md, docs/run-reali-008.md, docs/run-reali-011.md, docs/run-reali-2026-12-19-domande-1-21.md, docs/run-reali-013.md',
+    source: 'docs/run-reali.md and docs/spese.md (first full set of 2026-12-21, slightly dearer)',
 });
 
 /** Ads of the minimum report (OUTPUT.minAds). */

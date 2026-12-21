@@ -39,7 +39,7 @@ const RULES = [
     '',
     'Common mistakes (WRONG, then RIGHT; keys here are examples, use the keys of the request):',
     '- WRONG (language "it"): CardHeader("Offerte", "Ads found")  RIGHT: CardHeader("Offerte", "Annunci trovati")',
-    '- WRONG: CardHeader("Top 5 ads")  RIGHT: CardHeader("Top {{longevity.params.topK}} ads") or CardHeader("Longest-running ads")',
+    '- WRONG: CardHeader("Top 5 ads")  RIGHT: CardHeader("Longest-running ads")',
     '- WRONG: TextContent("Many ads run for over 90 days")  RIGHT: TextContent("{{longevity.metrics.over90}} ads have been running for a quarter or more")',
     '- WRONG: Col("Offer", messaging.offers.offer)  RIGHT: offers = Query("get_report_data", {key: "messaging.offers"}, []) and Col("Offer", offers.offer)',
     '- WRONG: TextContent("Found " + m.activeAds), TextContent(@Count(q)), m.activeAds > m.over90 ? a : b  RIGHT: TextContent("{{longevity.metrics.activeAds}} ads found")',
@@ -105,6 +105,8 @@ export function describeKeys(
         });
         dataKeys.push({ key: `${id}.params`, type: 'params', description: 'Settings used for the run' });
         for (const [name, value] of Object.entries(run.params)) {
+            // Tables show every row, not topK of them: a "Top 10" title over 20 rows would be wrong (real runs).
+            if (name === 'topK') continue;
             const names = [name];
             // Fields of an object setting, e.g. rating.below (spec 009).
             if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
