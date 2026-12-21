@@ -10,7 +10,9 @@ import {
     advertiserOrder,
     byAdvertisers,
     countBy,
+    mergeRepeats,
     mode,
+    repeatsNote,
     share,
     untrusted,
 } from '../shared.js';
@@ -117,7 +119,10 @@ export function runMessaging(all: readonly Ad[], params: MessagingParams): Modul
     if (params.offer && withText.length > 0 && pool.length === 0) {
         notes.push({ code: 'offer-not-found', message: 'No ad uses the requested offer.' });
     }
-    const examples = [...pool].sort((a, b) => b.daysRunning - a.daysRunning || a.id.localeCompare(b.id));
+    const { ads: examples, repeats } = mergeRepeats(
+        [...pool].sort((a, b) => b.daysRunning - a.daysRunning || a.id.localeCompare(b.id)),
+    );
+    notes.push(...repeatsNote(repeats));
 
     const offers = tally(withText, (a) => a.offers).map(({ value, ...r }) => ({ offer: value, ...r }));
     const angles = tally(withText, (a) => a.angles).map(({ value, ...r }) => ({ angle: value, ...r }));
@@ -134,7 +139,10 @@ export function runMessaging(all: readonly Ad[], params: MessagingParams): Modul
             byAdvertiser: advertiserOrder(scoped).map((g) => ({
                 advertiser: g.name,
                 ads: g.ads.length,
-                offerShare: share(g.ads.filter((a) => a.offers.length > 0).length, g.ads.length),
+                offerShare: share(
+                    g.ads.filter((a) => a.offers.length > 0).length,
+                    g.ads.filter((a) => a.text !== null || a.title !== null).length,
+                ),
                 topOffer: mode(g.ads.flatMap((a) => a.offers)),
                 topAngle: mode(g.ads.flatMap((a) => a.angles)),
                 topCta: mode(g.ads.map((a) => a.cta)),

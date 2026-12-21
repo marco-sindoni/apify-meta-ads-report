@@ -11,10 +11,15 @@ describe('offers in ad texts', () => {
         ['Spedizione gratuita e 100 notti di prova', ['freeShipping', 'freeTrial']],
         ['Usa il codice SLEEP10', ['promoCode']],
         ['Get 20% off with code FIT20. Ends tonight', ['percentDiscount', 'promoCode', 'limitedTime']],
-        ['Free shipping on orders over $75', ['priceShown', 'freeShipping']],
+        ['Free shipping on orders over $75', ['freeShipping']],
         ['Envío gratis en tu pedido', ['freeShipping']],
         ['Kostenloser Versand und Garantie', ['freeShipping', 'guarantee']],
         ['Livraison offerte', ['freeShipping']],
+        ['📣NEW: the travel spray', ['newArrival']],
+        ['Hi there!\nNew Shadow Seamless', ['newArrival']],
+        ['Scopri la nuova collezione', ['newArrival']],
+        ['Now $1,299.00 only', ['priceShown']],
+        ['From 1.299,00 € per set', ['priceShown']],
         ['Just dropped: the new training set', ['newArrival']],
     ])('%s', (text, expected) => {
         expect(detectOffers(text).sort()).toEqual([...expected].sort());
@@ -26,6 +31,11 @@ describe('offers in ad texts', () => {
         'Il nostro codice etico',
         'Show up. Put the work in. Repeat',
         'Lighter by 10 kg',
+        'Meet your new favourite mattress',
+        'If you are new around here, welcome',
+        'Save $50 today',
+        'Get $100 off across 4 boxes',
+        'Risparmi 50€ di sconto',
     ])('finds no offer in: %s', (text) => expect(detectOffers(text)).toEqual([]));
 
     it('does not read a percentage as a deadline', () => {

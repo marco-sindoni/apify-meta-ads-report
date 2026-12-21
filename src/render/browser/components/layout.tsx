@@ -1,7 +1,7 @@
 import type { ComponentRenderProps } from '@openuidev/react-lang';
 import { useState, type ReactNode } from 'react';
 import { Boundary } from '../Boundary.js';
-import { useReport } from '../context.js';
+import { textOf, useReport } from '../context.js';
 import { Markdown } from '../markdown.js';
 
 type Props<P> = ComponentRenderProps<P>;
@@ -94,12 +94,18 @@ export function TextContent({ props }: Props<{ text: string; size?: string }>) {
     );
 }
 
-export function Callout({ props }: Props<{ variant: string; title: string; description: string }>) {
+export function Callout({ props }: Props<{ variant: string; title: string; description: unknown }>) {
+    // A column of a table (e.g. the notes of a run) is a list, one item per row; without rows there is nothing to say.
+    const items = Array.isArray(props.description)
+        ? props.description.map((d) => textOf(d)).filter(Boolean)
+        : undefined;
+    if (items?.length === 0) return null;
+    const text = items ? (items.length === 1 ? items[0]! : items.map((i) => `- ${i}`).join('\n')) : props.description;
     return (
         <div className={`r-callout r-callout-${props.variant ?? 'info'}`} role="note">
             {props.title ? <strong className="r-callout-title">{props.title}</strong> : null}
             <div className="r-text">
-                <Markdown text={String(props.description ?? '')} />
+                <Markdown text={String(text ?? '')} />
             </div>
         </div>
     );

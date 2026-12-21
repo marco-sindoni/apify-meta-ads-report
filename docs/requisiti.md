@@ -12,7 +12,7 @@ Priorità: **MVP** = necessario al primo lancio · **Dopo** = successivo al lanc
 | O2 | Base di codice: copia del primo actor (`apify-gmaps-report-actor` @ `7facaa2`), adattata | Deciso | MVP |
 | O3 | Delega: Claude decide spec, piano, task, merge e pubblicazione senza chiedere; tetto di spesa 5 $ per tutte le run reali del progetto | Deciso | MVP |
 | O4 | Promozione: 7 task pubblici in inglese (pagine di atterraggio SEO), creati via API (`scripts/launch/tasks.ts`) | Fatto | MVP |
-| O5 | Al termine: pagina HTML per Marco con i soli passi manuali, con le spunte | Deciso | MVP |
+| O5 | Al termine: pagina HTML per Marco con i soli passi manuali, con le spunte | Fatto | MVP |
 
 ## 2. Dati
 

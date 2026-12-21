@@ -102,6 +102,8 @@ const CODED: Record<string, LabelKind> = {
     formats: 'format',
     platforms: 'platform',
 };
+/** Longest list of values written in full; the rest is counted. */
+const MAX_LISTED = 6;
 const HIDDEN = new Set(['topK']);
 /** Shown even when equal to the default: it says what the table is. */
 const ALWAYS = new Set(['groupBy']);
@@ -119,7 +121,11 @@ export function pageFilters(runs: readonly ExecutedRun[], catalog: Catalog, loca
     const lang = locale.texts;
     const words = VALUES[lang];
     const num = (v: unknown) => formatNumber(v, 'decimal', locale.numberLocale);
-    const list = (v: unknown, each: (x: unknown) => string) => (Array.isArray(v) ? v.map(each).join(', ') : each(v));
+    const list = (v: unknown, each: (x: unknown) => string) => {
+        if (!Array.isArray(v)) return each(v);
+        const shown = v.slice(0, MAX_LISTED).map(each).join(', ');
+        return v.length > MAX_LISTED ? `${shown}… (+${num(v.length - MAX_LISTED)})` : shown;
+    };
 
     const value = (name: string, v: unknown): string => {
         const kind = CODED[name];

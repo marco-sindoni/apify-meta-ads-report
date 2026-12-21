@@ -1,6 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import type { AcceptedResult } from '../../../src/data/types.js';
 import { MAX_BARS, PAGE_SIZE } from '../../../src/render/browser/components/chart-data.js';
+import { curious } from '../../modules/helpers.js';
 import { composeWith, manyAds, metaFor, render } from '../helpers.js';
 import { closeBrowser, openReport } from './helpers.js';
 
@@ -16,6 +17,7 @@ function manyPages(): AcceptedResult {
         advertiserId: `page-${i % PAGES}`,
         advertiserName: `A page with quite a long name, number ${i % PAGES}`,
         active: true,
+        text: `Ad text ${i}`, // no repeats, so no note
         daysRunning: 1 + i,
     }));
     return { ...data, ads };
@@ -62,6 +64,24 @@ describe('large data and small screens', async () => {
         await r.page.locator('.r-pager button', { hasText: 'Next' }).click();
         expect(await r.page.innerText('.r-pager')).toMatch(/Page 2 of/);
         expect(await r.page.innerText('.r-table tbody tr >> nth=0')).not.toBe(first);
+        await r.close();
+    });
+});
+
+describe('stacked columns on a phone', () => {
+    it('stand on the same base line', async () => {
+        const data = curious('en');
+        const layout = `root = Stack([c])
+a = Query("get_report_data", {key: "audience.ages"}, [])
+c = Card([CardHeader("Reach by age"), BarChart(a.age, [Series("Women", a.female), Series("Men", a.male)], "stacked")])`;
+        const composition = await composeWith(data, { layout });
+        expect(composition.origin.layout).toBe('llm');
+        const r = await openReport(render(composition, metaFor(data)).html, { width: 390 });
+        const bottoms = await r.page.$$eval('.r-vbar-track', (tracks) =>
+            tracks.map((t) => Math.round(t.firstElementChild!.getBoundingClientRect().bottom)),
+        );
+        expect(bottoms.length).toBeGreaterThan(3);
+        expect(new Set(bottoms).size).toBe(1);
         await r.close();
     });
 });

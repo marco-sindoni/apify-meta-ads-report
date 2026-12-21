@@ -28,9 +28,9 @@ const RULES = [
     'The data are already computed: you choose how to show them and write short titles and explanations.',
     'Rules:',
     `1. Data only by reference: read tables, aggregates, metrics and params with Query("${DATA_TOOL}", {key: "<key>"}, []) using only keys of "dataKeys", then use fields of the result (e.g. q.name). Query defaults are always [] or {}. A data key is not a name: always read it with a Query first.`,
-    '2. Never write a number, a digit or a number in words in any text: titles, subtitles, texts, callouts, labels and captions. Every number in a text is a placeholder {{<key>}} with a key of "placeholders", e.g. "{{longevity.metrics.activeAds}} ads still running"; dates, years and percentages too (never "in 2026", "30 days" or "-20%" in text): use placeholders, or words without numbers such as "last month" or "over a quarter". Never copy names that contain digits into text: show them through Query data.',
+    '2. Never write a number, a digit or a number in words in any text: titles, subtitles, texts, callouts, labels and captions. Every number in a text is a placeholder {{<key>}} with a key of "placeholders", e.g. "Ads still running: {{longevity.metrics.activeAds}}"; dates, years and percentages too (never "in 2026", "30 days" or "-20%" in text): use placeholders, or words without numbers such as "last month" or "over a quarter". Never copy names that contain digits into text: show them through Query data.',
     '3. No operators, conditions, @functions, $variables or number literals: only text, components, Query results and their fields. Lists are already sorted and cut by the analysis: show them as they are.',
-    '4. Write every text in the language given by "language", with no word in another language: titles, subtitles, texts, labels and captions, also the short ones. The keys and examples here are in English: translate them. Keep texts short and factual; answer the question with the data that exist.',
+    '4. Write every text in the language given by "language", with no word in another language: titles, subtitles, texts, labels and captions, also the short ones. The keys and examples here are in English: translate them. Keep texts short and factual; put a count after its label, so the text is right also when it is one ("Ads still running: {{<key>}}"); answer the question with the data that exist.',
     '5. If a result is empty or has notes, say so in a Callout instead of showing empty tables or charts.',
     '6. Codes such as percentDiscount, socialProof or carousel in the data are translated by the page: never copy them into text, write them in plain words. For ads show the text and the link column (libraryUrl). Reach sums are not unique people.',
     `7. The first line is root = Stack([...]). Use at most eighty statements. Answer with the program only: no text before or after it, no explanations and no code fence.`,
@@ -40,9 +40,9 @@ const RULES = [
     'Common mistakes (WRONG, then RIGHT; keys here are examples, use the keys of the request):',
     '- WRONG (language "it"): CardHeader("Offerte", "Ads found")  RIGHT: CardHeader("Offerte", "Annunci trovati")',
     '- WRONG: CardHeader("Top 5 ads")  RIGHT: CardHeader("Longest-running ads")',
-    '- WRONG: TextContent("Many ads run for over 90 days")  RIGHT: TextContent("{{longevity.metrics.over90}} ads have been running for a quarter or more")',
+    '- WRONG: TextContent("Many ads run for over 90 days")  RIGHT: TextContent("Ads running for a quarter or more: {{longevity.metrics.over90}}")',
     '- WRONG: Col("Offer", messaging.offers.offer)  RIGHT: offers = Query("get_report_data", {key: "messaging.offers"}, []) and Col("Offer", offers.offer)',
-    '- WRONG: TextContent("Found " + m.activeAds), TextContent(@Count(q)), m.activeAds > m.over90 ? a : b  RIGHT: TextContent("{{longevity.metrics.activeAds}} ads found")',
+    '- WRONG: TextContent("Found " + m.activeAds), TextContent(@Count(q)), m.activeAds > m.over90 ? a : b  RIGHT: TextContent("Ads found: {{longevity.metrics.activeAds}}")',
     '- WRONG: Col("Name", @Each(q, "item", item.name)), @Sort(q, "ads", "desc"), q[0].name  RIGHT: Col("Name", q.name)',
     '- WRONG: Query("get_report_data", {key: "longevity.ads"}, [{name: "Example"}])  RIGHT: Query("get_report_data", {key: "longevity.ads"}, [])',
 ].join('\n');
@@ -97,12 +97,15 @@ export function describeKeys(
             dataKeys.push({ key: `${id}.metrics.${m.name}`, type: 'metric', description: m.description });
             descriptions.set(`${id}.metrics.${m.name}`, m.description);
         }
-        dataKeys.push({
-            key: `${id}.notes`,
-            type: 'notes',
-            description: 'Notes of the run',
-            columns: ['code', 'message'],
-        });
+        // Offered only when there are some: an empty notes card says nothing.
+        if (!isEmpty(store, `${id}.notes`)) {
+            dataKeys.push({
+                key: `${id}.notes`,
+                type: 'notes',
+                description: 'Notes of the run',
+                columns: ['code', 'message'],
+            });
+        }
         dataKeys.push({ key: `${id}.params`, type: 'params', description: 'Settings used for the run' });
         for (const [name, value] of Object.entries(run.params)) {
             // Tables show every row, not topK of them: a "Top 10" title over 20 rows would be wrong (real runs).
@@ -141,7 +144,7 @@ export function buildLayoutContext(
                 runId: run.runId,
                 module: run.module,
                 title: catalog.declaration(run.module).title,
-                params: markParams(run.params),
+                params: markParams(Object.fromEntries(Object.entries(run.params).filter(([k]) => k !== 'topK'))),
                 package: topK === undefined ? pkg : { ...pkg, selection: pkg.selection.slice(0, topK) },
             };
         }),

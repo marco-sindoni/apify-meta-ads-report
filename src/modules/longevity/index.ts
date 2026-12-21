@@ -8,6 +8,8 @@ import {
     advertiserOrder,
     byAdvertisers,
     median,
+    mergeRepeats,
+    repeatsNote,
     share,
 } from '../shared.js';
 import { defineModule, type ModuleResult, type Note } from '../types.js';
@@ -67,11 +69,13 @@ export function runLongevity(all: readonly Ad[], params: LongevityParams): Modul
             values: { minDays: params.minDays },
         });
     }
+    const rows = mergeRepeats(ranked);
+    notes.push(...repeatsNote(rows.repeats));
     const over30 = active.filter((a) => a.daysRunning >= 30).length;
     const over90 = active.filter((a) => a.daysRunning >= 90).length;
     return {
         tables: {
-            ads: ranked.map((a, i) => adRow(a, i + 1)),
+            ads: rows.ads.map((a, i) => adRow(a, i + 1)),
             byAdvertiser: advertiserOrder(active).map((g) => ({
                 advertiser: g.name,
                 activeAds: g.ads.length,
@@ -81,7 +85,7 @@ export function runLongevity(all: readonly Ad[], params: LongevityParams): Modul
                 medianDays: median(g.ads.map((a) => a.daysRunning)),
             })),
         },
-        selection: ranked.slice(0, params.topK).map((a, i) => adSelection(a, i + 1)),
+        selection: rows.ads.slice(0, params.topK).map((a, i) => adSelection(a, i + 1)),
         aggregates: {},
         metrics: {
             activeAds: active.length,
@@ -113,7 +117,7 @@ export const longevityModule = defineModule<LongevityParams>({
     tables: [
         {
             name: 'ads',
-            description: 'Running ads, longest running first',
+            description: 'Running ads, longest running first, one row per text of an advertiser',
             columns: AD_ROW_COLUMNS,
             summaryColumns: ['rank', 'advertiser', 'daysRunning', 'format', 'versions', 'text', 'libraryUrl'],
             adKey: 'id',
