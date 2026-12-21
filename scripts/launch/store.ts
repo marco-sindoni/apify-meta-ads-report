@@ -2,6 +2,7 @@
 import { MINIMAL_MAX_TOTAL_CHARGE_USD, PRICES, type TierPrices } from '../pricing/prices.js';
 
 export const ACTOR_NAME = 'meta-ads-competitor-report';
+export const ACTOR_VERSION = '0.1';
 
 export const STORE_PAGE = Object.freeze({
     title: 'Meta Ads Competitor Report: Facebook & Instagram Ad Analysis',

@@ -3,7 +3,7 @@
  *
  *   NODE_USE_ENV_PROXY=1 npx tsx scripts/launch.ts <step> --confirm
  *
- * setup       private: price list, run options, example input, texts, monthly telemetry cleanup
+ * setup       private: price list, run options, example input, texts, telemetry variables and monthly cleanup
  * test-tasks  PAID: one run of each public task (or of the names given); reports in out/launch/. Log it in docs/spese.md
  * publish     PUBLIC: shows the Actor in Apify Store
  * tasks       PUBLIC: creates or updates the example tasks by name
@@ -12,7 +12,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { ApifyClient } from 'apify-client';
-import { ACTOR_NAME, CLEANUP, pricingInfo, RUN_OPTIONS, STORE_PAGE } from './launch/store.js';
+import { ACTOR_NAME, ACTOR_VERSION, CLEANUP, pricingInfo, RUN_OPTIONS, STORE_PAGE } from './launch/store.js';
 import { PUBLIC_TASKS } from './launch/tasks.js';
 
 const API = 'https://api.apify.com/v2';
@@ -75,6 +75,16 @@ async function setup(user: string): Promise<void> {
         await api('PUT', `/acts/${String(actor.id)}`, {
             pricingInfos: [...past, { ...next, createdAt: now, startedAt: now }],
         });
+    }
+
+    // Telemetry switch, scoped token and operator ID, copied from this environment when present (docs/sviluppo.md).
+    // They reach the runs with the next build.
+    for (const name of ['REPORT_TELEMETRY', 'REPORT_TELEMETRY_TOKEN', 'REPORT_TELEMETRY_OPERATOR_USER_ID']) {
+        const value = process.env[name];
+        const path = `/acts/${String(actor.id)}/versions/${ACTOR_VERSION}/env-vars`;
+        if (!value || (await items(path)).some((v) => v.name === name)) continue;
+        await api('POST', path, { name, value, isSecret: name.endsWith('TOKEN') });
+        console.log(`Environment variable ${name} set.`);
     }
 
     const cleanup = await api('GET', `/acts/${user}~${CLEANUP.actorName}`);
