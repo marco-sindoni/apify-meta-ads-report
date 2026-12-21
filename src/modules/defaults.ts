@@ -1,0 +1,31 @@
+import type { Ad, QualityReport } from '../data/types.js';
+import type { Catalog } from './catalog.js';
+import { createResultStore, type ResultStore } from './store.js';
+import type { RunContext } from './types.js';
+
+export interface DefaultRunSummary {
+    runId: string;
+    module: string;
+    metrics: Record<string, number>;
+    notes: string[];
+}
+
+/** Runs every registered and available module with its default settings (FR-023, research R10). */
+export function runDefaultModules(
+    catalog: Catalog,
+    ads: readonly Ad[],
+    quality: QualityReport,
+    context: RunContext = {},
+): { store: ResultStore; summary: DefaultRunSummary[] } {
+    const store = createResultStore();
+    const summary: DefaultRunSummary[] = [];
+    for (const module of catalog.moduleIds()) {
+        if (!quality.modules[module]?.available) continue;
+        if (catalog.declaration(module).inDefaultReport === false) continue;
+        const outcome = catalog.run({ module }, ads, quality, store, context);
+        if (outcome.status !== 'ok') continue;
+        const pkg = store.composerPackage(outcome.runId);
+        summary.push({ runId: outcome.runId, module, metrics: pkg.metrics, notes: pkg.notes.map((n) => n.code) });
+    }
+    return { store, summary };
+}

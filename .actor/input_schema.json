@@ -1,0 +1,84 @@
+{
+  "title": "Meta Ads Competitor Report input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "question": {
+      "title": "Question",
+      "type": "string",
+      "description": "What do you want to know? E.g. \"Which ads has my competitor kept running the longest?\" or \"What discounts are they promoting?\" Leave empty for a complete standard report. Questions are logged anonymously to improve the service (see Privacy in the README).",
+      "editor": "textarea",
+      "maxLength": 500,
+      "prefill": "Which ads keep running the longest, and what do they offer?"
+    },
+    "advertisers": {
+      "title": "Competitor pages",
+      "type": "array",
+      "description": "From 1 to 10 Facebook page URLs, e.g. https://www.facebook.com/Gymshark, or Meta Ad Library URLs of a page. Instagram ads of the same advertiser are included. Ignored when an existing dataset ID is given.",
+      "editor": "stringList",
+      "maxItems": 10,
+      "prefill": ["https://www.facebook.com/Gymshark"],
+      "sectionCaption": "Analyze specific advertisers"
+    },
+    "maxAdsPerAdvertiser": {
+      "title": "Maximum ads per page",
+      "type": "integer",
+      "description": "Upper limit of ads analyzed for each competitor page, the most seen first. It keeps the cost predictable (see \"How much does it cost\" in the README).",
+      "default": 50,
+      "prefill": 20,
+      "minimum": 10,
+      "maximum": 200
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Search the whole Ad Library instead of specific pages, e.g. \"running shoes\". Used only when no competitor page is given.",
+      "editor": "textfield",
+      "maxLength": 100,
+      "sectionCaption": "Or search ads by keyword"
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Two-letter code of the country where the ads are shown, e.g. \"US\" or \"IT\", or \"ALL\". Used with the keyword.",
+      "editor": "textfield",
+      "default": "ALL"
+    },
+    "maxAds": {
+      "title": "Maximum ads for the keyword",
+      "type": "integer",
+      "description": "Upper limit of ads analyzed in a keyword search.",
+      "default": 100,
+      "minimum": 20,
+      "maximum": 500
+    },
+    "activeStatus": {
+      "title": "Which ads",
+      "type": "string",
+      "description": "Only ads running now, or also ads that have ended.",
+      "editor": "select",
+      "enum": ["active", "all"],
+      "enumTitles": ["Running now", "Running and ended"],
+      "default": "active",
+      "sectionCaption": "Options"
+    },
+    "reportLanguage": {
+      "title": "Report language",
+      "type": "string",
+      "description": "Language of the whole report. Ad texts stay in their original language.",
+      "editor": "select",
+      "enum": ["en", "it"],
+      "enumTitles": ["English", "Italiano"],
+      "default": "en"
+    },
+    "datasetId": {
+      "title": "Existing dataset ID",
+      "type": "string",
+      "resourceType": "dataset",
+      "resourcePermissions": ["READ"],
+      "description": "Optional: ID (or \"username~dataset-name\") of a dataset already produced by curious_coder/facebook-ads-library-scraper or apify/facebook-ads-scraper. When set, nothing is scraped and pages and keyword are ignored; at most 1,000 ads are analyzed.",
+      "sectionCaption": "Use existing data"
+    }
+  },
+  "required": []
+}

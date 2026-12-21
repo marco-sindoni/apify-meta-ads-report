@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Meta Ads Competitor Report output",
+  "properties": {
+    "report": {
+      "type": "string",
+      "title": "Interactive report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/report.html"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Summary",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=summary"
+    },
+    "details": {
+      "type": "string",
+      "title": "Ad details (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/ads.json"
+    }
+  }
+}

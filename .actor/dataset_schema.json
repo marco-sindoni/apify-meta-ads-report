@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "summary": {
+      "title": "Summary",
+      "transformation": {
+        "fields": ["query", "adsAnalyzed", "keyFindings", "reportUrl", "detailsUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Question",
+            "format": "text"
+          },
+          "adsAnalyzed": {
+            "label": "Ads analyzed",
+            "format": "number"
+          },
+          "keyFindings": {
+            "label": "Key findings",
+            "format": "array"
+          },
+          "reportUrl": {
+            "label": "Interactive report",
+            "format": "link"
+          },
+          "detailsUrl": {
+            "label": "Details (JSON)",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

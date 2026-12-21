@@ -1,0 +1,3647 @@
+[{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1201251448800306",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-12-21T08:00:00.000Z",
+  "adArchiveId": "1201251448800306",
+  "collationCount": 4,
+  "collationId": "28629748179990776",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": {
+      "pageId": "972580992599265",
+      "pageIsDeleted": false,
+      "pageProfileUri": "https://www.facebook.com/61586490901653/",
+      "pageName": "Victor Sanchez"
+    },
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/735133856_3462114180608587_8448112466841632917_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jsbu6ovt_CgQ7kNvwFRhxLr&_nc_oc=Adqgx__f3WK9gNXRA70rV1vpOM_zy7rOGcJxe0ptICyo-52yIyJ7Y80fEnt0EQmpYjI&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVT5lfa2zrDVgYPUdz5evGm_w4Aa0W5lRUd9WVAqVsf_Q&oe=6B2F7A25",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/734128874_1437434138430534_5836795392104476332_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Ue8P2e9XqPcQ7kNvwFKnA0H&_nc_oc=Adq__Cjh0F6dGQBjypBpgob7RtFzG7hk1lb_wcWzsCBAMaOsk0y8lvx7Y4XjCY3alzM&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQX4jIcOO1fgKFuTsE-TxhRIr1yKFfge-377JBAXLaHkGw&oe=6B2F5358",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/733890451_3730073953811830_5906798079029596453_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=3Wc1Xa_-ofMQ7kNvwHj_v7E&_nc_oc=AdrasDc_-6r-aIaSdem8_TrndEIzJGVyDyW5PpSpGDFDXfZKTnOGVXTnMBAD2eacNvQ&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVQPTEMUrB4gtO8SMeCqF183Og6dq6hIaTxODKmxSRwGA&oe=6B2F6248",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/734067710_3425591070940774_9208879061645950219_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=p-EurYQ8GA8Q7kNvwGnhY3z&_nc_oc=AdomJ6rG8mCdKrv4m56zs8pi4m2326E5PYzHcLiN6X1xPbCuUCWsKRT-oUkHEubmfaY&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQWBg91Uf9NyppgoIDjvvXW8AmiEHTGGyqIgnQe97FhaSQ&oe=6B2F6259",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/734152623_2027153687901673_8054329735831720872_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=_3CjsqA8qmcQ7kNvwFJ82eS&_nc_oc=AdpKR8N4j1f23KlbaxuQN5b0fto9fXy4eqn-J7OtsTPYDkPznv4hfC33MyFkkyHEAKQ&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVcuPt5S1iyjYxdgpTKpqBRe4AnSaczuzp8AL5DCZsqfQ&oe=6B2F6F6E",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": true,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797840000,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1917103678879810",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-12-21T08:00:00.000Z",
+  "adArchiveId": "1917103678879810",
+  "collationCount": 5,
+  "collationId": "1072075939164991",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": {
+      "pageId": "972580992599265",
+      "pageIsDeleted": false,
+      "pageProfileUri": "https://www.facebook.com/61586490901653/",
+      "pageName": "Victor Sanchez"
+    },
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/736045327_1027347146654987_5424245345270531657_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8wcgf9me9ZMQ7kNvwFf2RcM&_nc_oc=AdpLizRFXdvyt5nedHFVpipIWN7ihpFcI6ACuTNvXdsC0FGIZAlzpWSWpFgQWAD-7aY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXNno_QjviLgh4s_n5jDRr9wy4IzAD7z2ZriH3BeP5jWA&oe=6B2F6FDD",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/733565520_1590558782411558_8850428823436238392_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=k0HkHJyrB_YQ7kNvwGYSlPT&_nc_oc=AdrgQZOARRDR-geyGaCpmnaFKpndS7cavwU0G9TVKJQ6THzC-b0gX9wEWhma5cFZoSk&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQX2f6Ofo6fzhIvFgqHL2_jgmTRLGsUzgmNejRjOslQGQA&oe=6B2F8078",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/733955368_1767217844459074_3418107483748879332_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=egzDhw0xansQ7kNvwF6QxFR&_nc_oc=Adq9SiqygGrh5ipjyARCrjiE1ejslNtW7XQoNUMJAPCg7tbVnEs0gaBfqzsPZldFo-4&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQUa4MTvz0NN6i1ZC4XhBKlRUAAvDnZ59J6etpNcnyvPiA&oe=6B2F59ED",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/735636708_1719899365955579_7423899762042400642_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=z2qT-PaLWvgQ7kNvwG97p0N&_nc_oc=AdopQHSS2Q48mpP7UYXkd3kHs6KCjxIGJQmEempRC-FRWKbs5GUiyiZviyY_OMifyEA&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXh5WjEOihuF_IoUbzTe9FRyg8DaKheNURt9dvBxJzUtg&oe=6B2F6E80",
+        "resizedImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/735457414_2168277273954031_7753189294510647274_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=0ynGGLM-r2YQ7kNvwEpYPg1&_nc_oc=Adp2qnQ6Dkqe40nU0Ia46O7p26VfpZFgDbsmVsYBSImyn5zmeGZKPG_730P3Mo3FjJs&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQU9GZHSLGa63v6px4JTUWc2hVqC41y-_O5Cgo5o3DJ6cA&oe=6B2F77D8",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": true,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797840000,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "867314796334129",
+  "startDateFormatted": "2026-03-12T07:00:00.000Z",
+  "endDateFormatted": "2026-06-13T07:00:00.000Z",
+  "adArchiveId": "867314796334129",
+  "collationCount": 1,
+  "collationId": "1987121909352261",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": {
+      "pageId": "129669023798560",
+      "pageIsDeleted": false,
+      "pageProfileUri": "https://www.facebook.com/Gymshark/",
+      "pageName": "Gymshark"
+    },
+    "pageId": "850846504772605",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/61581593916599/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "MARIA AMDR FIT",
+    "pageProfilePictureUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/650714155_1311753071000229_2736961903327270379_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_aid=0&_nc_ohc=-XPRKHlVqUMQ7kNvwGFZgHV&_nc_oc=Adokq5ctips6nq6_83Qo5uDkpp2dzZ-z_ayJtXOOyGNR_rQYQcVj3vBQ5nO7LubKPQc&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQV0EsfgzcfcOMRGVqSWtKc9b60GyFMAPfc54hVs19WEbA&oe=6B2F6D2F",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Shop Gymshark men's & women's gym clothing, exclusively online. Enjoy lasting quality, supreme comfort & the perfect fit. Free delivery on orders over 75€.",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQOBgDQrf3MTY946l1bKmSKhootTNaN_4zUaMI7Utb3w5lwhyLXvExhDIBCOj0oaK5YGzm78tEVR7DSbyQi2Eruir7MIdfI3VtKrQADOhQhsmQ.mp4?_nc_cat=110&_nc_sid=b66105&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Z_sblD5mYgoQ7kNvwFnJG59&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE4MzI0MDI1ODc0NzU0ODYsImFzc2V0X2FnZV9kYXlzIjoyOTAsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=f16f31618d28eeea&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC85MjQ1NzRFOThDNUM0NjRDNDNGMjAzRDNBQzI0QkRBMF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NENEVFQjA4RTU2OTk5Q0UxNUU4MDM3QTY2NDVGNjkzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa8-P6U76PBBhUCKAJDMywXQDIqfvnbItEYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UzO60HAH2qSRUdl06IK6C6rbsXXxuj5ws807K6EPXnVUI3Vd_qXrW2OYYs4ER_cOfif_qQwYgaK31pw68ks8jRWO8XcarBHA8OupZ6BBjDcM_c-Glhl9kLgVvtY&oh=00_AQWi5G7nLxqnLNtl4lAurOymPM1rnfV7sRuyLnOjcaUQaw&oe=6B2F71AE",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/650107541_2190103548461823_7231191879244480697_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=wf_bGdbkwaQQ7kNvwFvwzeb&_nc_oc=Ador8Kyg0oDEX6FtC-YeExBpLub-uxI0KSVKcLRT9UVpDF3wTpfyXJkzxOrQkW_uvcg&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQUewTjLAt2pisEw3LEBk_5pFRlBSKSibHr_PuqZrHQBoQ&oe=6B2F6B83",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQPmhe4hPgfAS9xMu77V_zpiPgB1GSOofgylHr81yruk6IbvGUq-mH3kb_wexzwEaL3MDMLZB-RZmyhimjjvoWIaetmGsLDU3OC9g0lGHg.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=z2Xu8QFhWRgQ7kNvwE8gXx7&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTgzMjQwMjU4NzQ3NTQ4NiwiYXNzZXRfYWdlX2RheXMiOjI5MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U7_gtRwQR95bmPVpx7jcQ3ow3JtOLQB0V9bC13-KDOZZ-X_gnhKM1H9Y6SATqpYXvDb2a3CYmzbe_NuW33cxdBgOsAUu2tztdptCgjz6TMstbkfCV19QcaFN8Ws&oh=00_AQV91M2lMTjYd-Rk7D0xDmZ_dVVSPaU9A3sc9spPKQ1syg&oe=6B2F6D40",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "Ya están aquí tus nuevos imprescindibles para entrenar 👀",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Shop Gymshark men's & women's gym clothing, exclusively online. Enjoy lasting quality, supreme comfort & the perfect fit. Free delivery on orders over 75€.",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Compra ahora",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQOBgDQrf3MTY946l1bKmSKhootTNaN_4zUaMI7Utb3w5lwhyLXvExhDIBCOj0oaK5YGzm78tEVR7DSbyQi2Eruir7MIdfI3VtKrQADOhQhsmQ.mp4?_nc_cat=110&_nc_sid=b66105&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Z_sblD5mYgoQ7kNvwFnJG59&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE4MzI0MDI1ODc0NzU0ODYsImFzc2V0X2FnZV9kYXlzIjoyOTAsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=f16f31618d28eeea&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC85MjQ1NzRFOThDNUM0NjRDNDNGMjAzRDNBQzI0QkRBMF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NENEVFQjA4RTU2OTk5Q0UxNUU4MDM3QTY2NDVGNjkzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa8-P6U76PBBhUCKAJDMywXQDIqfvnbItEYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UzIs7wDZdrlneNur_pCySQWzMMjqX5nt8jiOkZO5HDZq6D2pkC3mJrxyfrxokve4Wl8rbSPdt_psxrQpRELGvVZegd7HCt4H70ryg-iZCfEnxSBCidSDN9eyBNg&oh=00_AQWRRJlDMqaWP4I7a8SHPyVNHEJBSO1WkIbVHZ1VT65xUA&oe=6B2F71AE",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/651000204_2187892241955410_3217358528986624359_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=6V7wneqb2fIQ7kNvwFlwRC6&_nc_oc=AdoI3EjJgm0ygAWve5tgYcnIs_KXdcY1sLU6CWxmRltOU701Ong2LSK2v-UdbRoELjU&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXaJpzsvCXzfXcD7x31fziAztZvrPV-iI2IYEmWdH7Ajg&oe=6B2F51E9",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQPmhe4hPgfAS9xMu77V_zpiPgB1GSOofgylHr81yruk6IbvGUq-mH3kb_wexzwEaL3MDMLZB-RZmyhimjjvoWIaetmGsLDU3OC9g0lGHg.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=z2Xu8QFhWRgQ7kNvwE8gXx7&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTgzMjQwMjU4NzQ3NTQ4NiwiYXNzZXRfYWdlX2RheXMiOjI5MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U7YMsEE4Basywn-0VUfMnOTYBaLwiokJSrG9FU6TyhS2Ovqn4iqKhiLk_OjV30nifzPxjiLCMKU3giFaflJ0B8UeVaUO3I9gv2caKmO432Ch53dGN5UzNQBlIhY&oh=00_AQXjU_ZUndnkZejSTLqjqFQTFBDQIzVoapYjcQ4J8nsBkg&oe=6B2F6D40",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [],
+    "pageCategories": [
+      "Public figure",
+      "Digital Creator"
+    ],
+    "pageLikeCount": 68444,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1781334000,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "THREADS"
+  ],
+  "startDate": 1773298800,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2146111439489893",
+  "startDateFormatted": "2026-03-26T07:00:00.000Z",
+  "endDateFormatted": "2026-06-11T07:00:00.000Z",
+  "adArchiveId": "2146111439489893",
+  "collationCount": 8,
+  "collationId": "1193720922378650",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/656126655_2414253592350694_7696471576237674723_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Kwwb8eBzXSkQ7kNvwEPuyEZ&_nc_oc=AdqdbG1uAruwJKxMhikK9747mtXLd703BkwCjN58JIpzs0-ixpPPRU4-Mzvhgjk_XVA&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQUJksmeyiPCF7HnO-9DeaWN4ci6iYZLjNPsTirIF23ikA&oe=6B2F7E65",
+    "event": null,
+    "caption": "de.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Häng dich rein und mach 2026 zu deinem ✨besten✨ Jahr 🔥\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Entdecke unsere Kollektion mit den Must-Haves für Damen jetzt und bringe deine Fitness Reise auf das nächste Level. Shoppe jetzt.",
+        "linkUrl": "https://de.gymshark.com/collections/must-have/womens",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/656389226_1372751888221065_6699105897432097880_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=VPMog3PF_dUQ7kNvwHJyZFL&_nc_oc=AdqJdthCV32vwKK_1xWeFseEvjgc7JNLrIaDNRbURQjCi5-VDlG89Ag5AAEivZ48Zlc&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQW0Bz6ZLMClaW4N89vEucBxAGFOTYg7JrEp5EEYmMER3w&oe=6B2F5E94",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/655722698_1457132209496623_5905703204039821190_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Fo5c9eKIeAkQ7kNvwEr-nu-&_nc_oc=Adrs8dU6thyUpT_qlI-seVmXybqJQLQX7JxGOGGKuTpgBgQcA_oEXHi6nVZ43hFdaJk&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXchQHU0yHZbWgu2GDRbQO2nJQm3PEgaBrrSoa4Xb5kOA&oe=6B2F5083",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Häng dich rein und mach 2026 zu deinem ✨besten✨ Jahr 🔥\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Entdecke unsere Kollektion mit den Must-Haves für Damen jetzt und bringe deine Fitness Reise auf das nächste Level. Shoppe jetzt.",
+        "linkUrl": "https://de.gymshark.com/collections/must-have/womens",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/658134028_944801067961889_2245219226257065690_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SBw4cckJ9vcQ7kNvwFFywqP&_nc_oc=AdoAGSNtyMKbiUNDjxRQy5Py1AQHDATZw5GWDWGccDSAva2ZBo_Ynpg-s3DfiVPWTEY&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVIuz-70Ysaaj7HIl0eLkMK90HBmTlpZDWXiU-RBdwcpg&oe=6B2F6F65",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/657592079_956991926847926_7057677634909707264_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=CSX4cu1g_awQ7kNvwEzQ88q&_nc_oc=AdpTjyUjzLlhnl8PFe26om4yQjuqhqTb4TCXQIauq5kJqVoaZWZSXhIa2aLGgWOFSTs&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQWZwlzp75tU9GN4h6d9Vq2XbvCLMb5am9KZx3MBHu6Ubg&oe=6B2F7689",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://de.gymshark.com/collections/must-have/womens",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1781161200,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1774508400,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1035896478962196",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-12-12T08:00:00.000Z",
+  "adArchiveId": "1035896478962196",
+  "collationCount": 5,
+  "collationId": "876212365072738",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/736525541_1323296739416465_7330294880215197506_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=g9kMkeqfw2EQ7kNvwHyW30e&_nc_oc=Adp5kAE3AZ_Glv_67yvga4pbnnj-l2ksWj4GhXvhHBxOSlX2vez56Kja9mFK2OFwmQ0&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQUhSZkdA1LgV39DtUKj9czNatFffHnO1o-ZbDvRPuttYQ&oe=6B2F5F07",
+    "event": null,
+    "caption": "fr.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "Ça sent une motivation à bloc et de nouveaux PRs dans ces tenues 🔥\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNC048PAmxNc4cUNbKcJbDPZjUU-Is56SAg6Gul6n2rMmVXGNPlQXJ6KDR7wMtCr2a99VnJ30GsDqozYp_UWyfyaruwSvzVOu4dE2yX7WozXw.mp4?_nc_cat=105&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=EP_ATO6AJ9EQ7kNvwF6SLET&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjc5OTIwNDg2MzE4NTk2MiwiYXNzZXRfYWdlX2RheXMiOjE3MiwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=3354c16d27160e1b&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9CRDQwQzc2Qzc5MUQ4Q0QyQUIyQjA1NEZGQjMzQkZBOF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzlFNDZFNTUwNEJFQjFEMDA0RUY0RUEyRTFDNUFCQkEyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbU0Mif7LfrAhUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=Ux-NDLQlGnro6noeIajzA04uEQxquFQRqdIoZoIHhfUPuO46d2857Et_qjMKjPHii4NQnOETGA4lnymerlNqG0hqOlMpciV6fHiMUvBhIw79GVvm1ZjiYHB8d-o&oh=00_AQUge7t6a4zXbGCYWFfMrJUHk21JAxEAAob0akgxwRqmPQ&oe=6B2F5403",
+        "videoPreviewImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/738304159_1069317852434013_1195845084047650663_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=oGceH7nIRswQ7kNvwGEMTyH&_nc_oc=AdrWxkVc15z6tjkIPUzEtixASAEURwVwQUskrgmH9vkFhXWw9hQA3HRIeXZcZX-s_14&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXLzQ6X_RfM0DpbtdgGyP49EgGfvjeXiAARPmpffiOSPg&oe=6B2F4F66",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMsJNtnablyM5LkpGD9u-wh-YdrS2qiiD_jP22BebNCnhIBetOR-EhX7cIaRkrA5ib5J0r2uGX08QuoUFA6CYqn0OgC8GjERRF9va4PmQ.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Xt6trl0tGb4Q7kNvwFokXuD&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6Nzk5MjA0ODYzMTg1OTYyLCJhc3NldF9hZ2VfZGF5cyI6MTcyLCJ2aV91c2VjYXNlX2lkIjoxMDEzOSwiZHVyYXRpb25fcyI6MjIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=Uwd4RAfj3D-m8aXnNLtDfn4K9Lh0ZVGrMqEopI7HEuWY6_nM8TxE8tczUkx4ZArZoB_6uGsu_yv4sUWahg_MObnS1FxxnGDPTmAtZsnWuqmtWIqxtVTQI3H7InI&oh=00_AQW0S70hxQE8UgxuTHMEhUjnNQ3E0uN6a9ZWiQrrNERPjw&oe=6B2F670A",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "Ça sent une motivation à bloc et de nouveaux PRs dans ces tenues 🔥\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQM6TqLC3YK2tSXGRiRN12TfF1UIq0tzGWxwbsrjeEQCuWqjGR1OQGIHBeE4tmR6yWBQHMv3Gt55zjT7lrChIdELKRD9wkTJpFHYfLeTxzzwew.mp4?_nc_cat=106&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=NZgvDyuS9eAQ7kNvwG9IiGZ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE2NjE0MTgzNDE1ODg5OTksImFzc2V0X2FnZV9kYXlzIjoxNzIsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=be5a0cb5b7db3811&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84RDQ5NUI5QTMwQUJCQzU3RDFCRkU3MzFFNkI2OTJCRF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50Lzk0NDU1OUE2Qzg5QjJFMzdBNzlGRjhGRUJENjE3MzhCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaOgJeho8PzBRUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6hSMRIK-YRjISBBaZ7yaL4J4J6GfHZ5XRf8cgzSUIyC5uWeEl5ALpUP9vAwa9QZyE_haMpLCMAYf1SdAiENM5Apz5jZVVlmr8gwOFvQ2_H-6tSqKWX42RDHCk0&oh=00_AQUZ-XEszXLIdIWvM9cEd-xvCBAjsOOjjEEkQhe2TDAgRQ&oe=6B2F7B46",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/735704556_1378739457442744_8292568647087929334_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jh83F-aVuDwQ7kNvwFd3Gzc&_nc_oc=AdotY5rPGFxUxA5zPr0zoZ_tvMoWtyx0alGdaCjIzPfi5Tn9w8utGNSkgEel94K6xao&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQW0o-7v5CV3crxnxVRDJp8j0wRJp-bQL8s2w7aE_YXmdQ&oe=6B2F5CA1",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQNRCqVeQSgCRfPisLnH0e4_Ux4wAFWh_6KBU7a9vES6mKVRhtRg3J8WgQdqUruXcziUup9qgV88xDnzRiWhLjXOJXwRA_ZGpvV1I-AR7g.mp4?_nc_cat=102&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=YwGSP_3Ia-sQ7kNvwFtlvUR&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTY2MTQxODM0MTU4ODk5OSwiYXNzZXRfYWdlX2RheXMiOjE3MiwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U-ujYt6RnyjXzH7rnRcSKe_8rVYWenCHJg6yuN5lrA6egcVpi1bau98d00mUbyTRzDAJkKm-EW_9LsopCHrcWJzvoNzzp4B9k9zPUODftHxn4ngc5isoXyVafng&oh=00_AQV0rUYiw5MxB79Mp5Bz7lpCuGxmroLU67fXnEtKlttOAw&oe=6B2F712C",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://fr.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797062400,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "3342047735972606",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-12-13T08:00:00.000Z",
+  "adArchiveId": "3342047735972606",
+  "collationCount": null,
+  "collationId": "876212365072738",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/734522084_27404903595786782_2224084751448172903_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=b0vwWUeQDMsQ7kNvwEqX_E2&_nc_oc=AdqBK1j2ApD0eYh13NhMV14QvTmeRFXW3uG6UBM7yxkh4WBfDL1_yZgaFg85z_iIGyA&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVfxM69vv1ViLCVAUIlljXmE7F0KdXeaVfC5fa4-M-lkQ&oe=6B2F6E17",
+    "event": null,
+    "caption": "fr.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "Ça sent une motivation à bloc et de nouveaux PRs dans ces tenues 🔥\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNC048PAmxNc4cUNbKcJbDPZjUU-Is56SAg6Gul6n2rMmVXGNPlQXJ6KDR7wMtCr2a99VnJ30GsDqozYp_UWyfyaruwSvzVOu4dE2yX7WozXw.mp4?_nc_cat=105&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=EP_ATO6AJ9EQ7kNvwF6SLET&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjc5OTIwNDg2MzE4NTk2MiwiYXNzZXRfYWdlX2RheXMiOjE3MiwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=3354c16d27160e1b&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9CRDQwQzc2Qzc5MUQ4Q0QyQUIyQjA1NEZGQjMzQkZBOF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzlFNDZFNTUwNEJFQjFEMDA0RUY0RUEyRTFDNUFCQkEyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbU0Mif7LfrAhUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U54IZV1nST5OH3qKch_ekV9PqWM98cie0Bh6lNdKtKSxwA0Q8EyoCR_qqMo1p_DbqFmQzIsBaBBaUyQTlLX6Iy_OCe1ulo5JtekF5qxESDNVRclujBnUtgYVYdI&oh=00_AQXhyRlyLCdGzjUN9DGFTgb4GvvBRhFGZWWlHoLSedjUDg&oe=6B2F5403",
+        "videoPreviewImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/732920703_1562337662077376_1122621817535569142_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iMpp3wcOUkgQ7kNvwGghs9g&_nc_oc=Adq3O9tLtc97uLbrTOEOWHsvJ-UxC3eJp9jBWojzxUh6rvZD7H2ULbuzi304ws7JDGU&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVNK5EBjTgSX2qMnlpAp-ZbG5EusQfDy5cRlSRY5jvRSA&oe=6B2F6E4E",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMsJNtnablyM5LkpGD9u-wh-YdrS2qiiD_jP22BebNCnhIBetOR-EhX7cIaRkrA5ib5J0r2uGX08QuoUFA6CYqn0OgC8GjERRF9va4PmQ.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Xt6trl0tGb4Q7kNvwFokXuD&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6Nzk5MjA0ODYzMTg1OTYyLCJhc3NldF9hZ2VfZGF5cyI6MTcyLCJ2aV91c2VjYXNlX2lkIjoxMDEzOSwiZHVyYXRpb25fcyI6MjIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U2FGqCmTCcJpyibaQ3EXsT5QjVAcYY4i-4m8dyUkqEe330S7GFblvIi-3w-B-a1p5Ayl0kvuEjGvd-G3yoGLxmDMBbgG2Rr3R21DGZl3wVZQ4TYUGI74cmEWKH4&oh=00_AQVGO1O2QcdOfRbkK3xmnGAhuyavvA61s2YXyCjQNAciDQ&oe=6B2F670A",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "Ça sent une motivation à bloc et de nouveaux PRs dans ces tenues 🔥\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQM6TqLC3YK2tSXGRiRN12TfF1UIq0tzGWxwbsrjeEQCuWqjGR1OQGIHBeE4tmR6yWBQHMv3Gt55zjT7lrChIdELKRD9wkTJpFHYfLeTxzzwew.mp4?_nc_cat=106&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=NZgvDyuS9eAQ7kNvwG9IiGZ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE2NjE0MTgzNDE1ODg5OTksImFzc2V0X2FnZV9kYXlzIjoxNzIsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=be5a0cb5b7db3811&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84RDQ5NUI5QTMwQUJCQzU3RDFCRkU3MzFFNkI2OTJCRF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50Lzk0NDU1OUE2Qzg5QjJFMzdBNzlGRjhGRUJENjE3MzhCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaOgJeho8PzBRUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=Uw7_Y3UcJfxgUK-bQyU3csSgYj6di7BRywkoqEbYLEss_qz__89hh3JxsHMvZbWgcGehLQFnIHFEBy0LztLFyI6s3H4jWyK3ocyfe5v1GN-I-oBAgZ9knMp3kBM&oh=00_AQX6hsr0Na06QPtCDQQxOq0jPuv-zbQFXfvdnNc5i_szRQ&oe=6B2F7B46",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/736217484_1632962954458585_3938356807099331343_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=hyHMrgOeQbkQ7kNvwGAIfQA&_nc_oc=Ado6ePDaFf5IUS2OtlWXEcPDb-_BVrWao-lE0Y0WPmQ574xgeNonDe6eF4x6tQGHMj4&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVY_oSdkv2RJ4fFJNZJGVIyZHeOx87fspbMA22YAAwkqQ&oe=6B2F8452",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQNRCqVeQSgCRfPisLnH0e4_Ux4wAFWh_6KBU7a9vES6mKVRhtRg3J8WgQdqUruXcziUup9qgV88xDnzRiWhLjXOJXwRA_ZGpvV1I-AR7g.mp4?_nc_cat=102&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=YwGSP_3Ia-sQ7kNvwFtlvUR&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTY2MTQxODM0MTU4ODk5OSwiYXNzZXRfYWdlX2RheXMiOjE3MiwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U5GDvdnIsaMcholtwdh-d5628QsO4E1IB1kIPTuOFpOROYCxeHqCGE0-wNYL9yLQg_BBZ2HS9coiCFgc7XwX65U85U8HFybUNImvUyquZ4ESrcxLxercGEqjJNQ&oh=00_AQWJDrB4cPn6MJA5TGYmjfB-mhJbA1hZdQtuWH56rxRyqQ&oe=6B2F712C",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://fr.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797148800,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1566148211527316",
+  "startDateFormatted": "2026-07-03T07:00:00.000Z",
+  "endDateFormatted": "2026-12-13T08:00:00.000Z",
+  "adArchiveId": "1566148211527316",
+  "collationCount": 5,
+  "collationId": "1551163153460331",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/735576593_1705648417145002_9179991070212604081_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=zumPlzsXt6cQ7kNvwHIqKzR&_nc_oc=AdradO9-fXGHE0amkNxoDhjsVFph1MdgMo_NHwsMt4a0NN5wSAY9KDqiUSLv-EQZFqM&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXnfLGCV1UYdiO9-HTHxErjO5FK5IVoO3SWP2guexCNCQ&oe=6B2F5B7F",
+    "event": null,
+    "caption": "fr.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "Sois ready en ayant la tenue qui te donnera la motivation pour tout donner 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNwYvMDulN22xjYds0ZTpa5tCe1jUc0KWS2UdSPjsnXWgaqB4sgi7OB9Uw5YU51EPbWwXayrhs7ppwtrXx3ajTZuj3HUVT2k70hLspbYIU-DA.mp4?_nc_cat=110&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=k9LpBuz48Z8Q7kNvwH0Hppu&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjg5MDUwNTE4NzA0MjA2NywiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=7a3bfd3d7077870e&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9DRTQ1MTY0MEJFQjRBRDlGMDYzRDEwREQ4MEM0REY5MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0FGNEM4QjMyRTlCRjJGMkI4NEZDNDAzQzFFNDZCN0EzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACamjMHVnPqUAxUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9l_suXLuelT-Ag36WinQqFt5CtG-rr5J3vbQoR4BUf6j1-pqig6I1uxjo9a9atE0cNbzKjRAKNzjsEVXgUn4wdcOGf6GGkfiD0eqToh65eXXP3QyE5lOgTW6Q4&oh=00_AQWvcWeJPEFxPydFnVeut56YqVf2EVPfawNoIH_1b5pDrg&oe=6B2F618E",
+        "videoPreviewImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/734705931_1019149227708800_8121153547631318789_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=oR2ex1Wwkr8Q7kNvwG3SC97&_nc_oc=Adqk9MQ0aw9eszIlQPpKiUwq7VOG5zet755AbY6DXITGnSWhRuW_JN0rJInUkCQVapw&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVT3zhrHw5RPNbApYmTtBUvxXpJ1jqOVnAon5evCigHDw&oe=6B2F7953",
+        "videoSdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQOJ734ARemWxT_jKjSEvrAiiEM_bOr546rPojIJsEvSf7r1uaen4Xdo059KG2b9NUBLtuj8WV7bCe8c5Kbee5V8kj1l3ksKFxjyC9Wj-g.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=OVNdad9AZEMQ7kNvwHzKAv9&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6ODkwNTA1MTg3MDQyMDY3LCJhc3NldF9hZ2VfZGF5cyI6MzM5LCJ2aV91c2VjYXNlX2lkIjoxMDEzOSwiZHVyYXRpb25fcyI6MjEsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U8VTtrPztjR-MXQ3H9xIE5XMcLHyVhZfhtu7WPcoDVZiK8ECxGxdAIDo9dBlf5PO0Eqtdp1Jr-a1QcAA32LlDlQPKoCTPhHDIbYc7ktBHMi4EWlvVMOryy7x0ZI&oh=00_AQVZRBab6BASW7gV7XGIUlhxKduDL0Mu8mxurkBAiOlHDA&oe=6B2F74B0",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "Sois ready en ayant la tenue qui te donnera la motivation pour tout donner 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNYnhfR8kGuPYPQrL_AF_b9IxSclUrYXTus3qDWtuqLZRmkNamx2QD66xvi5gceKHOBBgs16Suo2okXcT71VQoqkKPf7KOovTbmvESOyqlygg.mp4?_nc_cat=105&_nc_sid=b66105&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=jLIxZEntq6kQ7kNvwHXyHds&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE1ODAxMjg4OTk4NTI0ODcsImFzc2V0X2FnZV9kYXlzIjozMzksInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=53293fc8be7378f8&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9CMDQ5NDUzMkM4N0Q0MjM0OENDMkI3QkE3QUYxMDlCOV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NGNEFCMzlDRUE1M0JDQjI0NzIzQkM0Q0NGQ0JEMUE5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaOo7PczcfOBRUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UywAbaGx1-3fKz4aN4nif3MjjoZrEpdQta2WNgnRFT78W74fnGXMva-b2KTQCJ1ngKr_EDGlGyAyZ7PWTxmpTaAwTeYaANVf99KRc1_FvD-ghtHwVU7C1JhnaVo&oh=00_AQVtgMigmWFa1yGIjh6YBR_-qY9-_5B0N7D4H1Y-7Eu8NA&oe=6B2F7767",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/735415717_27386261207704345_130298600334554916_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Szmi54Vw78oQ7kNvwF9EbfT&_nc_oc=AdqqlMgmY-a5saXwmrsz-6vIwk0aCfsXns1GSOkwVLcTu0ZzxOktFtrh491av5t-HGs&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQUGYhOAcJiJwotFFg2__xrNxvNyv6MmDiNaI_lU9OKBvg&oe=6B2F8253",
+        "videoSdUrl": "https://video-ord5-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQNppDIU_skEqUk0EGXiIaQOoOkcDBMcp5V3tCYnhhDloHQXb8gApV9CvoVHPGQnR6RQrJsr0f2CZ-5fqf5TjMOXqmOBpVwZ4NrmQn5LbQ.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-ord5-1.xx.fbcdn.net&_nc_ohc=2dO_o-4p-xAQ7kNvwEkXQ2K&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTU4MDEyODg5OTg1MjQ4NywiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=UwUquFW4whDmREUSR8MQ25zRktpG8Y_p84Eayxt2f86a4_SijnZd_3nGh4NmFfpDiCLWB0GWBnqoaWfw7SirfeFMD81KVIQP3vgVY9sU2A42H-7C0ZlifMOWw44&oh=00_AQXk2y9-c6JBwkNnPyh0eP4IAvv-6s8p1cQFChcTJElpuQ&oe=6B2F6BC6",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://fr.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797148800,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1783062000,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2209114643198150",
+  "startDateFormatted": "2026-06-18T07:00:00.000Z",
+  "endDateFormatted": "2026-06-25T07:00:00.000Z",
+  "adArchiveId": "2209114643198150",
+  "collationCount": 3,
+  "collationId": "1364363085538075",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/726411631_1488928356344468_5817913151079203377_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=k28DCqI_VegQ7kNvwHom5qL&_nc_oc=AdrIDAqDsa7lAgKWmPpDWirD-RzhcTmF4-Khlawfschrh9GzkN0svMw_wmOeLTJZ5P0&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQWk39SWrCxZpoCDigRfuhW-gevDA7piNTzPwLJTBNaHjA&oe=6B2F4E62",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Las rebajas de Gymshark han comenzado. Consigue hasta un 50 % de descuento en los mejores artículos de gimnasio del mundo 🙂‍↕️🏃‍➡️",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Shop Gymshark men's & women's gym clothing, exclusively online. Enjoy lasting quality, supreme comfort & the perfect fit. Free delivery on orders over 75€.",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Hasta un 50 % de descuento en todo",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/725664369_1298575785599001_4402693116351756439_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=tQQn4fQWzG0Q7kNvwEjuoy9&_nc_oc=Adql4xrIAPm6snCwUIkNPBDufMxtfM-gc-8OR39K0fuQMh7AxBQ4ER3Ujoz2ln4G0xY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQV2FJZD2pHYNJ5uddXB8FMjykPwRFJO3m_gYmufxo3DRA&oe=6B2F74B9",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/725319525_2782263992159243_7046713018179644684_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=XovPGNbfzYsQ7kNvwEUa_dT&_nc_oc=AdrhxsoI14pNWw2aDypwgGXoGhAY3Z00kvrhwS8fFMvNspNvwUXoDLIW35hkfbLBHTk&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXMV7UPE4HN46iEOIjnHZQ8X-Qn1cYKosCXdjPHoc5Gxg&oe=6B2F7C86",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Las rebajas de Gymshark han comenzado. Consigue hasta un 50 % de descuento en los mejores artículos de gimnasio del mundo 🙂‍↕️🏃‍➡️",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Shop Gymshark men's & women's gym clothing, exclusively online. Enjoy lasting quality, supreme comfort & the perfect fit. Free delivery on orders over 75€.",
+        "linkUrl": "https://eu.gymshark.com/es-ES",
+        "title": "Hasta un 50 % de descuento en todo",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/727490383_1035529252165045_6410740523559326512_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=bfieTP-3r44Q7kNvwHw4ePr&_nc_oc=Adr--gXdPz81sFH2v3n8J6rdzupX9-Bf8Z3rRbr_bhJA9t57kPCDA6q2QQMLO4IRh2Y&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQWvXEEgtwrAgALd_-_gVnDM7Ba7sOCWb_Dn3-GhIXW8XQ&oe=6B2F66A1",
+        "resizedImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/726295126_2226146198232457_3105394368960710276_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=M8S6HmiSPqwQ7kNvwHNYhgo&_nc_oc=Adr8e6Lib9cxwA0J5kBm-mU7q2OrSQRVeFg2MPlpcrZsOrMTwJtWnL029crOs7vjPjU&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQX0a7ecQTCiBfCHsfiyQq8UNYCVaH2TMsJAS5f_HSQCgQ&oe=6B2F4EC2",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1782370800,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+  ],
+  "startDate": 1781766000,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1654157665549711",
+  "startDateFormatted": "2025-12-22T08:00:00.000Z",
+  "endDateFormatted": "2026-01-16T08:00:00.000Z",
+  "adArchiveId": "1654157665549711",
+  "collationCount": null,
+  "collationId": null,
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/600448311_1544164330130576_6129894980988616405_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=4r50wtVui7kQ7kNvwHbHN08&_nc_oc=AdoJs4AE4njcOfV3nuvfP1tS4knep8-40tv__B2l-LM5k8yqtOWdRYh1EciSxvBcNpo&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXGTUTXSZfvzySJyJU8IzUIpvKYW8vA8vsqbVPrp-lwxw&oe=6B2F51DE",
+    "event": null,
+    "caption": "fb.com",
+    "ctaText": "Shop now",
+    "cards": [],
+    "body": {
+      "text": "Shop our most popular products to lift in, gift to others, or lounge in😍"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "IMAGE",
+    "linkDescription": null,
+    "linkUrl": "https://fb.com/canvas_doc/1426018692374657",
+    "images": [
+      {
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/600882083_3151364298377333_1680968059134904523_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=CTTtj0l73jsQ7kNvwHzycFd&_nc_oc=AdqTI4KG-q2TuC-QDd6cC2JrARNGn_eOPMbj3Imbde_RGLk_nIW-SVDw8K-q2w0rIoI&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQVgmKyylZj_D7peHTYxcaiWcpk5oG_4uyhAxv5PeGeYmg&oe=6B2F7ACF",
+        "resizedImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/605628504_2140807009786357_2671881816865184475_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=6zMOyIuhl9UQ7kNvwGtywgF&_nc_oc=AdriKqBvXwvtc5JDr7fYVZJkPS7GgW1VPCCXkhNVbtZnOpeTFlJHf5wFI2kW0idL1Cw&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQV8YEFbwHxHwnzqVAb4CHHUzpHlYdjShRPssaSTl38Lig&oe=6B2F69FC",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "Train in style 💪",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [
+      "https://uk.gymshark.com/collections/must-have/womens?utm_medium=paid_social&utm_source=meta&utm_campaign={{campaign.name}}&utm_content={{adset.id}}&utm_term={{ad.id}}&utm_ID={{adSet.name}}"
+    ],
+    "extraTexts": [],
+    "extraImages": [
+      {
+        "originalImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/603073799_1431317761758764_5654318946907049972_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iPdbm8WDmF4Q7kNvwHC7bYm&_nc_oc=AdqbxxiHPHWftuSX67NGLO4xI3kTuWp00VYN22YVsYJv3b0IYa4NMSLitPawxNJ5i00&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQW2Ztq6mj_R1GgfQN53DNa1a5-PQQUTRESn1DJoNfk9xw&oe=6B2F84E8",
+        "resizedImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/603073799_1431317761758764_5654318946907049972_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iPdbm8WDmF4Q7kNvwHC7bYm&_nc_oc=AdqbxxiHPHWftuSX67NGLO4xI3kTuWp00VYN22YVsYJv3b0IYa4NMSLitPawxNJ5i00&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQWPAp8K0ep_PrkDqNMVOhTj8c1OXRbClFzIvYjsYhg-hw&oe=6B2F84E8",
+        "imageCrops": []
+      }
+    ],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": false,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1768550400,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "THREADS"
+  ],
+  "startDate": 1766390400,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1453972679795035",
+  "startDateFormatted": "2026-07-06T07:00:00.000Z",
+  "endDateFormatted": "2026-08-12T07:00:00.000Z",
+  "adArchiveId": "1453972679795035",
+  "collationCount": 6,
+  "collationId": "1535467138111849",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/741144560_1527814164949942_1217026961939263494_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=wlmRSqtIdXsQ7kNvwGu9HPC&_nc_oc=AdrfdPY-bloI3yPeZ1I5qlOsqAP-8RySPabTDsBTJtlrK6ppDaNqfaDDWCIuuKTyoeg&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQV7dHUlS4oipZFi0qfe0hjCctSK332WoN5f3KxzlNgnMQ&oe=6B2F63E2",
+    "event": null,
+    "caption": "uk.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "That first workout in your new gym fit >>>",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Browse our collection of must-haves for men below and take your fitness journey to the next level. Shop now.",
+        "linkUrl": "https://uk.gymshark.com/collections/must-have/mens",
+        "title": "Shop Bestselling Styles",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMjpiJL0CaV41FFVGV3Cx4k-JcYMP7Piou9tAg7DtVOdXLfMk_fUsbH23yMAyWolMllPpy6X1AKDk-acEqFbAMg5og5Ou3zdTZEAVV0qQ.mp4?_nc_cat=101&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=xoNVmu48dNkQ7kNvwHhDgnY&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTAwMzI2OTA5NTgyMDk0MywiYXNzZXRfYWdlX2RheXMiOjE2NywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U_cDAS_h7VdNoSoFwjPAFKn9qqjSzJYA2IOROmbsc3uotNuP6BSN-89Cz0aLAfeAwX74yZK1XIRswm6YgLA9_9mmADFtnmbf6cX385SI32nGkEIvfMU5L-oHpZY&oh=00_AQV71tiBxpYJSDvgVl4gDzKs98oYzSGu-WTy7m080lRinw&oe=6B2F7AA5",
+        "videoPreviewImageUrl": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/740333999_1036526775731080_2695758921302400889_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rDzaUXG9Vq4Q7kNvwEoG27K&_nc_oc=AdreVofdKPqfEcKV4Yl8y3-NmirjLDrqQXArQSnvIafghcSR-UKA9N3uMrHb3gb-i_0&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQXIilZQ_L-NIh1YoF1Uvtvzs9lfObl-HsLhB1Lnqvapng&oe=6B2F5C0F",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMjpiJL0CaV41FFVGV3Cx4k-JcYMP7Piou9tAg7DtVOdXLfMk_fUsbH23yMAyWolMllPpy6X1AKDk-acEqFbAMg5og5Ou3zdTZEAVV0qQ.mp4?_nc_cat=101&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=xoNVmu48dNkQ7kNvwHhDgnY&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTAwMzI2OTA5NTgyMDk0MywiYXNzZXRfYWdlX2RheXMiOjE2NywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U_cDAS_h7VdNoSoFwjPAFKn9qqjSzJYA2IOROmbsc3uotNuP6BSN-89Cz0aLAfeAwX74yZK1XIRswm6YgLA9_9mmADFtnmbf6cX385SI32nGkEIvfMU5L-oHpZY&oh=00_AQV71tiBxpYJSDvgVl4gDzKs98oYzSGu-WTy7m080lRinw&oe=6B2F7AA5",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "That first workout in your new gym fit >>>",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Browse our collection of must-haves for men below and take your fitness journey to the next level. Shop now.",
+        "linkUrl": "https://uk.gymshark.com/collections/must-have/mens",
+        "title": "Shop Bestselling Styles",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQP191L4F0AKe9qNZXeHZ_7Jrtm1s108EC-FjpVwEAr72ITdSI9Q-LjFM4OoA-3xpX8_R5F4tFUfUKSf0709xSVf-5Rp7xVj6sUaBAGcGQ.mp4?_nc_cat=111&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Ea54l7VY4sIQ7kNvwFHD9HF&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTY4OTA1NjQ4MjM2ODE1MSwiYXNzZXRfYWdlX2RheXMiOjE2NywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U4n6h3wrua4bOdB7tLk3KHMOXEDHzaPI4khYj2QyM3sn-AMx35YYi749w7AAQyk62NnSzppnxBs4qmUDQSD-9e5oYtunmqDFSSPHlIzz0fBec6IlYmIFqQITW1A&oh=00_AQVptaWvzWNcYKXrYTFHGa7V02KUS7RGDxMFp5Q7OlWFAA&oe=6B2F5E47",
+        "videoPreviewImageUrl": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/740521778_1358734572864521_4792105737458250896_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=41AhSC9aYK4Q7kNvwEJNCjx&_nc_oc=AdoaTToOznY-F_CjQ_zguSIUtUJc2NzvlkpX46uf39pvYydIe_rAyzOj58EOJbyqLcE&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_ss=70389&oh=00_AQURzwUvDqSj3ZNQYppfLyva43r2OJj-TvJnAhel6bh8qA&oe=6B2F610F",
+        "videoSdUrl": "https://video-ord5-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQP191L4F0AKe9qNZXeHZ_7Jrtm1s108EC-FjpVwEAr72ITdSI9Q-LjFM4OoA-3xpX8_R5F4tFUfUKSf0709xSVf-5Rp7xVj6sUaBAGcGQ.mp4?_nc_cat=111&_nc_sid=ef5aa3&_nc_ht=video-ord5-2.xx.fbcdn.net&_nc_ohc=Ea54l7VY4sIQ7kNvwFHD9HF&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTY4OTA1NjQ4MjM2ODE1MSwiYXNzZXRfYWdlX2RheXMiOjE2NywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=jFUbFyoww2thQ5Vm9szylA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U4n6h3wrua4bOdB7tLk3KHMOXEDHzaPI4khYj2QyM3sn-AMx35YYi749w7AAQyk62NnSzppnxBs4qmUDQSD-9e5oYtunmqDFSSPHlIzz0fBec6IlYmIFqQITW1A&oh=00_AQVptaWvzWNcYKXrYTFHGa7V02KUS7RGDxMFp5Q7OlWFAA&oe=6B2F5E47",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://uk.gymshark.com/collections/must-have/mens",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": false,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1786518000,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1783321200,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2261035904670570",
+  "startDateFormatted": "2026-07-22T07:00:00.000Z",
+  "endDateFormatted": "2026-09-18T07:00:00.000Z",
+  "adArchiveId": "2261035904670570",
+  "collationCount": 5,
+  "collationId": "1422947179975585",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/751898107_1941553146529126_5047962804783078025_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=nGkfrGYIrXsQ7kNvwHvaY7H&_nc_oc=AdqcrerHTvTf0Qqia1s6-Rwh0nGV6wBpRKTImBlXTch2-HvqXNKrMWAEgQgnGU4Ghj4&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXNCXbrXXAoGl5EqBynUuFjiQ-1TyD8Y00Oz5h--GqEtQ&oe=6B2F4E5D",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Ya han llegado los mejores conjuntos para esculpir los glúteos 🔥",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://eu.gymshark.com/es-ES/collections/lift-seamless",
+        "title": "LIFT SEAMLESS",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/752620034_27560665216930450_2879045526470160455_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=S7Ov9Qq7EM4Q7kNvwFaUUgv&_nc_oc=AdoKCQg1iYUbjeIx5dAQeb9moL7ykYRnmh5qi-5Ipu8z4y7QvQ_LhcLQtBUBaqL830Y&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXF-30xzSyQAisJ5h6s5irGjzLAVwNNIh_rHBIgp7vbuA&oe=6B2F572E",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/751112471_2796035800778379_6922516623097299901_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8M_zWtErCzMQ7kNvwF_TKu2&_nc_oc=AdpKEyaV-ppvto6fKmRnAyEu2F8VGUJJcvUUTPOs5zGHRNOmkCvPAXa_srgFzAXl9DY&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXlsH3dW4YycKW3pV6AtCT2g7WD2CDdMfMqNhgnAgH7Sg&oe=6B2F7C78",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Ya han llegado los mejores conjuntos para esculpir los glúteos 🔥",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://eu.gymshark.com/es-ES/collections/lift-seamless",
+        "title": "LIFT SEAMLESS",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/753429399_1702265594415192_1856688503054727649_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=DL80VrL-8cEQ7kNvwH32Znt&_nc_oc=AdpdCS9itscQhQd0rOecK7FoFbRvg0lEGDj1B6NiLa41LFvZDqgScGIovH2VyR5Lucc&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQU3Upm2cuVSgrOvzT0EvXh1-OQj0JPyPkdzrwQ_Z6eOQw&oe=6B2F6579",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/751764832_1510325290307051_4290131701174030711_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SDe7V_ZCkb4Q7kNvwFuSOxM&_nc_oc=AdouparzKc4QP5TIhQzC5dJ2jV7M7Hj38grd87L4xTnWk53ms2W1gnSzcJeY-eB3xO4&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXLi7U2UWS3PcIaVuv241xEUhtRwOTVLVBuixawO-j0jA&oe=6B2F7C30",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://eu.gymshark.com/es-ES/collections/lift-seamless",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1789714800,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "MESSENGER",
+    "THREADS"
+  ],
+  "startDate": 1784703600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1257336315805335",
+  "startDateFormatted": "2026-03-13T07:00:00.000Z",
+  "endDateFormatted": "2026-06-11T07:00:00.000Z",
+  "adArchiveId": "1257336315805335",
+  "collationCount": 9,
+  "collationId": "1423352996128415",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/651606010_2085765915545086_7781245340191748230_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ieW7OksvjskQ7kNvwGkZqFj&_nc_oc=AdpGws0IHUBySV5TzaHkwsRqIcW0R2s3yQPf011Ize9OaGBh9y0RrG3yO8FAmVVeqhM&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQUR4y_TnqGPrL3oszx40nNQxUw8dzrBELAUMh7eo_FdZQ&oe=6B2F6907",
+    "event": null,
+    "caption": "fr.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Sois équipé.e pour Janvier et performe dès le début d’année 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Parcourez la collection de must-haves femme avec les articles et accessoires qui pousseront votre parcours fitness toujours plus loin. Voir les indispensables.",
+        "linkUrl": "https://fr.gymshark.com/collections/must-have/womens",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/651675049_1299569398651737_7610739372377846745_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=w8pu7DEwsKsQ7kNvwF0kvUd&_nc_oc=AdrgesOs0EjeWMZnrXRirI7pBg43AhYuF0umvqwzmgIu4JQ8Pm7SlAhDASFTrcEUMcA&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWJOeBfguYydSsmlLRUzrxCmKoje3mj6HNr22gyLhggDg&oe=6B2F5F37",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/651512820_897169366486768_9034322214674890808_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=i2Xs7yopNjoQ7kNvwF8N7tC&_nc_oc=AdpjILUQIfb9Ugg86wByCURP6fbvJc-1wIKJQdCkpajrdGWweUTGgPtiuMQqkUtVtWE&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVgHLfkIFFSs7QFE1R33-ThpzTzeZ1R90VFmDcoiSxfcA&oe=6B2F67CC",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Sois équipé.e pour Janvier et performe dès le début d’année 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Parcourez la collection de must-haves femme avec les articles et accessoires qui pousseront votre parcours fitness toujours plus loin. Voir les indispensables.",
+        "linkUrl": "https://fr.gymshark.com/collections/must-have/womens",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/651591647_2227157814478863_3613194653109160175_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=qpZElzi1N1oQ7kNvwHyqmyq&_nc_oc=Adoy1HHeul_v1mnehLEyXUuOLoOciPiI2Sq_BGkL7zc_eXMd4b_x4npOThb6yyjQ_C4&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQV_XYE3Q8hw05U_SXh83Ls2VFFT_njdNufbP3nbCqvSbw&oe=6B2F522F",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/651437669_1261015889315030_9123025348390377325_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=wVoTX9_h_VIQ7kNvwGPkIHC&_nc_oc=AdrGW-xusVAh7KKFxLyKh4ZFxnANu2k4MMbuqbqX0W8FL7FqRHEVoqGmuSJRvssXp4g&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQW14TZf0IqlqDB9bY9Q3fGCNLgLp4zCNsOSLAaGNW6n9Q&oe=6B2F62DC",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://fr.gymshark.com/collections/must-have/womens",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1781161200,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1773385200,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1415390680775114",
+  "startDateFormatted": "2026-09-30T07:00:00.000Z",
+  "endDateFormatted": "2026-12-21T08:00:00.000Z",
+  "adArchiveId": "1415390680775114",
+  "collationCount": 3,
+  "collationId": "1706592610467926",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": {
+      "pageId": "972580992599265",
+      "pageIsDeleted": false,
+      "pageProfileUri": "https://www.facebook.com/61586490901653/",
+      "pageName": "Victor Sanchez"
+    },
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/827857269_2069709576998817_2484517489667129296_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dxuUEnfJSDQQ7kNvwE76Yb1&_nc_oc=Adq2Hh68MzZAnG01l7nVtyXumx80tZkoTgsfLPBdTAJVGLUlTMDHd8gAiJWhAPyC39I&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXbdtdjWDg6jf_65D_nscSPqKav2VE1_QVaHrKMPvXkYg&oe=6B2F7DAE",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [],
+    "body": {
+      "text": "Ya están aquí tus nuevos imprescindibles para entrenar 👀"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "IMAGE",
+    "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [
+      {
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/829092992_1431963282211683_567971646459666262_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=T1jhuGF966cQ7kNvwGXkS6f&_nc_oc=AdpDfRNYB0NR9ConUwVyJw2gUrYkAPFJeOXgGQSLQUUExaEdy-XKfzWHEmayyalNYpA&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVRFdehtF6V-3di1xpW4WJw1NvF_jYDd61cfbcPXmGTyA&oe=6B2F67FC",
+        "resizedImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/829017165_1630161165266085_6188879326938608303_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ympoBZcmx4AQ7kNvwEKqEzk&_nc_oc=AdrkIXL1divWyvTmZFtCvpM7TZG2QM55KxK8haE-9EPAtQMxBlm794_6AC69kDi5YaA&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWcce1EHom9ClyTcAEPw4zt0Jiyz_NWKuJeGMDrUCEzgg&oe=6B2F8177",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "Compra ahora",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": true,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": false,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797840000,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+  ],
+  "startDate": 1790751600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2429977260813766",
+  "startDateFormatted": "2026-08-28T07:00:00.000Z",
+  "endDateFormatted": "2026-12-12T08:00:00.000Z",
+  "adArchiveId": "2429977260813766",
+  "collationCount": 13,
+  "collationId": "1729663381557782",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/785290719_1607873087440438_3291130577115331565_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=3_NlZeYdpk0Q7kNvwEb3Nrq&_nc_oc=Adr9KDLwtnTl2JYUPHEGh2B3g2YNnH33UxfeldPDlfMQ4bLi2GuAial7hjJnSsbTT4w&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVlKPXgiOZmSbq5pjKf6Tu45MA62xKz1xoH1S7dlCbeKA&oe=6B2F7261",
+    "event": null,
+    "caption": "nl.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://nl.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQM2th7ZZyxeZ1j-aDlVA_iqg2hZVO8Y4eoSm4uXUPBShqbhURV8UohA_26A5uQaJmP-JxbMTKyKCK72DIaiwTNzXyRBSuFz-qYQWBLT-dw0Sg.mp4?_nc_cat=102&_nc_sid=b66105&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=fhpOnjPCyaAQ7kNvwEuAhpk&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjIxMjQwMTk4MDUyMDIzMzgsImFzc2V0X2FnZV9kYXlzIjoxNzMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=9aba7db5b265f004&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC85MzQyQjUxMDA4QzJERDc2NEMzNDI5Rjk4MzVCQUFBRV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0VFNEE3RDhEMTVEMDE1RUNBQjNGNzJGNzcxREE4RkI0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbEnuHfnPLFBxUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U2ikntBpRK3_vj8hWAFvRIkQldXraWDMtjMh-y7zuLLoSK4Lm_kigjawc87tEe560okKhqmVEETEfPiCrAbG646g70mXxSW-kyut0LwF83EswpbpVaBSUSqnnZw&oh=00_AQU1TOU1JZJvsg5kNnPQsalCkxxtdUexOWs74SqGqztbvg&oe=6B2F8002",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/785151359_1727915321767491_7347011166591558429_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dsCjGy1iqA8Q7kNvwFqQXkw&_nc_oc=AdqKo3TktmToFEoH10FX-SpuaslkKSMWbHnNSP_yVyPllMO687o2VXj7K3SkkdKboFk&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWsxaGgmEzWXgAjbZIdQedukkdf93-QnWi-lCsnU-zBpQ&oe=6B2F6A79",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQOd9FpAQHpwmgcRgXpNU9oMDB6PadP8y5l-O6xYKXpLnahLagjINWMED63TOWrWLQfKfO9onoeFigcb-MxWLMN7hUl9y6H4GY3L6DyyUA.mp4?_nc_cat=108&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=81x6r3GxgKUQ7kNvwGbne23&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MjEyNDAxOTgwNTIwMjMzOCwiYXNzZXRfYWdlX2RheXMiOjE3MywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U09PuRfErOGBdKCIobKNzLGQllsXSszLDIprMv25h8nqUy490WaX8Ci90QjcYVWs_7V1qeb4tkeWMbRzhdXMQi9nAnwu37gjm5F9rapwYNkAGcDu1VRjnTtoKJM&oh=00_AQXgdx2Pxmm3uUJxc4qpgSaijOolwYETmbmED--RksC2lw&oe=6B2F75EE",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://nl.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQOk40nFNJ8NRtL62eWODf49_Ix3j3eFy1N8ibTMNMqoDJG1vA-6gsXnWZjIUvq-Nn2-UqZqn-q2eiGgs63p6fBsMP9Z0dvRE678Xn3CSBzu2Q.mp4?_nc_cat=109&_nc_sid=b66105&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=zqPLhHf11IQQ7kNvwFfaFM8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE1NTk0NjA1NjU2OTQ2NDIsImFzc2V0X2FnZV9kYXlzIjoxNzMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=161d09f2536c7918&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84NzQ3QTZGQzVFMzY5NERBODdEREQ0NDI2QzI2MTBBNl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0ZDNEJBMjFFNzQzOUFBM0VGMTgzRDc4OUU2NDhDMUE5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbk4vnQxpTFBRUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9VWGflhRv_8WLDyjNiJkmMYphDl6vFX7eEpibmoAQe561CzsJgU5LBZzHTbqEvSHaZzZXvoAYpOBvccw-6sSn0gpRlSWhN7Swmlx-adc8mMWF3RjeNMOkOgmjw&oh=00_AQWf8-BIjMguFGZm-fy0SRRAP2VoTjAD1hDe9ArxT7znjQ&oe=6B2F6BDB",
+        "videoPreviewImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/787997036_1586780996125360_147104636307456421_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2ELM2wfkWL8Q7kNvwGAtQ0G&_nc_oc=AdqdHqwoxnQ-pxmpT7M5PL6-bVwxEHOtHPwchiS04dYtwZ7cAlplaCt2d9H1USiXhQc&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXHveDyusuwF-iNBIYxr3K_C0TVupAalCN2pCrcNwj4-A&oe=6B2F79DC",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQOFj_4aKnS3lwUX9sbRTuADH0STgkBWFXWPsrnclTHeOLVzRTYioVwsuEK2IzsTNEj3GhZfQp_9ZTDfDRS1kZiuywc4G8R7rVNEuBKHJA.mp4?_nc_cat=111&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=TFRkrYCpyQoQ7kNvwE6UqpN&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTU1OTQ2MDU2NTY5NDY0MiwiYXNzZXRfYWdlX2RheXMiOjE3MywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=Uy5U6EENKKP-58Ar4BcNcy2C21nKBw4aiaPix1F5Mocx88ZUzv0TS92mEDvLba8XGfic_j5BcuAezACPZfKZxcwfNCt2f5aV6U0mDmiqGQUmTCxOcaTbdFbcxbc&oh=00_AQVDwskdd4XOYwib-qIslcY17ksGfcOgUydJQMC_-GyoMw&oe=6B2F63D3",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung."
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://nl.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797062400,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1787900400,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "950989961152549",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-08-27T07:00:00.000Z",
+  "adArchiveId": "950989961152549",
+  "collationCount": null,
+  "collationId": "1729663381557782",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/736610068_983314801372195_3842482213661158947_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=6q31YM3wpUAQ7kNvwH7q-AW&_nc_oc=AdqPyGsSLhwlXBJA81k2MjeCrplknp8D1Fxws8CkkK3KzBLM5DpIJEw6YtxzCUdjAC4&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXg1ua9p3ijD5APXQ6chpLIL3p0czVHkOEATYa9Oxbrgg&oe=6B2F70AE",
+    "event": null,
+    "caption": "nl.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://nl.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQM2th7ZZyxeZ1j-aDlVA_iqg2hZVO8Y4eoSm4uXUPBShqbhURV8UohA_26A5uQaJmP-JxbMTKyKCK72DIaiwTNzXyRBSuFz-qYQWBLT-dw0Sg.mp4?_nc_cat=102&_nc_sid=b66105&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=fhpOnjPCyaAQ7kNvwEuAhpk&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjIxMjQwMTk4MDUyMDIzMzgsImFzc2V0X2FnZV9kYXlzIjoxNzMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=9aba7db5b265f004&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC85MzQyQjUxMDA4QzJERDc2NEMzNDI5Rjk4MzVCQUFBRV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0VFNEE3RDhEMTVEMDE1RUNBQjNGNzJGNzcxREE4RkI0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbEnuHfnPLFBxUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6z2TyYGf6oW8DbWzQ3NIcd5NeBdgjrWZjPxROdqhZp7xukMZQKv_TKVRyOGwjSZeCDj0e0sOp0R2WBe7L-4lAI1TvIR0VUsPEEiNNGhs5gTazcgPTMO-t4UwqM&oh=00_AQWqz9kVAUqLUsBcWTJemJptrkqkjJ5x8ustk6bHkCDbtw&oe=6B2F8002",
+        "videoPreviewImageUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/738040695_892106157269420_3847050757731946280_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=qq_Z8cmts_cQ7kNvwGeCygI&_nc_oc=AdqaYtQgAJCklIzoUftQJymR72uAgvY9k0V05VqmG7mlyrSrmwZDIj089sKz0r7I_Yg&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQV-OvGHT_xMMhaN8sZGlXmOF8ajAujk22JH7B_NdOsKbA&oe=6B2F7F8D",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQOd9FpAQHpwmgcRgXpNU9oMDB6PadP8y5l-O6xYKXpLnahLagjINWMED63TOWrWLQfKfO9onoeFigcb-MxWLMN7hUl9y6H4GY3L6DyyUA.mp4?_nc_cat=108&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=81x6r3GxgKUQ7kNvwGbne23&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MjEyNDAxOTgwNTIwMjMzOCwiYXNzZXRfYWdlX2RheXMiOjE3MywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U-UBzEYg0TGBC0IjKvqhati912DTDC6Qm3kkv1yDSMCz5I4voc7PDSqtQrFojDCUtsAch2A2KzK0LzLCXC7cWKL9jOjA9naEEQVCjG4X1pnXQMmbq9nvVGLjQPM&oh=00_AQWUQUN3LUY3QbKvHed8ltl9-v5XaD8IMrWMgh_cFy2UUw&oe=6B2F75EE",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": " ",
+        "linkUrl": "https://nl.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQOk40nFNJ8NRtL62eWODf49_Ix3j3eFy1N8ibTMNMqoDJG1vA-6gsXnWZjIUvq-Nn2-UqZqn-q2eiGgs63p6fBsMP9Z0dvRE678Xn3CSBzu2Q.mp4?_nc_cat=109&_nc_sid=b66105&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=zqPLhHf11IQQ7kNvwFfaFM8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE1NTk0NjA1NjU2OTQ2NDIsImFzc2V0X2FnZV9kYXlzIjoxNzMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=161d09f2536c7918&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84NzQ3QTZGQzVFMzY5NERBODdEREQ0NDI2QzI2MTBBNl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0ZDNEJBMjFFNzQzOUFBM0VGMTgzRDc4OUU2NDhDMUE5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbk4vnQxpTFBRUCKAJDMywXQDY7peNT988YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UyQESyYsCG_b2jDwBw6TPN3yimyOz0KlgamfwvASfypGARtk08L60qsyW_WK0zpY_oGm_yq-RRkZrJ5k702Yjtog9Z64AYjgjO3YNSyi7MT6sI0WrvHolpmEKNI&oh=00_AQVGIyTqelJWnjuPzaX_z4GqtckqlrnJWmB_bSsTz6Qajg&oe=6B2F6BDB",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/736396622_868497772989994_7254026387814861903_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=AzQoK2oRvMAQ7kNvwGPiUxB&_nc_oc=Adp-Wdnw7vod_Sql3llpxfTC2QTrkwOnK-xsDvHlWSdt-HYBnRz2XyX-G1Ttd7IoOq8&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWckweDwiBTcnk2FfeB7ZXm3QsaLeAyvL0s9f5D_Zxx2w&oe=6B2F6868",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQOFj_4aKnS3lwUX9sbRTuADH0STgkBWFXWPsrnclTHeOLVzRTYioVwsuEK2IzsTNEj3GhZfQp_9ZTDfDRS1kZiuywc4G8R7rVNEuBKHJA.mp4?_nc_cat=111&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=TFRkrYCpyQoQ7kNvwE6UqpN&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTU1OTQ2MDU2NTY5NDY0MiwiYXNzZXRfYWdlX2RheXMiOjE3MywidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U5QbuOECgCe75HtBVhbpvfRfCdSGTImAmzf_aQ0mcCk-tf8jqruDr5hgn8HVTSfThS0KDSd2wOPU9XLMS6XUHZwGe1SyxbqBHh0QdYTOacLIG3Urb2LzIMM8QLc&oh=00_AQVAqjithfuhp9iXSfBVL3wFWAjiIlRynkBMPtVwMrkEYw&oe=6B2F63D3",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://nl.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1787814000,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1651699183195294",
+  "startDateFormatted": "2026-09-29T07:00:00.000Z",
+  "endDateFormatted": "2026-12-14T08:00:00.000Z",
+  "adArchiveId": "1651699183195294",
+  "collationCount": 4,
+  "collationId": "27438534689147107",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": {
+      "pageId": "972580992599265",
+      "pageIsDeleted": false,
+      "pageProfileUri": "https://www.facebook.com/61586490901653/",
+      "pageName": "Victor Sanchez"
+    },
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/830096660_2333242974103814_8940073334765884633_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2Gg6_bBxwNMQ7kNvwFz-eeH&_nc_oc=Adqxj5aJr6-DRVbUDevORHMucJi9_ZYmYylHUCZacRHkXjoLVjKBn724aJk1O14flic&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWZXeEU3yJNd2qFQx3bf3kj8j99Gk2JCIQhPtIPyrFCLw&oe=6B2F5A86",
+    "event": null,
+    "caption": "eu.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [],
+    "body": {
+      "text": "Ya están aquí tus nuevos imprescindibles para entrenar 👀"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "IMAGE",
+    "linkDescription": "The Gymshark Sale is live! Get up to 50% off our gym and workout clothes. Shop activewear for the gym, running & everything in-between. Free delivery on orders over €75",
+    "linkUrl": "https://eu.gymshark.com/es-ES",
+    "images": [
+      {
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/829272391_1600810888152671_3766727342664338149_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=_1skDIA5WQgQ7kNvwFQO4se&_nc_oc=AdqBZ9ajWZpwiQWXf_DFEiMZyHAjl9Yy71v9SghYFliEtNQO6qHLb5R_Gra--_SHYoY&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQUEnAVPzt5NII7bcKG2QbfqqzlhWOr7yLJXBNPyvz7rJg&oe=6B2F5AAD",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/828345653_1247413387568662_1368555200532795122_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=JT1ikfdUVvAQ7kNvwHp7_25&_nc_oc=AdpB_e63b7SQBcDoLBnA2ii_ivGveF6Kkc56U_5Zr08o47jIfcJKLTPfIHCN4vVTLLQ&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQUXMIHqnY2C7Eq2_F0RAcfSQsHlqnqSp5dJ3Z_t4Vhaew&oe=6B2F64A0",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "Compra ahora",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": true,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": false,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797235200,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+  ],
+  "startDate": 1790665200,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1957978048099246",
+  "startDateFormatted": "2026-01-05T08:00:00.000Z",
+  "endDateFormatted": "2026-02-03T08:00:00.000Z",
+  "adArchiveId": "1957978048099246",
+  "collationCount": 9,
+  "collationId": "893362693213597",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/611377008_4432488930316780_6025694457026377058_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=eyW8AWqvTjQQ7kNvwEAzIQn&_nc_oc=AdrZxI270kVyriM3-sfmms6IcVnKNDrZwXPsqR6JlnZG9aMTEW6kMCWpbC70T5QeWow&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVJJDzg80QNukMoKDzmKtlrSB34mc6tHyriLUm_1arb5g&oe=6B2F517E",
+    "event": null,
+    "caption": "de.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "Aka die Pieces, die jede Gymsession, jeden 10K und jeden Rest Day besser machen 🎧 👟 🏋️",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Alle Gymshark Must-Haves an einem Ort. Mit einer Reihe an Produkten und Accessoires, um dein Workout einen Schritt weiter zu bringen und deine Fitness Ziele zu erreichen. Entdecke jetzt unsere Kollektion an Must-Haves für Herren.",
+        "linkUrl": "https://de.gymshark.com/collections/must-have/mens",
+        "title": "Unsere Bestseller 🏆",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/612153918_4298602823722225_7313038190803464197_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=_-CVALaw31EQ7kNvwExY2g9&_nc_oc=Adqky1ndOBdWYo_RAdHjoMX9Qz4hOioFU3Zsz5wqeco-nCEZzZriJ13tDhL1jbLzktI&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXhL0vJmwt0w6z4d9LTfSqcIbJ9BBO4wckUhVFU7dzzLw&oe=6B2F7515",
+        "resizedImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/611610405_892369130404998_4294640305895243289_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8RGm5rXVMXMQ7kNvwHZyzQ_&_nc_oc=AdqsrFw9YllJGDxFPPqKwryq_ofWE5rnHWk1ji3sQRgbocks9Ds01oRkXdD0saBb5MI&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQX3txJ34AmenxSFD4TPBpCoxy-blFK9qMd-kap0pzkRRA&oe=6B2F82B7",
+        "watermarkedResizedImageUrl": ""
+      },
+      {
+        "body": "Aka die Pieces, die jede Gymsession, jeden 10K und jeden Rest Day besser machen 🎧 👟 🏋️",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Alle Gymshark Must-Haves an einem Ort. Mit einer Reihe an Produkten und Accessoires, um dein Workout einen Schritt weiter zu bringen und deine Fitness Ziele zu erreichen. Entdecke jetzt unsere Kollektion an Must-Haves für Herren.",
+        "linkUrl": "https://de.gymshark.com/collections/must-have/mens",
+        "title": "Unsere Bestseller 🏆",
+        "ctaText": "Shop Now",
+        "videoHdUrl": null,
+        "videoPreviewImageUrl": null,
+        "videoSdUrl": null,
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/611610407_1177250947894738_5195607154055696865_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=zhJmxXgnYQwQ7kNvwE6FphP&_nc_oc=AdpQQfga4NRVemQjrT3448mYI-NhFzqkJnX-9PeNxhVrT4zKhUsqMgMhAPMndxw9ulQ&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWw_S_OURQ-u7pBQtencJzWdJSrRdqWtRCSDbYB_N_lrA&oe=6B2F6AEA",
+        "resizedImageUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/611977411_812669228469740_4342478668526293151_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=0-Su6YG6XSgQ7kNvwGu1JHE&_nc_oc=AdojjKuBNk6LuZtZKFyckped4f-ZUpxqUQUkIwRkmWLJoUg3WwuOXcpAj-BIS8nlsdM&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQUNtM9Qi53idn9A9josERkfo_Xvn0oXGEGufF6eHG2hHQ&oe=6B2F4FEE",
+        "watermarkedResizedImageUrl": ""
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": "{{product.description}}",
+    "linkUrl": "https://de.gymshark.com/collections/must-have/mens",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": "{{product.name}}",
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1770105600,
+  "publisherPlatform": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+  ],
+  "startDate": 1767600000,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2465879570597776",
+  "startDateFormatted": "2026-07-02T07:00:00.000Z",
+  "endDateFormatted": "2026-08-26T07:00:00.000Z",
+  "adArchiveId": "2465879570597776",
+  "collationCount": 13,
+  "collationId": "996508369927646",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/738976615_2427806370965144_4870225426609835207_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=mOCodqjIrC0Q7kNvwGaWqMG&_nc_oc=Adr_m1qpBH_Vak7uy_U7gVYAdX3P5-b3T3qOMbqLQ4cIwPHtWnBH-vg5R_xQGarVPVo&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWlRtbmR7xdmk-pL1A_1W-9P95ZiPnqvxF6STGlaZ6Oeg&oe=6B2F6C24",
+    "event": null,
+    "caption": "de.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Der Gymshark Sale ist da! Hol dir bis zu 50% Rabatt auf unsere Gym- und Trainingskleidung. Shoppe Sportkleidung fürs Fitnessstudio, Laufkleidung und alles dazwischen. Kostenloser Versand bei Bestellungen über 55€",
+        "linkUrl": "https://de.gymshark.com/pages/shop-women",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQPQ6L512R19E0gF9apLjl6k3HVH8rCMRGXbDimOYQYNudsW_wAevWAndISI0-TndJ_Moa2qykHaVnoCBX2UZ9tWktrOERU3VNYH5NdQGzuW9Q.mp4?_nc_cat=101&_nc_sid=b66105&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=QdK0_WWL-1IQ7kNvwG7v9i6&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEyMTAxMzYyNDM5MTgzMjMsImFzc2V0X2FnZV9kYXlzIjozMzksInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b161972d47c5e133&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8yQzREMkMwN0I2NUEwRDAzMThEMjVCNDlFNjA2QUE5N19tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzAyNDBEQ0E5RkUyNjFDQTExNEE3RTQyQzE1MTQyOUExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbm15bPmaemBBUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5u1t7kMKxC4JXh6BFThf3VI74hgzzTFmSV4ThsdEC034NA_bYlPZzLbHBPun5AfWvNnDjRFf2e4m_i6j8voOvlRKGuiDRjGf9cRGGWvux4E4c65LxKSusjT2tg&oh=00_AQVsaV7M8MLGh8tgPQiIMSqxXPsm3Rfup3bKBtAyHZLAhA&oe=6B2F7587",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/736248504_2102288927302817_8573194708942574318_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9C9paOGlwLcQ7kNvwGNfV6-&_nc_oc=AdpHnCOR7g_d6ZvKkK5N_tkx3CtCQPtlCm_0bw7grac5-WRi9jzI2upQUQ2orfrkWBs&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQUdT6IW90E8VIx0aPtbDzQ8dvZBIpTry0UZyyb84I7tZg&oe=6B2F7AE7",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQNjuR5Iq7VVE1TxlbK53Nixiol9Cgq3G_ab7N5Q1rdJzjYeaiR5RwWzK_qzNZTF3xZ9-19MOIs_v1STdRcZS0E7eBsCa0igTjkjBAi8YQ.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=EqAqK4zGXOAQ7kNvwF6GUzP&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTIxMDEzNjI0MzkxODMyMywiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U2i_FOLLfNepxhs3Xl-0g-TfhikiR5FhmHndb_PquDo7J0CHUyFtbqDb0_3WNlPl59lwUPv34HHOA-VriL3uhiLfH-wbti8r6DhvcrnkAkx0PxBbSB7daHw5BI8&oh=00_AQWXGfXF9hFwdqxaU_eH1Wdgp29t7iJN4rVylIos9Xj0Zw&oe=6B2F4E5A",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "So hot, du wirst es nicht glauben. Hol dir jetzt unsere beliebtesten Styles des Sommers.\n\nSpare mit dem Code WELCOME10 10 % extra auf deine erste Bestellung.",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Der Gymshark Sale ist da! Hol dir bis zu 50% Rabatt auf unsere Gym- und Trainingskleidung. Shoppe Sportkleidung fürs Fitnessstudio, Laufkleidung und alles dazwischen. Kostenloser Versand bei Bestellungen über 55€",
+        "linkUrl": "https://de.gymshark.com/pages/shop-women",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQPxOsaUbELKYnzM17ZPYGZ-pFgHaaWyf7RdhSGXCdcpa0-7AuqZ2vFfizFrVXTFrL5kJWOrAFXep95Jx9YMeBkTmM2dGXvCbvxjQarpTUPxHg.mp4?_nc_cat=105&_nc_sid=b66105&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=NtiQiLSz6KkQ7kNvwFvSyfI&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE3OTU3MDI2NDc3Nzg0OTIsImFzc2V0X2FnZV9kYXlzIjozMzksInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=61923d6db25a4c53&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84NjQ3RTIzRDJCQzg3RDhFRTY4N0NCMzNGRkIxMTVCOV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzczNDg0RTU1NDFBNUQ5QTcwNENDMDlFNkI3RjkzNDg2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb4soun08uwBhUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U51MkrTXjsK7INieK7zIMDypi7jXOgyUzrQLLjlyiRbdQjsICaPy0WUuC6tJ080Iz96J2fDAPIoeDsIh2HZxLr0b-qO78C4LRtyMPeKt2GcFT0j6ZNI4iThpJVo&oh=00_AQUFX87VmtqvNZjnStA0LScBppf2bEDqPdK3kCOKzIaJbw&oe=6B2F779B",
+        "videoPreviewImageUrl": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.35426-6/736225736_953293477723256_1130335489060148946_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2Ka9AW2mvvUQ7kNvwEKQQM5&_nc_oc=AdrpLMpYVPhML8QSsrmneogaPsnw8Ij1lsX7GGKgq-o9Yyc1Jui7VEJ46Mou_fSi2c8&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXJt2Yk5qRswTzY38XotIs4hFSWSNbeGJBO_7jkHh9CgQ&oe=6B2F5190",
+        "videoSdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQP55HRqKQVGb24I-UqMHhiXtusO5zUMgicK7sCNPoMllBXC7sm5DscVnoI2syGVpU94SvTOgeBy_Og7cZgmZQUilnFzVWSYr1dDlahQjw.mp4?_nc_cat=107&_nc_sid=ef5aa3&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=iZ--EgG3xUQQ7kNvwE6GXbW&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTc5NTcwMjY0Nzc3ODQ5MiwiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U0ItQVTYgViM0z5kYAe4NgNKNPUrdacOg92pG-Wxfv4sr6gFI8xVkdCpP8nKN0MPajxMwqpbWe7KTOyscxfkrDpfDFxPreZbFNk8ls-bMRiHEuDdhX1woaOTGuQ&oh=00_AQXurjW4BMhNN3UiF6Oi9-Dq-lxRsMJAdVnb14_0aR8mNA&oe=6B2F65DF",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://de.gymshark.com/pages/shop-women",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1787727600,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1782975600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "1382541530431430",
+  "startDateFormatted": "2026-07-03T07:00:00.000Z",
+  "endDateFormatted": "2026-12-13T08:00:00.000Z",
+  "adArchiveId": "1382541530431430",
+  "collationCount": 5,
+  "collationId": "1551163153460331",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/739252420_2458086104673431_2146923692727038116_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=CyfMdcc9LX0Q7kNvwHfjsvN&_nc_oc=Adpm-TYj9dgHxdkHQVdXZ-yNV2l96dfxZKDo62SyM9AklIffU9D0EL49gGwwtnEf0zQ&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQViE0GE0VDlUxyaQh0w87dxDuCyvPS-cBIrmbs2iZh1kg&oe=6B2F7676",
+    "event": null,
+    "caption": "fr.gymshark.com",
+    "ctaText": "Learn more",
+    "cards": [
+      {
+        "body": "Sois ready en ayant la tenue qui te donnera la motivation pour tout donner 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNwYvMDulN22xjYds0ZTpa5tCe1jUc0KWS2UdSPjsnXWgaqB4sgi7OB9Uw5YU51EPbWwXayrhs7ppwtrXx3ajTZuj3HUVT2k70hLspbYIU-DA.mp4?_nc_cat=110&_nc_sid=b66105&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=k9LpBuz48Z8Q7kNvwG1LztP&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjg5MDUwNTE4NzA0MjA2NywiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=7a3bfd3d7077870e&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9DRTQ1MTY0MEJFQjRBRDlGMDYzRDEwREQ4MEM0REY5MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0FGNEM4QjMyRTlCRjJGMkI4NEZDNDAzQzFFNDZCN0EzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACamjMHVnPqUAxUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9K5W8n7DYsLbzKk3-tGMP89hErM5nw2D_h8LuRf5CiDCgNbYgehy8ZbkqKBDBZInSKZwAiLyE27fDodktJSg4pLwSH1vEfedDgjC4fgrQNOXiRxMzSIAkQEXUw&oh=00_AQWLgM0hbKuUJdDi0mYQLJFfj4oSUBaRm0npH4JmU5yr_g&oe=6B2F618E",
+        "videoPreviewImageUrl": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.35426-6/739230734_4358026574436483_6586928756078033457_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=FYpgl3OEKgoQ7kNvwE-H6pN&_nc_oc=Adp2Z4nkrLFPXgp3XHHTzCQRyjjBrFPcemGF9-A0ibTGCyEJSnQRT89m4Qc97jBTVA8&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVZSEtamK4rXe3eHla0YZHfiQTDMOSCsKO2KR7HEIm6Bg&oe=6B2F64F0",
+        "videoSdUrl": "https://video-lax3-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQOJ734ARemWxT_jKjSEvrAiiEM_bOr546rPojIJsEvSf7r1uaen4Xdo059KG2b9NUBLtuj8WV7bCe8c5Kbee5V8kj1l3ksKFxjyC9Wj-g.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-lax3-1.xx.fbcdn.net&_nc_ohc=OVNdad9AZEMQ7kNvwEx3t6j&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6ODkwNTA1MTg3MDQyMDY3LCJhc3NldF9hZ2VfZGF5cyI6MzM5LCJ2aV91c2VjYXNlX2lkIjoxMDEzOSwiZHVyYXRpb25fcyI6MjEsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U6964RyhDZv3VncghJuyUQhGDIuHj017if-hTZFhGoft3ci59yRaQcfwGOTYo13OfZ64wdnhiFe_MoFWk_YQLEE0dvTbsjBNEMlp0PSoyTJikg6ugakFrfXTQ5o&oh=00_AQUu-On0cCXMTXvntUVxOKyUS7_J7poTFNIEf-MWp6GfMw&oe=6B2F74B0",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "Sois ready en ayant la tenue qui te donnera la motivation pour tout donner 💪\n\nExtra -10% avec le code WELCOME10",
+        "ctaType": "LEARN_MORE",
+        "caption": "",
+        "linkDescription": "Découvrez les tenues de sport Gymshark pour homme et femme : qualité durable, confort optimal et coupes parfaites. We Do Gym. Livraison gratuite dès 59 €.",
+        "linkUrl": "https://fr.gymshark.com/",
+        "title": "Gymshark. We Do Gym.",
+        "ctaText": "Learn More",
+        "videoHdUrl": "https://video-lax3-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQNYnhfR8kGuPYPQrL_AF_b9IxSclUrYXTus3qDWtuqLZRmkNamx2QD66xvi5gceKHOBBgs16Suo2okXcT71VQoqkKPf7KOovTbmvESOyqlygg.mp4?_nc_cat=105&_nc_sid=b66105&_nc_ht=video-lax3-1.xx.fbcdn.net&_nc_ohc=jLIxZEntq6kQ7kNvwFJc60M&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE1ODAxMjg4OTk4NTI0ODcsImFzc2V0X2FnZV9kYXlzIjozMzksInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=53293fc8be7378f8&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9CMDQ5NDUzMkM4N0Q0MjM0OENDMkI3QkE3QUYxMDlCOV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NGNEFCMzlDRUE1M0JDQjI0NzIzQkM0Q0NGQ0JEMUE5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaOo7PczcfOBRUCKAJDMywXQDUiDEm6XjUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U4f9FrahXms8zGjLPPtpqxRpt-iCGEqZuUh2NtLLhjBRxICCly_A5gjCehvOUBp6NZP9Y6tOzVCOGsZ-Ek1hNtXJL1-NdgsuQiaOarg-BK-nC7wx69I5-WnoPOo&oh=00_AQVJz-fGEmZvFIFElRy922He2lB_A6UZUZHwh9UVAil96w&oe=6B2F7767",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/735994135_1347117874225877_6928776995695952869_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=bK5XcomGn3oQ7kNvwFevgfJ&_nc_oc=AdrSBy9jKk30iLOqvwd86zW-q4TxwSWb0Z-sAGH5I_avyUo8xrfxS8N4sud3y8ai36Y&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXCsfTT4PThwCZBrz4MNxtz57AgDM6m1BiV5xbrkX__kA&oe=6B2F5D3B",
+        "videoSdUrl": "https://video-lax7-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQNppDIU_skEqUk0EGXiIaQOoOkcDBMcp5V3tCYnhhDloHQXb8gApV9CvoVHPGQnR6RQrJsr0f2CZ-5fqf5TjMOXqmOBpVwZ4NrmQn5LbQ.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-lax7-1.xx.fbcdn.net&_nc_ohc=2dO_o-4p-xAQ7kNvwGBgiGK&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTU4MDEyODg5OTg1MjQ4NywiYXNzZXRfYWdlX2RheXMiOjMzOSwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjIxLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=UzFq2M4moTdIolD__YI2SKuamyqIxWO9wjGCbFMbeUU-xAebCbqhw28xJbu8oxEu2PBCPR-kP1962FVVmGQBEXt2SWhZktaQx8lPOOYlg0B0_4JK-MhFm1okyIs&oh=00_AQW8DX9w5kcICF4PkKpoYOThmTvRjqsaf-G-sS6ToHRUdQ&oe=6B2F6BC6",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "LEARN_MORE",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://fr.gymshark.com/",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": true,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1797148800,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1783062000,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+},
+{
+  "inputUrl": "https://www.facebook.com/Gymshark",
+  "pageInfo": {
+    "adLibrarySystemStatus": {
+      "systemStatus": {
+        "status": "NO_KNOWN_ISSUES",
+        "activeIssues": [
+          {
+            "product": "Ad Library",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library Report",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Ad Library API",
+            "status": "NO_KNOWN_ISSUES"
+          },
+          {
+            "product": "Branded Content",
+            "status": "NO_KNOWN_ISSUES"
+          }
+        ]
+      }
+    },
+    "xfbAdLibraryIsCaptchaRequired": false,
+    "adLibraryPageInfo": {
+      "pageInfo": {
+        "relatedPages": [
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "DE",
+            "countryName": "Germany",
+            "pageId": "851912871617971",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/351550660_998485308198221_7589439307070790451_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=y8NarrCVI2cQ7kNvwEoZreA&_nc_oc=AdrzHcXAGlqhjo8sPERUjLx8a40OsYpVUPt9bj_NxY8uQmT0_wGIPCJZkZWcrHnilz0&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQXIWYIUhsHio5d62i94T73nmm1v129L6I8jlXAQp1HC5A&oe=6B2F8597"
+          },
+          {
+            "categoryName": "Clothing (Brand)",
+            "country": "FR",
+            "countryName": "France",
+            "pageId": "1837955766495066",
+            "pageName": "Gymshark",
+            "pageVerification": "BLUE_VERIFIED",
+            "profileImageUri": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/352114505_1211056739600038_9055155996391134563_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=bS3rbg6jntoQ7kNvwFFFXLf&_nc_oc=AdpmCWOpEzvohRd0qvRb39eEx2s5j6hRoqpJX39srTjbKY97zpz1pXBsK-aL4_iCadw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=g9sqVDjjIIBoLxKL9S5QBA&_nc_ss=70389&oh=00_AQWaycQW9Ut5FIP2fjE0IkqYV3mNbaFdzvWZAIJHD-U0RQ&oe=6B2F58CE"
+          }
+        ],
+        "hasBlankAds": false,
+        "hiddenAds": 0,
+        "pageIsDeleted": false
+      }
+    },
+    "page": {
+      "name": "Gymshark",
+      "id": "129669023798560"
+    },
+    "adLibraryUser": null
+  },
+  "pageID": "129669023798560",
+  "adArchiveID": "2120149718818797",
+  "startDateFormatted": "2026-01-15T08:00:00.000Z",
+  "endDateFormatted": "2026-03-31T07:00:00.000Z",
+  "adArchiveId": "2120149718818797",
+  "collationCount": 8,
+  "collationId": "2314020572438453",
+  "pageId": "129669023798560",
+  "snapshot": {
+    "brandedContent": null,
+    "pageId": "129669023798560",
+    "pageIsDeleted": false,
+    "pageProfileUri": "https://www.facebook.com/Gymshark/",
+    "rootResharedPost": null,
+    "byline": null,
+    "disclaimerLabel": null,
+    "pageName": "Gymshark",
+    "pageProfilePictureUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/617039387_1418724013112518_4508990283036365953_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=DHJXeZtjFlsQ7kNvwFj5B_g&_nc_oc=Adooo8ddHGtGG7lY8zSmDXGPowXwEqfICD6AAHFqEtuQJonpRi3z9WHSOnUbjs8z168&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQXXVP2lVKwyEzg0TBBnwdyRvoGa-GrYy_BBUnyHyNEG6w&oe=6B2F6E96",
+    "event": null,
+    "caption": "uk.gymshark.com",
+    "ctaText": "Shop now",
+    "cards": [
+      {
+        "body": "The gym isn’t just what we do best, it’s everything we do🏋️‍♂️ We Do Gym🦈",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Browse our collection of must-haves below and take your fitness journey to the next level with Gymshark. Shop now.",
+        "linkUrl": "https://uk.gymshark.com/collections/must-have",
+        "title": "Get 10% off with WELCOME10",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMEtefzQPukc4i3WldlCNbVR9ML3jWtu_BywRJTy9nRuSvRIWDfJg2HdksO2sMnyRapo6IhFnQamhREJig_VNXxUmPn8DwOb7tk2M3MrQ.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=lCdC8J4XCmMQ7kNvwFTC5Ty&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTUwNzg0OTIzMzYyNDUxMiwiYXNzZXRfYWdlX2RheXMiOjM0MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjExLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U525H9NTZmbO2JtxUcLcov6Ln6evRdQzIvpscae4edvqeJ5ggp7EZFbz0Ym7yP9TFZwdGDCXwfl6_IsvJlOu2Rkw1x3EvWpgo7NGLR7d26_76-YZN9sCVCKpaUw&oh=00_AQX8FOqhl709fYgEK-DTF4LWDN6C1ky6m6SbLEPUFh3FnQ&oe=6B2F7720",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/616040142_811289211927030_8345387098181414107_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=_TJnqqdAYsIQ7kNvwEOXjdn&_nc_oc=Adq-Ym03l_C5Hx3WrJP9cmbxVpuSMJITrJGbnSfYJ8cxSBdC9xw4LDJxgFKJ-N_6xxs&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQVUMe86Nigv-_dCSWYMU_lvBfhW3Ul0FCcQm-gmYbWOVg&oe=6B2F76DD",
+        "videoSdUrl": "https://video-lax3-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQMEtefzQPukc4i3WldlCNbVR9ML3jWtu_BywRJTy9nRuSvRIWDfJg2HdksO2sMnyRapo6IhFnQamhREJig_VNXxUmPn8DwOb7tk2M3MrQ.mp4?_nc_cat=110&_nc_sid=ef5aa3&_nc_ht=video-lax3-2.xx.fbcdn.net&_nc_ohc=lCdC8J4XCmMQ7kNvwFTC5Ty&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTUwNzg0OTIzMzYyNDUxMiwiYXNzZXRfYWdlX2RheXMiOjM0MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjExLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U525H9NTZmbO2JtxUcLcov6Ln6evRdQzIvpscae4edvqeJ5ggp7EZFbz0Ym7yP9TFZwdGDCXwfl6_IsvJlOu2Rkw1x3EvWpgo7NGLR7d26_76-YZN9sCVCKpaUw&oh=00_AQX8FOqhl709fYgEK-DTF4LWDN6C1ky6m6SbLEPUFh3FnQ&oe=6B2F7720",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      },
+      {
+        "body": "The gym isn’t just what we do best, it’s everything we do🏋️‍♂️ We Do Gym🦈",
+        "ctaType": "SHOP_NOW",
+        "caption": "",
+        "linkDescription": "Browse our collection of must-haves below and take your fitness journey to the next level with Gymshark. Shop now.",
+        "linkUrl": "https://uk.gymshark.com/collections/must-have",
+        "title": "Get 10% off with WELCOME10",
+        "ctaText": "Shop Now",
+        "videoHdUrl": "https://video-lax3-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQNdEZE5TNXTtjb_intBoDV9K84cv9VGdq5XNVgJyb0jWXC4S8M_rRSPpzHTr_h6ej1jcKg91TNRTLZm_lOKpkZ_5reoqfDhNh3V6GL7Vw.mp4?_nc_cat=105&_nc_sid=ef5aa3&_nc_ht=video-lax3-1.xx.fbcdn.net&_nc_ohc=x18lN9F-JbsQ7kNvwHMc2fp&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTM4MzYzMDYzNjI3NzQ0MiwiYXNzZXRfYWdlX2RheXMiOjM0MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjExLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U8K9Eo_CSMK5ZcCQRpgEx1LlASeHa7RM3ktLoONCg7ZVG55QY0o9wRXLyAXawVDVNE_cZFysbVQqliD9Q_2nwtSPNd3HsObuana53clO_MIjQGjP2EKH_oVRTkg&oh=00_AQXMLRYMhGhtp95-QD_2WbKUesZ-aCHSxXOFbcImNJMBeA&oe=6B2F6CB1",
+        "videoPreviewImageUrl": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.35426-6/616332933_25721131700850309_257556949586301501_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=YyXMCCkUnfAQ7kNvwEytsMI&_nc_oc=Adosl5hKcQE6sSBt4t40a48uYYCA89ubw21ePclr6hRhCSSPjIW4zZ3snF5QaFmjdDg&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_ss=70389&oh=00_AQWf-r8yz5ArXAtwQjY5_A96wSoZK9ee-vmI_m7cNJ_gOA&oe=6B2F851B",
+        "videoSdUrl": "https://video-lax3-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQNdEZE5TNXTtjb_intBoDV9K84cv9VGdq5XNVgJyb0jWXC4S8M_rRSPpzHTr_h6ej1jcKg91TNRTLZm_lOKpkZ_5reoqfDhNh3V6GL7Vw.mp4?_nc_cat=105&_nc_sid=ef5aa3&_nc_ht=video-lax3-1.xx.fbcdn.net&_nc_ohc=x18lN9F-JbsQ7kNvwHMc2fp&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTM4MzYzMDYzNjI3NzQ0MiwiYXNzZXRfYWdlX2RheXMiOjM0MCwidmlfdXNlY2FzZV9pZCI6MTAxMzksImR1cmF0aW9uX3MiOjExLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=a4wwOMn85gNpClmSsY_H1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQI1CiwcFQYAAAA&_nc_enc=U8K9Eo_CSMK5ZcCQRpgEx1LlASeHa7RM3ktLoONCg7ZVG55QY0o9wRXLyAXawVDVNE_cZFysbVQqliD9Q_2nwtSPNd3HsObuana53clO_MIjQGjP2EKH_oVRTkg&oh=00_AQXMLRYMhGhtp95-QD_2WbKUesZ-aCHSxXOFbcImNJMBeA&oe=6B2F6CB1",
+        "watermarkedVideoHdUrl": null,
+        "watermarkedVideoSdUrl": null,
+        "imageCrops": [],
+        "originalImageUrl": null,
+        "resizedImageUrl": null,
+        "watermarkedResizedImageUrl": null
+      }
+    ],
+    "body": {
+      "text": "{{product.brand}}"
+    },
+    "ctaType": "SHOP_NOW",
+    "displayFormat": "DCO",
+    "linkDescription": null,
+    "linkUrl": "https://uk.gymshark.com/collections/must-have",
+    "images": [],
+    "pageCategories": [
+      "Clothing (Brand)"
+    ],
+    "pageLikeCount": 2253817,
+    "title": null,
+    "videos": [],
+    "isReshared": false,
+    "extraLinks": [],
+    "extraTexts": [],
+    "extraImages": [],
+    "extraVideos": [],
+    "countryIsoCode": null,
+    "brazilTaxId": null,
+    "additionalInfo": null,
+    "ecCertificates": []
+  },
+  "isActive": false,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "Gymshark",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "ELIGIBLE",
+  "categories": [
+    "UNKNOWN"
+  ],
+  "isAaaEligible": false,
+  "containsDigitalCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "",
+  "spend": null,
+  "endDate": 1774940400,
+  "publisherPlatform": [
+    "INSTAGRAM"
+  ],
+  "startDate": 1768464000,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "isDeemedFinserv": false,
+      "isLimitedDelivery": false
+    },
+    "twAntiScam": {
+      "isLimitedDelivery": false
+    }
+  },
+  "hideDataStatus": "NONE",
+  "fevInfo": null,
+  "adId": null,
+  "targetedOrReachedCountries": []
+}]
