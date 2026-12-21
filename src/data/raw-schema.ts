@@ -1,56 +1,43 @@
 import { z } from 'zod';
 
 /**
- * Schema of one row of the Google Maps Scraper (compass) output.
- *
- * Required fields (FR-002) make a row valid. Optional fields are permissive: a missing, null or
- * wrongly typed optional field becomes `null` instead of invalidating the row. Unknown keys are dropped.
- * Strings are never transformed (FR-019).
+ * Minimum raw schemas of the two supported scrapers (spec 001 FR-008, D1/D2):
+ * curious_coder/facebook-ads-library-scraper (snake_case) and apify/facebook-ads-scraper (camelCase).
+ * Only the fields every ad must have; the rest is read leniently by `normalize.ts`.
  */
 
-/** Optional field: any value that does not match becomes null. */
-const optional = <T extends z.ZodType>(schema: T) => schema.nullable().optional().catch(null);
+const id = z.union([z.string().min(1), z.number().int()]).transform(String);
+/** Unix seconds. */
+const unixSeconds = z.number().int().positive();
 
-const HoursEntrySchema = z.object({ day: z.string(), hours: z.string() });
-
-export const RawHoursSchema = z.array(HoursEntrySchema);
-
-export const RawPlaceSchema = z.object({
-    placeId: z.string().min(1),
-    title: z.string().min(1),
-    categoryName: z.string(),
-    location: z.object({
-        lat: z.number().min(-90).max(90),
-        lng: z.number().min(-180).max(180),
-    }),
-    permanentlyClosed: z.boolean(),
-    temporarilyClosed: z.boolean(),
-
-    categories: optional(z.array(z.string())),
-    totalScore: optional(z.number()),
-    reviewsCount: optional(z.number()),
-    reviewsDistribution: optional(
-        z.object({
-            oneStar: z.number(),
-            twoStar: z.number(),
-            threeStar: z.number(),
-            fourStar: z.number(),
-            fiveStar: z.number(),
-        }),
-    ),
-    website: optional(z.string()),
-    phone: optional(z.string()),
-    claimThisBusiness: optional(z.boolean()),
-    openingHours: optional(RawHoursSchema),
-    additionalOpeningHours: optional(z.record(z.string(), RawHoursSchema)),
-    additionalInfo: optional(z.record(z.string(), z.array(z.record(z.string(), z.boolean())))),
-    reviews: optional(z.array(z.object({ text: z.string().nullish() }).catch({ text: null }))),
-    language: optional(z.string()),
-    address: optional(z.string()),
-    url: optional(z.string()),
-    postalCode: optional(z.string()),
-    neighborhood: optional(z.string()),
+export const RawCuriousAdSchema = z.looseObject({
+    ad_archive_id: id,
+    page_id: id,
+    page_name: z.string(),
+    start_date: unixSeconds,
+    snapshot: z.looseObject({}),
 });
 
-export type RawPlace = z.infer<typeof RawPlaceSchema>;
-export type RawHoursEntry = z.infer<typeof HoursEntrySchema>;
+export const RawApifyAdSchema = z.looseObject({
+    adArchiveID: id,
+    pageID: id,
+    pageName: z.string(),
+    startDate: unixSeconds,
+    snapshot: z.looseObject({}),
+});
+
+export type RawFormat = 'curious_coder' | 'apify';
+
+/** Row of the scraper that reports a failed source (private or missing page), e.g. `{ error, errorCode, url }`. */
+export const RawErrorRowSchema = z.looseObject({ error: z.string(), url: z.string().optional() });
+
+/** Format of a row, or null when it is neither an ad of a supported scraper nor an error row. */
+export function rowFormat(row: unknown): RawFormat | null {
+    if (RawCuriousAdSchema.safeParse(row).success) return 'curious_coder';
+    if (RawApifyAdSchema.safeParse(row).success) return 'apify';
+    return null;
+}
+
+export function isErrorRow(row: unknown): row is { error: string; url?: string } {
+    return rowFormat(row) === null && RawErrorRowSchema.safeParse(row).success;
+}

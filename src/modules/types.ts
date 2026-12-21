@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { CoverageField, DatasetProfile, ModuleId, Place } from '../data/types.js';
+import type { Ad, CoverageField, DatasetProfile, ModuleId } from '../data/types.js';
 
 /** Text scraped from the web, marked so the composer can never mistake it for instructions (principle III). */
 export interface UntrustedText {
@@ -36,9 +36,9 @@ export interface ModuleResult {
 
 /** How complete the collected data may be (spec 007, research R9). */
 export interface CollectionInfo {
-    /** Places dropped by the maxPlaces limit after validation (spec 001). */
+    /** Ads dropped by the limit after validation. */
     truncatedByLimit: number;
-    /** Search mode only: the scraper returned at least maxPlaces rows, so it probably stopped early. */
+    /** Search mode only: the scraper returned the requested number of ads, so advertisers may have more. */
     searchLimitReached: boolean;
 }
 
@@ -48,6 +48,8 @@ export interface ModuleContext {
     profile: DatasetProfile;
     /** Absent means complete (tests that call a module directly). */
     collection?: CollectionInfo;
+    /** Moment the ads were collected (ISO 8601); absent = the latest start date of the ads. */
+    collectedAt?: string;
 }
 
 /** How a number is shown in the report (spec 005, research R3). */
@@ -81,10 +83,10 @@ export interface TableDeclaration {
     columns: readonly ColumnDeclaration[];
     /** Columns copied into the run summary's top rows (spec 006); a subset of `columns`. */
     summaryColumns?: readonly string[];
-    /** Column holding the place id: the table has one row per place and goes into places.json (spec 006). */
-    placeKey?: string;
-    /** Columns copied into places.json for each place, with `placeKey` (spec 006); a subset of `columns`. */
-    placeColumns?: readonly string[];
+    /** Column holding the place id: the table has one row per ad and goes into ads.json (spec 006). */
+    adKey?: string;
+    /** Columns copied into ads.json for each ad, with `adKey` (spec 006); a subset of `columns`. */
+    adColumns?: readonly string[];
     /** Numeric column coloring the ZoneMap of the fallback layout (spec 007); needs the bounds columns. */
     zoneValue?: string;
     /** Numeric column coloring the WeekGrid of the fallback layout (spec 008); needs `day` and `hour`. */
@@ -135,13 +137,13 @@ export interface ModuleDefinition<P> extends ModuleMeta {
     /** Strict schema with defaults: `{}` must be valid. */
     paramsSchema: z.ZodType<P>;
     /** Pure and synchronous: no network, no LLM, no charging. */
-    run(places: readonly Place[], params: P, ctx: ModuleContext): ModuleResult;
+    run(places: readonly Ad[], params: P, ctx: ModuleContext): ModuleResult;
 }
 
 /** A module as registered in the catalog: params type erased, checked by `paramsSchema` before `run`. */
 export interface RegisteredModule extends ModuleMeta {
     paramsSchema: z.ZodType;
-    run(places: readonly Place[], params: unknown, ctx: ModuleContext): ModuleResult;
+    run(places: readonly Ad[], params: unknown, ctx: ModuleContext): ModuleResult;
 }
 
 export function defineModule<P>(definition: ModuleDefinition<P>): RegisteredModule {

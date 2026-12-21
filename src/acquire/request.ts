@@ -1,20 +1,40 @@
-import type { ActorInput } from '../input.js';
+import { INPUT_LIMITS, requestedAds, type ActorInput } from '../input.js';
 import type { AcquisitionRequest } from './types.js';
 
-/** Picks the acquisition mode from a validated input (FR-001): a dataset ID wins over a search. */
+/** Picks the acquisition mode from a validated input (FR-001): dataset, then advertisers, then keyword. */
 export function toAcquisitionRequest(input: ActorInput): AcquisitionRequest {
-    const searchTerms = input.searchTerms ?? [];
     if (input.datasetId) {
         return {
             mode: 'dataset',
             datasetId: input.datasetId,
-            maxPlaces: input.maxPlaces,
-            ignoredSearch: searchTerms.length > 0,
+            maxAds: INPUT_LIMITS.datasetMaxAds,
+            ignoredSearch: Boolean(input.advertisers?.length || input.keyword),
         };
     }
-    if (searchTerms.length === 0 || !input.location) {
-        // parseInput guarantees this never happens; a bug if it does.
-        throw new Error('Input has neither a dataset ID nor search terms with a location.');
+    const maxAds = requestedAds(input);
+    if (input.advertisers?.length) {
+        return {
+            mode: 'search',
+            sources: { kind: 'advertisers', urls: [...input.advertisers] },
+            perSource: input.maxAdsPerAdvertiser,
+            maxAds,
+            activeStatus: input.activeStatus,
+        };
     }
-    return { mode: 'search', searchTerms, location: input.location, maxPlaces: input.maxPlaces };
+    if (!input.keyword) {
+        // parseInput guarantees this never happens; a bug if it does.
+        throw new Error('Input has neither a dataset ID, advertisers nor a keyword.');
+    }
+    return {
+        mode: 'search',
+        sources: { kind: 'keyword', keyword: input.keyword, country: input.country },
+        perSource: input.maxAds,
+        maxAds,
+        activeStatus: input.activeStatus,
+    };
+}
+
+/** Number of source URLs of a search: advertisers, or 1 for a keyword. */
+export function sourceCount(request: { sources: { kind: string; urls?: string[] } }): number {
+    return request.sources.kind === 'advertisers' ? (request.sources.urls?.length ?? 1) : 1;
 }
