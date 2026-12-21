@@ -1,77 +1,60 @@
 import { describe, expect, it } from 'vitest';
+import type { ExecutedRun } from '../../src/compose/types.js';
+import { createCatalog, MVP_MODULES } from '../../src/modules/index.js';
+import { describeParams } from '../../src/modules/describe.js';
 import { pageFilters } from '../../src/render/filters.js';
 import { reportLocale } from '../../src/render/format.js';
-import { createCatalog } from '../../src/modules/index.js';
-import { PAGE_TEXT_KEYS, PAGE_TEXTS } from '../../src/render/texts.js';
 
 const catalog = createCatalog();
-const it_ = reportLocale('it');
-const en = reportLocale('en');
+const run = (module: ExecutedRun['module'], params: object): ExecutedRun => ({
+    runId: module,
+    module,
+    source: 'llm',
+    params: params as ExecutedRun['params'],
+});
 
-describe('settings used, printed under the header (009 real runs)', () => {
-    it('writes explore ranges, groupings and presence filters in Italian', () => {
-        const [f] = pageFilters(
-            [
-                {
-                    runId: 'explore',
-                    module: 'explore',
-                    source: 'llm',
-                    params: {
-                        categories: ['Farmacia'],
-                        reviews: { atLeast: 1000 },
-                        rating: { below: 4.5 },
-                        lacks: ['website'],
-                        groupBy: 'postalCode',
-                        order: 'desc',
-                        minGroupSize: 1,
-                        topK: 10,
-                    },
-                },
-            ],
-            catalog,
-            it_,
-        );
-        expect(f?.title).toBe('Esplora i dati');
+describe('settings used, printed under the header', () => {
+    const explore = run('explore', {
+        advertisers: ['Gymshark'],
+        status: 'running',
+        formats: ['video', 'carousel'],
+        offers: ['freeShipping'],
+        startedFrom: '2026-10-01',
+        minDays: 1500,
+        groupBy: 'offer',
+        sortBy: 'daysRunning',
+        topK: 5,
+    });
+
+    it('writes them in Italian, codes translated, defaults and topK left out', () => {
+        const [f] = pageFilters([explore], catalog, reportLocale('it'));
         expect(f?.items).toEqual([
-            { label: 'Categorie', value: 'Farmacia' },
-            { label: 'Recensioni', value: 'almeno 1.000' },
-            { label: 'Voto', value: 'sotto 4,5' },
-            { label: 'Senza', value: 'sito web' },
-            { label: 'Raggruppate per', value: 'CAP' },
+            { label: 'Inserzionisti', value: 'Gymshark' },
+            { label: 'Stato', value: 'ancora in corso' },
+            { label: 'Formati', value: 'Video, Carosello' },
+            { label: 'Offerte', value: 'Spedizione gratuita' },
+            { label: 'Avviati dal', value: '1 ott 2026' },
+            { label: 'In corso da almeno', value: '1.500 giorni' },
+            { label: 'Raggruppati per', value: 'offerta' },
         ]);
     });
 
-    it('writes leads and hours settings in English, defaults left out', () => {
-        const [leads, hours] = pageFilters(
-            [
-                {
-                    runId: 'leads',
-                    module: 'leads',
-                    source: 'llm',
-                    params: { categories: [], gaps: ['noWebsite'], minReviews: 0, topK: 10 },
-                },
-                {
-                    runId: 'hours',
-                    module: 'hours',
-                    source: 'llm',
-                    params: { categories: [], days: [6], fromHour: 20, toHour: 24, topK: 5 },
-                },
-            ],
-            catalog,
-            en,
-        );
-        expect(leads?.items.map((i) => i.label)).toEqual(['Gaps']);
-        expect(hours?.items).toEqual([
-            { label: 'Days', value: 'Sun' },
-            { label: 'From', value: '8 PM' },
-        ]);
+    it('writes them in English', () => {
+        const [f] = pageFilters([explore], catalog, reportLocale('en'));
+        expect(f?.title).toBe('Explore: filter, group, sort');
+        expect(f?.items).toContainEqual({ label: 'Formats', value: 'Video, Carousel' });
+        expect(f?.items).toContainEqual({ label: 'Running for at least', value: '1,500 days' });
     });
 
-    it('has the header texts in both languages', () => {
-        for (const lang of ['en', 'it'] as const) {
-            expect(PAGE_TEXT_KEYS).toContain('header.filters');
-            expect(PAGE_TEXTS[lang]['header.filters']).toBeTruthy();
-            expect(PAGE_TEXTS[lang]['header.noFilters']).toBeTruthy();
+    it('has a label in both languages for every setting of every module', () => {
+        for (const language of ['it', 'en']) {
+            for (const m of MVP_MODULES) {
+                const names = Object.keys(describeParams(m.paramsSchema)).filter((n) => n !== 'topK');
+                const params = Object.fromEntries(names.map((n) => [n, 'zzz']));
+                const [f] = pageFilters([run(m.id, params)], catalog, reportLocale(language));
+                expect(f?.items, m.id).toHaveLength(names.length);
+                for (const item of f!.items) expect(names, `${language} ${m.id}`).not.toContain(item.label);
+            }
         }
     });
 });

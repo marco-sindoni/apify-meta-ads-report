@@ -53,38 +53,8 @@ describe('OpenUI library (research R6, R7)', () => {
         expect(missing).toEqual([]);
     });
 
-    it('keeps the schema of the spec 004 components; only PlaceMap (spec 005), ZoneMap (spec 007) and WeekGrid (spec 008) are added', () => {
-        const before = JSON.parse(readFileSync(new URL('./fixtures/library-004.json', import.meta.url), 'utf8')) as {
-            components: string[];
-            schema: { $defs: Record<string, unknown> };
-        };
-        const withoutPlaceMap = (value: unknown): unknown => {
-            if (Array.isArray(value)) return value.map(withoutPlaceMap);
-            if (typeof value !== 'object' || value === null) return value;
-            const entries = Object.entries(value).map(([k, v]) => [
-                k,
-                k === 'anyOf' && Array.isArray(v)
-                    ? v
-                          .filter(
-                              (i) =>
-                                  !['#/$defs/PlaceMap', '#/$defs/ZoneMap', '#/$defs/WeekGrid'].includes(
-                                      String((i as { $ref?: string }).$ref),
-                                  ),
-                          )
-                          .map(withoutPlaceMap)
-                    : withoutPlaceMap(v),
-            ]);
-            return Object.fromEntries(entries);
-        };
-        for (const name of before.components) {
-            expect(withoutPlaceMap(defs[name]), name).toEqual(before.schema.$defs[name]);
-        }
-        expect([...ALLOWED_COMPONENTS]).toEqual([...before.components, 'PlaceMap', 'ZoneMap', 'WeekGrid']);
-        expect(defs.PlaceMap?.properties?.rows).toEqual({});
-        expect((defs.ZoneMap as { required?: string[] } | undefined)?.required).toEqual(['rows', 'value']);
-        expect(defs.ZoneMap?.properties).not.toHaveProperty('format');
-        expect((defs.WeekGrid as { required?: string[] } | undefined)?.required).toEqual(['rows', 'value']);
-        expect(defs.WeekGrid?.properties).not.toHaveProperty('format');
+    it('has no map component and never shows the render-only column format to the composer', () => {
+        expect([...ALLOWED_COMPONENTS].filter((c) => /Map|WeekGrid/.test(c))).toEqual([]);
         expect(defs.Col?.properties).not.toHaveProperty('format');
     });
 });
@@ -112,16 +82,16 @@ describe('prompt cleaned of what the report forbids (spec 012, research R1)', ()
         for (const name of ALLOWED_COMPONENTS) expect(OPENUI_SPEC.prompt).toContain(`${name}(`);
     });
 
-    it('its example is a valid report layout for a density run', async () => {
+    it('its example is a valid report layout for a longevity run', async () => {
         const { LAYOUT_EXAMPLE } = await import('../../scripts/build-openui-spec.js');
         const { createCatalog } = await import('../../src/modules/index.js');
         const { createResultStore } = await import('../../src/modules/store.js');
         const { validateLayout } = await import('../../src/compose/layout/validate.js');
-        const { milano } = await import('../modules/helpers.js');
+        const { curious } = await import('../modules/helpers.js');
         const catalog = createCatalog();
-        const mi = milano();
+        const mi = curious();
         const store = createResultStore();
-        catalog.run({ module: 'density', params: { categories: ['Farmacia'] } }, mi.places, mi.quality, store);
+        catalog.run({ module: 'longevity' }, mi.ads, mi.quality, store);
         expect(validateLayout(LAYOUT_EXAMPLE, store, catalog)).toMatchObject({ ok: true });
         expect(OPENUI_SPEC.prompt).toContain(LAYOUT_EXAMPLE);
     });

@@ -10,7 +10,7 @@ import {
     median,
     share,
 } from '../shared.js';
-import { defineModule, type ModuleContext, type ModuleResult, type Note } from '../types.js';
+import { defineModule, type ModuleResult, type Note } from '../types.js';
 
 /** Active ads ranked by running time: the ones that probably work (spec 001 FR-013). */
 
@@ -51,7 +51,7 @@ const ResultSchema = z.strictObject({
 const byRunningTime = (a: Ad, b: Ad) =>
     b.daysRunning - a.daysRunning || b.versions - a.versions || a.id.localeCompare(b.id);
 
-export function runLongevity(all: readonly Ad[], params: LongevityParams, _ctx: ModuleContext): ModuleResult {
+export function runLongevity(all: readonly Ad[], params: LongevityParams): ModuleResult {
     const scoped = byAdvertisers(all, params.advertisers);
     const active = scoped.filter((a) => a.active);
     const ranked = active.filter((a) => a.daysRunning >= params.minDays).sort(byRunningTime);

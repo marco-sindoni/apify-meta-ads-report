@@ -6,7 +6,8 @@ export interface ComposerPackage {
     runId: string;
     module: ModuleId;
     selection: readonly unknown[];
-    aggregates: Record<string, readonly AggregateRow[]>;
+    /** Rows with a scraped label have no `key`: it would be the same text, without the untrusted mark. */
+    aggregates: Record<string, readonly (Omit<AggregateRow, 'key'> & { key?: string })[]>;
     metrics: Record<string, number>;
     notes: readonly Note[];
 }
@@ -78,7 +79,13 @@ export function createResultStore(): ResultStore {
             const run = runs.get(runId);
             if (!run) throw new Error(`Unknown run "${runId}"`);
             const { selection, aggregates, metrics, notes } = run.result;
-            return { runId, module: run.module, selection, aggregates, metrics, notes };
+            const marked = Object.fromEntries(
+                Object.entries(aggregates).map(([name, rows]) => [
+                    name,
+                    rows.map(({ key, ...row }) => (typeof row.label === 'string' ? { key, ...row } : row)),
+                ]),
+            );
+            return { runId, module: run.module, selection, aggregates: marked, metrics, notes };
         },
     };
 }

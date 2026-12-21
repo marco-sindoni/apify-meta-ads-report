@@ -16,7 +16,7 @@ import { QUESTIONS, SEARCHES, type CaseName, type SummaryView } from './real-que
 
 const ACTOR_NAME = 'meta-ads-competitor-report';
 const ACTOR_VERSION = '0.1';
-const RUN_OPTIONS = { memory: 1024, timeout: 1800 };
+const RUN_OPTIONS = { memory: 1024, runTimeoutSecs: 1800 };
 const OUT = 'out/real-runs';
 
 /** JSON data of the first log line whose message is `message` (Apify log: `<time> INFO  <message> {json}`). */
@@ -100,6 +100,7 @@ async function main(argv: string[]): Promise<number> {
     }
     const client = new ApifyClient({ token });
     const me = await client.user('me').get();
+    if (!me?.username) throw new Error('APIFY_TOKEN has no user');
     const actor = client.actor(`${me.username}/${ACTOR_NAME}`);
     if (!argv.includes('--skip-push')) {
         execFileSync('npx', ['-y', 'apify-cli@latest', 'push', '--force'], { stdio: 'inherit' });

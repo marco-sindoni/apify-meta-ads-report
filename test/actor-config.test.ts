@@ -26,7 +26,10 @@ describe('Store automated test input', () => {
     );
 
     it('prefills a small new collection that passes our own input validation', () => {
-        expect(prefilled).toMatchObject({ advertisers: ['https://www.facebook.com/Gymshark'], maxAdsPerAdvertiser: 20 });
+        expect(prefilled).toMatchObject({
+            advertisers: ['https://www.facebook.com/Gymshark'],
+            maxAdsPerAdvertiser: 20,
+        });
         expect(prefilled).not.toHaveProperty('datasetId');
         expect(parseInputOrError(prefilled)).toMatchObject({ ok: true });
     });

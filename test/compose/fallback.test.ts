@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { FALLBACK_TEXTS } from '../../src/compose/layout/fallback-texts.js';
 import { buildFallbackLayout } from '../../src/compose/layout/fallback.js';
 import { DIGIT } from '../../src/compose/layout/placeholders.js';
 import { validateLayout } from '../../src/compose/layout/validate.js';
@@ -6,70 +7,92 @@ import type { ExecutedRun } from '../../src/compose/types.js';
 import type { AcceptedResult } from '../../src/data/types.js';
 import { createCatalog, MVP_MODULES } from '../../src/modules/index.js';
 import { createResultStore } from '../../src/modules/store.js';
-import { milano, newYork } from '../modules/helpers.js';
+import { curious, official } from '../modules/helpers.js';
 
 const catalog = createCatalog();
 
-function runAll(data: AcceptedResult, requests: { params: object; as?: string }[]) {
+function execute(data: AcceptedResult, requests: { module: string; params?: object; as?: string }[]) {
     const store = createResultStore();
-    const runs: ExecutedRun[] = requests.map((r) => {
-        const outcome = catalog.run({ module: 'leads', ...r }, data.places, data.quality, store);
+    const runs = requests.map((r): ExecutedRun => {
+        const outcome = catalog.run(r, data.ads, data.quality, store);
         if (outcome.status !== 'ok') throw new Error(outcome.message);
-        return { runId: outcome.runId, module: 'leads', params: store.params(outcome.runId), source: 'default' };
+        return {
+            runId: outcome.runId,
+            module: r.module as ExecutedRun['module'],
+            params: store.params(outcome.runId),
+            source: 'default',
+        };
     });
-    return { store, runs };
+    const build = (language?: string) => buildFallbackLayout(runs, store, catalog, language);
+    const errors = (language: string) => {
+        const result = validateLayout(build(language), store, catalog, { language, standard: true });
+        return result.ok ? [] : result.errors;
+    };
+    return { store, runs, build, errors };
 }
 
-describe('buildFallbackLayout (FR-017, research R9, SC-002)', () => {
+const every = (data: AcceptedResult) =>
+    MVP_MODULES.map((m) => m.id)
+        .filter((id) => data.quality.modules[id]?.available)
+        .map((module) => ({ module }));
+
+describe('standard layout built by code', () => {
     it.each([
-        ['Milan', milano, [{ params: {} }]],
-        ['New York', newYork, [{ params: {} }]],
-        ['an empty result', milano, [{ params: { categories: ['Farmacia'], minReviews: 100000 } }]],
-        ['two runs', newYork, [{ params: {} }, { params: { gaps: ['lowRating'] }, as: 'leadsLowRating' }]],
-    ] as const)('passes validateLayout on %s', (_name, data, requests) => {
-        const { store, runs } = runAll(data(), [...requests]);
-        const program = buildFallbackLayout(runs, store, catalog);
-        const result = validateLayout(program, store);
-        expect(result.ok ? [] : result.errors).toEqual([]);
+        ['every module on 19 pages', curious('it'), every(curious('it'))],
+        ['another scraper format without reach', official('it'), every(official('it'))],
+        ['an empty result', curious('it'), [{ module: 'longevity', params: { minDays: 3000 } }]],
+        [
+            'two runs of one module',
+            curious('it'),
+            [
+                { module: 'explore', params: { groupBy: 'format' } },
+                { module: 'explore', params: { formats: ['video'] }, as: 'explore2' },
+            ],
+        ],
+    ])('is valid in both languages: %s', (_name, data, requests) => {
+        const { errors } = execute(data, requests);
+        expect(errors('it')).toEqual([]);
+        expect(errors('en')).toEqual([]);
     });
 
-    it('adds a map for tables with lat and lng (spec 005, FR-008)', () => {
-        const { store, runs } = runAll(milano(), [{ params: {} }]);
-        const program = buildFallbackLayout(runs, store, catalog);
-        expect(program).toContain('raMapA = Card([CardHeader("Map"), PlaceMap(raTableAData)])');
-        expect(program).toMatch(/^ra = Card\(\[.*raMapA.*\]\)$/m);
-    });
-
-    it('shows the headline metrics, the declared tables and the non-empty aggregates', () => {
-        const { store, runs } = runAll(milano(), [{ params: {} }]);
-        const result = validateLayout(buildFallbackLayout(runs, store, catalog), store);
-        expect(result.ok && result.placeholders).toEqual([
-            'leads.metrics.leadCount',
-            'leads.metrics.noContact',
-            'leads.metrics.noWebsite',
-            'leads.metrics.unclaimed',
-        ]);
-        expect(result.ok && result.dataKeys).toEqual(['leads.all', 'leads.byCategory', 'leads.byGap']);
-    });
-
-    it('skips empty aggregates and shows the notes of an empty result', () => {
-        const { store, runs } = runAll(milano(), [{ params: { minReviews: 100000 } }]);
-        const program = buildFallbackLayout(runs, store, catalog);
-        expect(program).not.toContain('leads.byCategory');
-        expect(program).toContain('leads.notes');
-    });
-
-    it('is deterministic', () => {
-        const a = runAll(newYork(), [{ params: {} }]);
-        const b = runAll(newYork(), [{ params: {} }]);
-        expect(buildFallbackLayout(a.runs, a.store, catalog)).toBe(buildFallbackLayout(b.runs, b.store, catalog));
-    });
-
-    it('builds an empty report without runs', () => {
+    it('is valid and deterministic without runs too', () => {
         const store = createResultStore();
         expect(validateLayout(buildFallbackLayout([], store, catalog), store).ok).toBe(true);
+        const requests = every(curious());
+        expect(execute(curious(), requests).build()).toBe(execute(curious(), requests).build());
     });
 
+    it('shows the headline metrics and the declared tables, with the link of each ad', () => {
+        const { build } = execute(curious(), [{ module: 'longevity' }]);
+        const program = build();
+        for (const metric of ['activeAds', 'longestDays', 'over90Share'])
+            expect(program).toContain(`{{longevity.metrics.${metric}}}`);
+        expect(program).toContain('"longevity.ads"');
+        expect(program).toContain('"longevity.byAdvertiser"');
+        expect(program).toMatch(/Table\(\[.*\.text\).*\.libraryUrl\)/);
+    });
+
+    it('draws the declared charts', () => {
+        expect(execute(curious(), [{ module: 'calendar' }]).build()).toMatch(/BarChart\(\w+\.period, \[Series\(/);
+        expect(execute(curious(), [{ module: 'messaging' }]).build()).toMatch(/HorizontalBarChart\(\w+\.label/);
+    });
+
+    it('explore: the groups when grouped, the ads when not, never the internal table', () => {
+        const grouped = execute(curious(), [{ module: 'explore', params: { groupBy: 'offer' } }]).build();
+        expect(grouped).toContain('explore.groups');
+        const list = execute(curious(), [{ module: 'explore', params: { minDays: 60 } }]).build();
+        expect(list).toContain('explore.ads');
+        expect(list).not.toContain('explore.groups');
+        expect(grouped + list).not.toContain('explore.matches');
+    });
+
+    it('shows the notes of an empty result', () => {
+        const { build } = execute(curious(), [{ module: 'longevity', params: { minDays: 3000 } }]);
+        expect(build()).toContain('longevity.notes');
+    });
+});
+
+describe('standard texts', () => {
     it('headline labels have no digits and at most four metrics, all declared', () => {
         for (const module of MVP_MODULES) {
             const headline = module.headline ?? [];
@@ -80,140 +103,24 @@ describe('buildFallbackLayout (FR-017, research R9, SC-002)', () => {
             }
         }
     });
-});
 
-describe('fallback layout with density (spec 007)', () => {
-    function withDensity(data: AcceptedResult) {
-        const store = createResultStore();
-        const runs: ExecutedRun[] = (['leads', 'density'] as const).map((module) => {
-            const outcome = catalog.run({ module }, data.places, data.quality, store);
-            if (outcome.status !== 'ok') throw new Error(outcome.message);
-            return { runId: outcome.runId, module, params: store.params(outcome.runId), source: 'default' };
-        });
-        return { store, runs };
-    }
-
-    it('draws zone tables as ZoneMap with their zoneValue, never as PlaceMap, and passes validation', () => {
-        for (const data of [milano(), newYork()]) {
-            const { store, runs } = withDensity(data);
-            const program = buildFallbackLayout(runs, store, catalog);
-            expect(program).toContain('ZoneMap(rbTableAData, "score")');
-            expect(program).toContain('ZoneMap(rbTableBData, "offer")');
-            expect(program).not.toMatch(/PlaceMap\(rbTable/);
-            expect(program).not.toContain('placeZones');
-            const result = validateLayout(program, store);
-            expect(result.ok ? [] : result.errors).toEqual([]);
-        }
-    });
-});
-
-describe('fallback layout with hours (spec 008)', () => {
-    it('draws the week table only as a WeekGrid, keeps bands and coverers, and passes validation', () => {
-        for (const data of [milano(), newYork()]) {
-            const store = createResultStore();
-            const outcome = catalog.run({ module: 'hours' }, data.places, data.quality, store);
-            if (outcome.status !== 'ok') throw new Error(outcome.message);
-            const runs: ExecutedRun[] = [
-                { runId: outcome.runId, module: 'hours', params: store.params(outcome.runId), source: 'default' },
-            ];
-            const program = buildFallbackLayout(runs, store, catalog);
-            expect(program).toContain('WeekGrid(raTableBData, "offerShare")');
-            expect(program).not.toMatch(/Table\(\[Col\("Day"/);
-            expect(program).toContain('Col("Band", raTableAData.band)');
-            expect(program).toContain('PlaceMap(raTableCData)');
-            expect(program).not.toContain('placeHours');
-            const result = validateLayout(program, store);
-            expect(result.ok ? [] : result.errors).toEqual([]);
-        }
-    });
-});
-
-describe('fallback layout with explore (spec 009)', () => {
-    function withExplore(data: AcceptedResult, params: object) {
-        const store = createResultStore();
-        const outcome = catalog.run({ module: 'explore', params }, data.places, data.quality, store);
-        if (outcome.status !== 'ok') throw new Error(outcome.message);
-        const runs: ExecutedRun[] = [
-            { runId: outcome.runId, module: 'explore', params: store.params(outcome.runId), source: 'llm' },
-        ];
-        return { store, runs };
-    }
-
-    it('grouped: headline, bar chart of byGroup, groups table, no empty places table; valid', () => {
-        const { store, runs } = withExplore(milano(), { categories: ['Farmacia'], groupBy: 'postalCode' });
-        const program = buildFallbackLayout(runs, store, catalog);
-        expect(program).toContain('{{explore.metrics.matchedPlaces}}');
-        expect(program).toMatch(/HorizontalBarChart\(raAggAData\.label, \[Series\("Places", raAggAData\.count\)\]\)/);
-        expect(program).toContain('explore.groups');
-        expect(program).not.toContain('explore.places');
-        expect(program).not.toContain('PlaceMap');
-        const result = validateLayout(program, store);
-        expect(result.ok ? [] : result.errors).toEqual([]);
-    });
-
-    it('list: places table and its map, no empty groups table or chart; valid', () => {
-        const { store, runs } = withExplore(newYork(), { groupBy: 'none', reviews: { atLeast: 1000 } });
-        const program = buildFallbackLayout(runs, store, catalog);
-        expect(program).toContain('explore.places');
-        expect(program).toMatch(/PlaceMap\(raTableBData\)/);
-        expect(program).not.toContain('explore.groups');
-        expect(program).not.toContain('HorizontalBarChart');
-        expect(program).not.toContain('explore.matches');
-        const result = validateLayout(program, store);
-        expect(result.ok ? [] : result.errors).toEqual([]);
-    });
-
-    it('keeps an empty table that is not declared emptyByDesign (leads)', () => {
-        const { store, runs } = runAll(milano(), [{ params: { minReviews: 100000 } }]);
-        expect(buildFallbackLayout(runs, store, catalog)).toContain('leads.all');
-    });
-});
-
-describe('fallback layout in the report language (008 review)', () => {
-    const allModules = (data: AcceptedResult) => {
-        const store = createResultStore();
-        const runs: ExecutedRun[] = MVP_MODULES.map((m) => {
-            const outcome = catalog.run({ module: m.id, params: {} }, data.places, data.quality, store);
-            if (outcome.status !== 'ok') throw new Error(outcome.message);
-            return { runId: outcome.runId, module: m.id, params: store.params(outcome.runId), source: 'default' };
-        });
-        return { store, runs };
-    };
-
-    it('has Italian texts for every headline, aggregate, table and shown column of every module', async () => {
-        const { FALLBACK_TEXTS } = await import('../../src/compose/layout/fallback-texts.js');
+    it('has Italian texts for every title, headline, aggregate, table and column of every module', () => {
         for (const m of MVP_MODULES) {
-            const it_ = FALLBACK_TEXTS.it.modules?.[m.id];
-            expect(it_, m.id).toBeDefined();
-            const d = catalog.declaration(m.id);
-            for (const h of d.headline ?? []) expect(it_!.headline[h.metric], `${m.id} ${h.metric}`).toBeDefined();
-            for (const a of d.aggregates) expect(it_!.aggregates[a], `${m.id} ${a}`).toBeDefined();
-            for (const t of d.tables.filter((x) => !x.internal)) {
-                expect(it_!.tables[t.name], `${m.id} ${t.name}`).toBeDefined();
-                if (t.weekValue === undefined) {
-                    for (const c of t.columns.slice(0, 8))
-                        expect(it_!.columns[c.name], `${m.id} ${t.name}.${c.name}`).toBeDefined();
-                }
+            const texts = FALLBACK_TEXTS.it.modules?.[m.id];
+            expect(texts?.title, m.id).toBeTruthy();
+            for (const h of m.headline ?? []) expect(texts!.headline[h.metric], `${m.id} ${h.metric}`).toBeTruthy();
+            for (const a of m.aggregates) expect(texts!.aggregates[a], `${m.id} ${a}`).toBeTruthy();
+            for (const t of catalog.declaration(m.id).tables.filter((x) => !x.internal)) {
+                expect(texts!.tables[t.name], `${m.id} ${t.name}`).toBeTruthy();
+                for (const c of t.columns)
+                    expect(FALLBACK_TEXTS.it.columns[c.name], `${m.id} ${t.name}.${c.name}`).toBeTruthy();
             }
         }
     });
 
-    it('builds a valid Italian layout without English module texts, and keeps English for English', () => {
-        const { store, runs } = allModules(milano());
-        const it_ = buildFallbackLayout(runs, store, catalog, 'it');
-        expect(validateLayout(it_, store, catalog).ok).toBe(true);
-        for (const english of [
-            'Lead priorities',
-            'Underserved zones',
-            'Uncovered opening hours',
-            '"Map"',
-            '"Notes"',
-            '"Places"',
-        ])
-            expect(it_).not.toContain(english);
-        expect(it_).toContain('Orari scoperti');
-        const en = buildFallbackLayout(runs, store, catalog, 'en');
-        expect(validateLayout(en, store, catalog).ok).toBe(true);
-        expect(en).toContain('Uncovered opening hours');
+    it('the Italian layout has no English titles', () => {
+        const program = execute(curious('it'), every(curious('it'))).build('it');
+        for (const m of MVP_MODULES) expect(program).not.toContain(`"${m.title}"`);
+        expect(program).not.toMatch(/"(Notes|Ads|Advertiser|Running ads)"/);
     });
 });

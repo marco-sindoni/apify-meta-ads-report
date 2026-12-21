@@ -7,6 +7,7 @@ import { assembleDocument, type AppCode } from './document.js';
 import { collectData } from './embed.js';
 import { formatNumber, reportLocale } from './format.js';
 import { prepareProgram } from './program.js';
+import { codeLabel } from './labels.js';
 import { moduleTitle, pageFilters } from './filters.js';
 import { fillText, NOTE_TEXTS, PAGE_TEXTS } from './texts.js';
 import {
@@ -46,14 +47,17 @@ function pageNotes(notes: readonly UserNote[], locale: ReportLocale, catalog: Ca
     });
 }
 
-function sourceText(source: RunMetadata['source'], t: (typeof PAGE_TEXTS)['en']): string {
+function sourceText(source: RunMetadata['source'], t: (typeof PAGE_TEXTS)['en'], locale: ReportLocale): string {
     switch (source.kind) {
         case 'advertisers':
             return fillText(t['header.source.advertisers'], { names: source.names.join(', ') });
         case 'keyword':
             return source.country === 'ALL'
                 ? fillText(t['header.source.keywordAll'], { keyword: source.keyword })
-                : fillText(t['header.source.keyword'], { keyword: source.keyword, country: source.country });
+                : fillText(t['header.source.keyword'], {
+                      keyword: source.keyword,
+                      country: codeLabel('country', source.country, locale),
+                  });
         case 'dataset':
             return fillText(t['header.source.dataset'], { datasetId: source.datasetId });
     }
@@ -61,7 +65,7 @@ function sourceText(source: RunMetadata['source'], t: (typeof PAGE_TEXTS)['en'])
 
 function header(meta: RunMetadata, locale: ReportLocale): PageConfig['header'] {
     const t = PAGE_TEXTS[locale.texts];
-    const source = sourceText(meta.source, t);
+    const source = sourceText(meta.source, t, locale);
     const date = new Intl.DateTimeFormat(locale.numberLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(
         new Date(meta.generatedAt),
     );

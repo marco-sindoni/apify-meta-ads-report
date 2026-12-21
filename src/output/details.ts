@@ -70,7 +70,11 @@ export function buildAdsDetail(input: DetailsInput): BuiltDetails {
             duplicates: quality.excluded.duplicates,
             overLimit: quality.truncatedByLimit,
         },
-        ads: input.ads.map(({ inputUrl: _inputUrl, ...ad }) => ({ ...ad, results: results.get(ad.id) ?? {} })),
+        ads: input.ads.map((ad) => {
+            const row: Omit<Ad, 'inputUrl'> & { inputUrl?: unknown } = { ...ad };
+            delete row.inputUrl;
+            return { ...row, results: results.get(ad.id) ?? {} };
+        }),
     };
     const maxBytes = input.maxBytes ?? OUTPUT.detailsMaxBytes;
     const json = JSON.stringify(detail);

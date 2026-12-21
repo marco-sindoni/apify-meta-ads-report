@@ -68,7 +68,10 @@ describe('telemetry record for every way a run ends (spec 013 US2, SC-002)', () 
             },
         };
         deps.llm = broken;
-        const { record, error } = await runWithTelemetry({ datasetId: 'curious', question: 'who runs video ads?' }, deps);
+        const { record, error } = await runWithTelemetry(
+            { datasetId: 'curious', question: 'who runs video ads?' },
+            deps,
+        );
         expect(error).toBeInstanceOf(TypeError);
         expect(record).toMatchObject({
             outcome: 'failed',
@@ -99,7 +102,10 @@ describe('telemetry record for every way a run ends (spec 013 US2, SC-002)', () 
 describe('telemetry record of a delivered run (spec 013 US1)', () => {
     it('search run with a question: question, source, ads, modules, layout, LLM and charges', async () => {
         const llm = [
-            selection([{ module: 'longevity', params: { minDays: 5 } }], [{ part: 'quanto spendono', reason: 'nessun dato' }]),
+            selection(
+                [{ module: 'longevity', params: { minDays: 5 } }],
+                [{ part: 'quanto spendono', reason: 'nessun dato' }],
+            ),
             GOOD_LAYOUT,
         ];
         const { deps } = actorDeps({ llm });

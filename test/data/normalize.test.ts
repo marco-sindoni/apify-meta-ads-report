@@ -85,7 +85,9 @@ describe('fields of an ad', () => {
 
     it('keeps only http links', () => {
         expect(ad({}, { link_url: 'javascript:alert(1)' }).landingUrl).toBeNull();
-        expect(ad({ ad_library_url: 'data:text/html,x' }).libraryUrl).toBe('https://www.facebook.com/ads/library/?id=1');
+        expect(ad({ ad_library_url: 'data:text/html,x' }).libraryUrl).toBe(
+            'https://www.facebook.com/ads/library/?id=1',
+        );
         expect(httpUrl('ftp://a.b')).toBeNull();
         expect(domainOf('https://WWW.Shop.Example/x')).toBe('shop.example');
     });

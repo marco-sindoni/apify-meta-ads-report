@@ -11,7 +11,7 @@ import {
     share,
     untrusted,
 } from '../shared.js';
-import { defineModule, type ModuleContext, type ModuleResult, type Note } from '../types.js';
+import { defineModule, type ModuleResult, type Note } from '../types.js';
 
 /** People reached in the EU and UK by country, age and gender (spec 001 FR-016). */
 
@@ -119,7 +119,7 @@ function genders(ages: ReturnType<typeof sumAges>) {
 const top = <T extends { share: number }>(rows: readonly T[]) =>
     rows.reduce<T | null>((best, r) => (best === null || r.share > best.share ? r : best), null);
 
-export function runAudience(all: readonly Ad[], params: AudienceParams, _ctx: ModuleContext): ModuleResult {
+export function runAudience(all: readonly Ad[], params: AudienceParams): ModuleResult {
     const scoped = byAdvertisers(all, params.advertisers);
     const ads = scoped.filter((a) => a.euReach !== null);
     const notes: Note[] = [];

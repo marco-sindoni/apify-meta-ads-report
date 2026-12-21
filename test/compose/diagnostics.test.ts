@@ -1,31 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { compose } from '../../src/compose/index.js';
 import { LAYOUT_REJECTED_KEY, layoutDiagnosticsOn } from '../../src/compose/diagnostics.js';
 import { runActor } from '../../src/pipeline.js';
 import { actorDeps } from '../output/fakes.js';
-import { milano } from '../modules/helpers.js';
-import { FakeLlm, selection } from './fake-llm.js';
+import { composeWith as composed, gymshark } from './helpers.js';
 
 const MARKER = 'GENERATEDTEXTMARKER';
 /** Rejected for a forbidden function, whatever the repairs of spec 012 do: the marker sits in a title. */
 const REJECTED = `root = Stack([CardHeader("${MARKER}"), Table([Col("Nome", @Each(q, "item", item.name))])])
-q = Query("get_report_data", {key: "leads.all"}, [])`;
-const farmacie = selection([{ module: 'leads', params: { categories: ['Farmacia'], gaps: ['noWebsite'] } }], 'it');
-const mi = milano();
+q = Query("get_report_data", {key: "longevity.ads"}, [])`;
+const QUESTION = 'annunci longevi di Gymshark';
 
-async function composeWith(layoutDiagnostics: boolean | undefined) {
-    const lines: { message: string; data?: Record<string, unknown> }[] = [];
-    const logger = { info: (message: string, data?: Record<string, unknown>) => lines.push({ message, data }) };
-    const composition = await compose({
-        question: 'farmacie senza sito web',
-        places: mi.places,
-        quality: mi.quality,
-        llm: new FakeLlm([farmacie, REJECTED, REJECTED]),
-        logger,
-        ...(layoutDiagnostics === undefined ? {} : { layoutDiagnostics }),
-    });
-    return { composition, lines };
-}
+const composeWith = (layoutDiagnostics: boolean | undefined) =>
+    composed(
+        [gymshark, REJECTED, REJECTED],
+        QUESTION,
+        undefined,
+        layoutDiagnostics === undefined ? {} : { layoutDiagnostics },
+    );
 
 describe('layout diagnostics of the operator (spec 012, US3)', () => {
     it('reads the switch: only "on" turns it on', () => {
@@ -57,10 +48,10 @@ describe('layout diagnostics of the operator (spec 012, US3)', () => {
     });
 
     it('the run saves LAYOUT_REJECTED in the key-value store only with diagnostics on', async () => {
-        const script = [farmacie, REJECTED, REJECTED];
+        const script = [gymshark, REJECTED, REJECTED];
         const on = actorDeps({ llm: [...script] });
         const outcome = await runActor(
-            { datasetId: 'milano', question: 'farmacie senza sito web' },
+            { datasetId: 'curious', question: QUESTION },
             {
                 ...on.deps,
                 layoutDiagnostics: true,
@@ -74,7 +65,7 @@ describe('layout diagnostics of the operator (spec 012, US3)', () => {
         expect(on.lines.join('\n')).not.toContain(MARKER);
 
         const off = actorDeps({ llm: [...script] });
-        await runActor({ datasetId: 'milano', question: 'farmacie senza sito web' }, off.deps);
+        await runActor({ datasetId: 'curious', question: QUESTION }, off.deps);
         expect(off.output.records.has(LAYOUT_REJECTED_KEY)).toBe(false);
     });
 });

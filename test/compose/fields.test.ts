@@ -2,47 +2,44 @@ import { describe, expect, it } from 'vitest';
 import { availableFields, columnFormat, placeholderFormat } from '../../src/compose/layout/fields.js';
 import { createCatalog } from '../../src/modules/index.js';
 import { createResultStore } from '../../src/modules/store.js';
-import { milano } from '../modules/helpers.js';
+import { italian } from './helpers.js';
 
 const catalog = createCatalog();
-const mi = milano();
 const store = createResultStore();
-catalog.run({ module: 'leads', params: { minReviews: 10 } }, mi.places, mi.quality, store);
+catalog.run({ module: 'longevity', params: { minDays: 10 } }, italian.ads, italian.quality, store);
+catalog.run({ module: 'messaging' }, italian.ads, italian.quality, store);
 
-describe('availableFields (spec 005, research R6)', () => {
-    it('lists the declared columns of a table', () => {
-        const f = availableFields('leads.all', store, catalog);
-        expect(f?.kind).toBe('table');
-        expect(f?.fields).toContain('reviewsCount');
-        expect(f?.fields).not.toContain('reviews');
-        expect(f?.fields).toContain('lat');
-    });
-    it('lists key, label and count for aggregates', () => {
-        expect(availableFields('leads.byCategory', store, catalog)).toEqual({
+describe('availableFields', () => {
+    it('lists the declared columns of a table and key, label, count of an aggregate', () => {
+        const table = availableFields('longevity.ads', store, catalog);
+        expect(table?.kind).toBe('table');
+        expect(table?.fields).toEqual(expect.arrayContaining(['advertiser', 'daysRunning', 'libraryUrl']));
+        expect(availableFields('messaging.offerCounts', store, catalog)).toEqual({
             kind: 'aggregate',
             fields: ['key', 'label', 'count'],
         });
     });
-    it('lists metric names, note fields and param names', () => {
-        expect(availableFields('leads.metrics', store, catalog)?.fields).toContain('leadCount');
-        expect(availableFields('leads.notes', store, catalog)?.fields).toEqual(['code', 'message']);
-        expect(availableFields('leads.params', store, catalog)?.fields).toContain('minReviews');
+
+    it('lists metric names, note fields and setting names', () => {
+        expect(availableFields('longevity.metrics', store, catalog)?.fields).toContain('activeAds');
+        expect(availableFields('longevity.notes', store, catalog)?.fields).toEqual(['code', 'message']);
+        expect(availableFields('longevity.params', store, catalog)?.fields).toContain('minDays');
     });
+
     it('has no fields for scalars and nothing for unknown keys', () => {
-        expect(availableFields('leads.metrics.leadCount', store, catalog)).toEqual({ kind: 'scalar', fields: [] });
-        expect(availableFields('leads.allz', store, catalog)).toBeUndefined();
-        expect(availableFields('other.all', store, catalog)).toBeUndefined();
+        expect(availableFields('longevity.metrics.activeAds', store, catalog)).toEqual({ kind: 'scalar', fields: [] });
+        expect(availableFields('longevity.adz', store, catalog)).toBeUndefined();
+        expect(availableFields('other.ads', store, catalog)).toBeUndefined();
     });
 });
 
-describe('formats (research R3)', () => {
+describe('formats', () => {
     it('come from the declarations', () => {
-        expect(columnFormat('leads.all', 'rating', store, catalog)).toBe('rating');
-        expect(columnFormat('leads.all', 'reviewsCount', store, catalog)).toBe('count');
-        expect(columnFormat('leads.all', 'name', store, catalog)).toBeUndefined();
-        expect(columnFormat('leads.byGap', 'count', store, catalog)).toBe('count');
-        expect(placeholderFormat('leads.metrics.withoutWebsiteShare', store, catalog)).toBe('percent');
-        expect(placeholderFormat('leads.metrics.leadCount', store, catalog)).toBe('count');
-        expect(placeholderFormat('leads.params.minReviews', store, catalog)).toBe('count');
+        expect(columnFormat('longevity.ads', 'daysRunning', store, catalog)).toBe('count');
+        expect(columnFormat('longevity.byAdvertiser', 'medianDays', store, catalog)).toBe('decimal');
+        expect(columnFormat('longevity.ads', 'advertiser', store, catalog)).toBeUndefined();
+        expect(columnFormat('messaging.offerCounts', 'count', store, catalog)).toBe('count');
+        expect(placeholderFormat('longevity.metrics.over90Share', store, catalog)).toBe('percent');
+        expect(placeholderFormat('longevity.params.minDays', store, catalog)).toBe('count');
     });
 });

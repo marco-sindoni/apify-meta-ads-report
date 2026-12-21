@@ -17,12 +17,12 @@ describe('numbers of the question left out of the settings (009 real runs)', () 
         expect(unusedNumbers('voto sotto 4,5', runs({ rating: { below: 4 } }))).toEqual(['4,5']);
     });
 
-    it('matches clock times, thousands words and numeric texts such as postal codes', () => {
-        expect(unusedNumbers('farmacie aperte dopo le 22:00', runs({ fromHour: 22 }))).toEqual([]);
-        expect(unusedNumbers('more than 1k reviews', runs({ reviews: { atLeast: 1000 } }))).toEqual([]);
-        expect(unusedNumbers('zone da 2 km', runs({ cellSizeMeters: 2000 }))).toEqual([]);
-        expect(unusedNumbers('farmacie nel CAP 20124', runs({ postalCodes: ['20124'] }))).toEqual([]);
-        expect(unusedNumbers('farmacie nel CAP 20124', runs({ postalCodes: ['20121'] }))).toEqual(['20124']);
+    it('matches thousands words, dates and periods written in weeks, months or years', () => {
+        expect(unusedNumbers('more than 1k ads', runs({ minAds: 1000 }))).toEqual([]);
+        expect(unusedNumbers('running for 3 months', runs({ minDays: 90 }))).toEqual([]);
+        expect(unusedNumbers('attivi da 2 settimane', runs({ minDays: 14 }))).toEqual([]);
+        expect(unusedNumbers('partiti dal 2026', runs({ startedFrom: '2026-01-01' }))).toEqual([]);
+        expect(unusedNumbers('partiti dal 2025', runs({ startedFrom: '2026-01-01' }))).toEqual(['2025']);
     });
 
     it('gives nothing for a question without numbers and lists each number once', () => {

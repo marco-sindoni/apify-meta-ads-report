@@ -100,10 +100,7 @@ describe('hostile and large data', () => {
         const rows = Array.from({ length: 20 }, (_, k) =>
             base.map((r) => ({ ...r, ad_archive_id: `${String(r.ad_archive_id)}${k}` })),
         ).flat();
-        const summary = await summaryOf(
-            { datasetId: 'big', question: 'q'.repeat(500) },
-            { datasets: { big: rows } },
-        );
+        const summary = await summaryOf({ datasetId: 'big', question: 'q'.repeat(500) }, { datasets: { big: rows } });
         expect(summary.adsAnalyzed).toBe(1000);
         expect(summary.query).toHaveLength(500);
         expect(Buffer.byteLength(JSON.stringify(summary), 'utf8')).toBeLessThan(OUTPUT.summaryMaxBytes);

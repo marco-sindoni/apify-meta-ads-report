@@ -54,7 +54,10 @@ describe('real runs script', () => {
             durationSecs: 9,
             memMaxMb: 100,
         };
-        const text = resultsMarkdown([row, { ...row, label: '2', asExpected: false, layout: 'fallback' }], '2026-12-21');
+        const text = resultsMarkdown(
+            [row, { ...row, label: '2', asExpected: false, layout: 'fallback' }],
+            '2026-12-21',
+        );
         expect(text).toContain('Scelte attese: 1 su 2');
         expect(text).toContain('Costo totale: 0.0060 $');
     });

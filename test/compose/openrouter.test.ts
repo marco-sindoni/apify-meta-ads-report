@@ -3,7 +3,7 @@ import { createOpenRouterClient } from '../../src/compose/llm/openrouter.js';
 import { FALLBACK_MODEL, PRIMARY_MODEL } from '../../src/compose/llm/pricing.js';
 import { moduleChoiceJsonSchema } from '../../src/compose/select/schema.js';
 
-const SELECTION_JSON_SCHEMA = moduleChoiceJsonSchema(['leads']);
+const SELECTION_JSON_SCHEMA = moduleChoiceJsonSchema(['longevity']);
 import type { LlmRequest } from '../../src/compose/llm/types.js';
 
 const request: LlmRequest = {

@@ -40,7 +40,7 @@ describe('hostile scraped text cannot attack the reader (US3, SC-002)', () => {
         expect(text).toContain('[bad](javascript:alert(y))');
         expect(text).toContain('![img](http://evil.example/x.png)');
         // a bar label with markup stays text
-        expect(await page.locator('.r-hbar-label', { hasText: '<b onmouseover' }).count()).toBe(1);
+        expect(await page.locator('.r-hbar-label', { hasText: '<img src=x' }).count()).toBe(1);
         await r.close();
     });
 });

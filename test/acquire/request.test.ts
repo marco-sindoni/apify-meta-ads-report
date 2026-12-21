@@ -31,14 +31,14 @@ describe('toAcquisitionRequest', () => {
     });
 
     it('uses the keyword with its own limit', () => {
-        expect(
-            toAcquisitionRequest(parseInput({ keyword: 'running shoes', maxAds: 60, activeStatus: 'all' })),
-        ).toEqual({
-            mode: 'search',
-            sources: { kind: 'keyword', keyword: 'running shoes', country: 'ALL' },
-            perSource: 60,
-            maxAds: 60,
-            activeStatus: 'all',
-        });
+        expect(toAcquisitionRequest(parseInput({ keyword: 'running shoes', maxAds: 60, activeStatus: 'all' }))).toEqual(
+            {
+                mode: 'search',
+                sources: { kind: 'keyword', keyword: 'running shoes', country: 'ALL' },
+                perSource: 60,
+                maxAds: 60,
+                activeStatus: 'all',
+            },
+        );
     });
 });

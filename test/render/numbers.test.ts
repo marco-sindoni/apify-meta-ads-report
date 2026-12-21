@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stripPlaceholders } from '../../src/compose/layout/placeholders.js';
-import { milano, newYork } from '../modules/helpers.js';
+import { curious, official } from '../modules/helpers.js';
 import { NUMBER_FORMATS } from '../../src/modules/types.js';
 import { composeWith, metaFor, render, RICH_LAYOUT_IT, SIMPLE_LAYOUT_EN } from './helpers.js';
 
@@ -13,19 +13,26 @@ const literals = (program: string) => [...program.matchAll(/"((?:[^"\\]|\\.)*)"/
 
 describe('every number in generated text comes from a placeholder (SC-003)', () => {
     const cases = [
-        { name: 'Milan LLM', data: milano(), layout: RICH_LAYOUT_IT, question: 'lead' },
-        { name: 'New York LLM', data: newYork(), layout: SIMPLE_LAYOUT_EN },
-        { name: 'New York fallback', data: newYork() },
+        {
+            name: 'Italian LLM layout',
+            data: curious('it'),
+            layout: RICH_LAYOUT_IT,
+            question: 'offerte',
+            runs: [{ module: 'messaging' }],
+        },
+        { name: 'English LLM layout', data: curious('en'), layout: SIMPLE_LAYOUT_EN },
+        { name: 'standard layout', data: curious('it') },
+        { name: 'standard layout, other scraper', data: official('en') },
     ];
     for (const c of cases) {
         it(c.name, async () => {
             const composition = await composeWith(c.data, {
                 ...(c.layout ? { layout: c.layout } : {}),
-                ...(c.question ? { question: c.question } : {}),
+                ...(c.question ? { question: c.question, runs: c.runs } : {}),
             });
             const original = composition.layout!.program;
-            const rendered = programOf((await render(composition, metaFor(c.data))).html);
-            // Empty literals carry no text (the ZoneMap caption slot added by the renderer, spec 007).
+            const rendered = programOf(render(composition, metaFor(c.data)).html);
+            // Only the number formats added by the renderer are not text.
             const keep = (l: string) => l !== '' && !['number', ...NUMBER_FORMATS].includes(l);
             const before = literals(original).filter(keep);
             const after = literals(rendered).filter(keep);

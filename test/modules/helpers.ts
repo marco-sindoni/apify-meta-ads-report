@@ -2,7 +2,7 @@ import { validateAndNormalize } from '../../src/data/index.js';
 import type { AcceptedResult, Ad, Language, QualityReport } from '../../src/data/types.js';
 import { createCatalog } from '../../src/modules/catalog.js';
 import { createResultStore } from '../../src/modules/store.js';
-import type { ModuleResult, RunContext } from '../../src/modules/types.js';
+import type { AggregateRow, ModuleResult, RunContext } from '../../src/modules/types.js';
 import { COLLECTED_AT, curiousRows, officialRows } from '../data/helpers.js';
 
 export function accepted(rows: unknown[], language: Language = 'en', maxAds = 1000): AcceptedResult {
@@ -80,6 +80,8 @@ export function runModule(
     const tables = Object.fromEntries(
         catalog.declaration(module).tables.map((t) => [t.name, store.get(`${module}.${t.name}`) as unknown[]]),
     );
-    return { tables, metrics: pkg.metrics, notes: pkg.notes, selection: pkg.selection, aggregates: pkg.aggregates };
+    const aggregates = Object.fromEntries(
+        catalog.declaration(module).aggregates.map((a) => [a, store.get(`${module}.${a}`) as AggregateRow[]]),
+    );
+    return { tables, metrics: pkg.metrics, notes: pkg.notes, selection: pkg.selection, aggregates };
 }
-

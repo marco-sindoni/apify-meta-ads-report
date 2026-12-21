@@ -95,8 +95,7 @@ export const QUESTIONS: readonly RealQuestion[] = [
         expected: 'explore con testo e offerta',
         check: (s) =>
             runs(s, 'explore').some(
-                (r) =>
-                    /memory/i.test(String(r.params.textContains)) && list(r.params.offers).includes('freeShipping'),
+                (r) => /memory/i.test(String(r.params.textContains)) && list(r.params.offers).includes('freeShipping'),
             ),
     },
     {

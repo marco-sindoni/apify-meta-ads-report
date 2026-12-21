@@ -172,7 +172,10 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
         search,
     );
     if (limit.kind === 'insufficient') {
-        logger.error('Spending limit too low for a report', { limitUsd: limit.limitUsd, requiredUsd: limit.requiredUsd });
+        logger.error('Spending limit too low for a report', {
+            limitUsd: limit.limitUsd,
+            requiredUsd: limit.requiredUsd,
+        });
         return failed('spending-limit', 'spending-limit', spendingLimitMessage(limit));
     }
     const input = withAdLimit(parsed.input, limit.applied);

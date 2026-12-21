@@ -64,9 +64,7 @@ export interface ComposeOptions {
 export async function composeWith(data: AcceptedResult, options: ComposeOptions = {}): Promise<Composition> {
     const script: Scripted[] = [];
     if (options.question) {
-        script.push(
-            selection(options.runs ?? [{ module: 'longevity', params: options.params ?? {} }]),
-        );
+        script.push(selection(options.runs ?? [{ module: 'longevity', params: options.params ?? {} }]));
     }
     script.push(options.layout ?? { error: 'http' });
     if (options.correction !== undefined) script.push(options.correction);

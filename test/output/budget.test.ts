@@ -5,7 +5,6 @@ import {
     spendingLimitMessage,
     spendingReducedMessage,
     type SearchCost,
-    type SpendingCap,
 } from '../../src/output/budget.js';
 import type { ChargerPricing } from '../../src/output/charge.js';
 

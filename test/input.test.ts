@@ -28,7 +28,9 @@ describe('sources', () => {
     });
 
     it('accepts strings and { url } objects, trimmed, without duplicates', () => {
-        const input = parseInput({ advertisers: [PAGE, { url: ` ${PAGE}/ ` }, '', { url: 'https://facebook.com/Nike' }] });
+        const input = parseInput({
+            advertisers: [PAGE, { url: ` ${PAGE}/ ` }, '', { url: 'https://facebook.com/Nike' }],
+        });
         expect(input.advertisers).toHaveLength(2);
     });
 

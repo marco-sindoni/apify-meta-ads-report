@@ -3,7 +3,7 @@ import { curious, makeAd, runModule } from './helpers.js';
 
 type Row = Record<string, unknown>;
 const rows = (tables: unknown, name: string) => (tables as Record<string, Row[]>)[name]!;
-const codes = (notes: { code: string }[]) => notes.map((n) => n.code);
+const codes = (notes: readonly { code: string }[]) => notes.map((n) => n.code);
 
 /** Two advertisers: Acme with three ads (one stopped), Bolt with one. Collected on 2026-12-21. */
 const ads = [
@@ -45,7 +45,9 @@ describe('longevity', () => {
 
     it('explains empty results', () => {
         expect(codes(runModule('longevity', ads, { minDays: 500 }).notes)).toEqual(['all-filtered-out']);
-        expect(codes(runModule('longevity', ads, { advertisers: ['Nobody'] }).notes)).toEqual(['no-matching-advertiser']);
+        expect(codes(runModule('longevity', ads, { advertisers: ['Nobody'] }).notes)).toEqual([
+            'no-matching-advertiser',
+        ]);
         expect(codes(runModule('longevity', [makeAd({ active: false })]).notes)).toEqual(['no-active-ads']);
     });
 });
@@ -72,7 +74,11 @@ describe('calendar', () => {
             makeAd({ startDate: '2026-09-10' }),
         ];
         const { tables, notes } = runModule('calendar', burst);
-        expect(rows(tables, 'periods').filter((p) => p.peak).map((p) => p.period)).toEqual(['2026-11']);
+        expect(
+            rows(tables, 'periods')
+                .filter((p) => p.peak)
+                .map((p) => p.period),
+        ).toEqual(['2026-11']);
         expect(codes(notes)).toContain('only-active-ads');
     });
 });

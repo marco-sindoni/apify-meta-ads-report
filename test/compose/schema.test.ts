@@ -47,11 +47,4 @@ describe('structured-output schemas within the provider limits (spec 011, FR-005
         expect(union).toBeLessThanOrEqual(COMPOSE_CONFIG.PROVIDER_MAX_UNION_FIELDS);
         expect(format.name).toBe(`${id}_params`);
     });
-
-    it('counts like the provider: the schema of every module together is over the limit (25 optional, refused)', async () => {
-        const { paramsJsonSchema } = await import('../../src/compose/select/schema.js');
-        const all = paramsJsonSchema(catalog.moduleIds().map((id) => catalog.declaration(id).paramsSchema));
-        // The provider counted 25 with the run name `as` next to `params` (011 probe).
-        expect(countFields(all).optional + 1).toBeGreaterThan(COMPOSE_CONFIG.PROVIDER_MAX_OPTIONAL_FIELDS);
-    });
 });

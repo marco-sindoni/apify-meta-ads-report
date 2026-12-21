@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { runPipeline, type PipelineLogger } from '../../src/pipeline.js';
 import { createFakeGateway } from '../acquire/fake-gateway.js';
-import { newYorkRows } from '../data/helpers.js';
+import { curiousRows } from '../data/helpers.js';
 import { FakeLlm, selection } from './fake-llm.js';
 import { GOOD_LAYOUT_EN } from './layouts.js';
 
@@ -28,15 +28,15 @@ function recordingLogger() {
 }
 
 describe('pipeline: input → acquire → validate → compose (spec 004 T044)', () => {
-    it('composes the New York report from a question with the LLM simulated', async () => {
-        const gateway = createFakeGateway({ datasets: { ny: newYorkRows() } });
+    it('composes the report from a question with the LLM simulated', async () => {
+        const gateway = createFakeGateway({ datasets: { ads: curiousRows() } });
         const llm = new FakeLlm([
-            selection([{ module: 'leads', params: { categories: ['Pizza restaurant'] } }], 'en'),
+            selection([{ module: 'longevity', params: { advertisers: ['gymshark'] } }]),
             GOOD_LAYOUT_EN,
         ]);
         const { logger, lines } = recordingLogger();
         const outcome = await runPipeline(
-            { datasetId: 'ny', question: 'pizza places without a website' },
+            { datasetId: 'ads', question: 'longest-running Gymshark ads' },
             {
                 gateway,
                 llm,
@@ -46,40 +46,22 @@ describe('pipeline: input → acquire → validate → compose (spec 004 T044)',
         expect(outcome.status).toBe('rendered');
         if (outcome.status !== 'rendered') return;
         expect(outcome.composition.origin).toEqual({ selection: 'llm', layout: 'llm' });
-        expect(outcome.composition.runs[0]?.params).toMatchObject({ categories: ['Pizza restaurant'] });
+        expect(outcome.composition.runs[0]?.params).toMatchObject({ advertisers: ['Gymshark'] });
         expect(llm.steps()).toEqual(['select', 'params', 'layout']);
         expect(lines).toContain('info Composition summary');
         expect(gateway.calls.runScraper).toEqual([]);
-        // Stage 7 (spec 005): rendered with the map off, no download.
+        // Stage 7 (spec 005): rendered.
         expect(outcome.report.html.startsWith('<!DOCTYPE html>')).toBe(true);
         expect(outcome.report.locale.texts).toBe('en');
-        expect(outcome.report.html).toContain('Dataset: ny');
-        expect(lines.some((l) => /^info Report rendered: \d+ bytes, layout llm, language en, basemap /.test(l))).toBe(
-            true,
-        );
-    });
-
-    it('renders the map background when the map dependencies are given', async () => {
-        const { fakeMapDeps } = await import('../render/map/fakes.js');
-        const gateway = createFakeGateway({ datasets: { ny: newYorkRows() } });
-        const map = fakeMapDeps();
-        const { logger, lines } = recordingLogger();
-        const outcome = await runPipeline(
-            { datasetId: 'ny' },
-            { gateway, llm: new FakeLlm([{ error: 'http' }]), logger, map },
-        );
-        expect(outcome.status).toBe('rendered');
-        if (outcome.status !== 'rendered') return;
-        expect(outcome.report.basemap).toEqual({ kind: 'tiles' });
-        expect(map.requests.length).toBeGreaterThan(0);
-        expect(lines.some((l) => /basemap tiles,/.test(l))).toBe(true);
+        expect(outcome.report.html).toContain('Dataset: ads');
+        expect(lines.some((l) => /^info Report rendered: \d+ bytes, layout llm, language en/.test(l))).toBe(true);
     });
 
     it('rejects a 501-character question before any acquisition or LLM call', async () => {
-        const gateway = createFakeGateway({ datasets: { ny: newYorkRows() } });
+        const gateway = createFakeGateway({ datasets: { ads: curiousRows() } });
         const llm = new FakeLlm([]);
         const outcome = await runPipeline(
-            { datasetId: 'ny', question: 'x'.repeat(501) },
+            { datasetId: 'ads', question: 'x'.repeat(501) },
             { gateway, llm, logger: recordingLogger().logger },
         );
         expect(outcome).toEqual({
@@ -104,50 +86,5 @@ describe('pipeline: input → acquire → validate → compose (spec 004 T044)',
                 /\.charge\s*\(|ChargingManager|pushData|setValue|openDataset|openKeyValueStore/,
             );
         }
-    });
-});
-
-describe('pipeline with a zone question (spec 007, SC-005)', () => {
-    it('composes the density report with a ZoneMap layout, without fallback', async () => {
-        const gateway = createFakeGateway({ datasets: { ny: newYorkRows() } });
-        const layout = `root = Stack([head, kpi, mapCard])
-head = CardHeader("Where steak houses are")
-kpi = Card([TextContent("Zones compared", "small"), TextContent("{{density.metrics.judgeableZones}}", "large-heavy")])
-z = Query("get_report_data", {key: "density.ranking"}, [])
-mapCard = Card([CardHeader("Underserved zones"), ZoneMap(z, "score", "Score by zone")])`;
-        const llm = new FakeLlm([selection([{ module: 'density', params: { categories: ['Steak house'] } }]), layout]);
-        const { logger } = recordingLogger();
-        const outcome = await runPipeline(
-            { datasetId: 'ny', question: 'In which areas are steak houses concentrated?' },
-            { gateway, llm, logger },
-        );
-        if (outcome.status !== 'rendered') throw new Error(`not rendered: ${JSON.stringify(outcome)}`);
-        expect(outcome.composition.origin).toEqual({ selection: 'llm', layout: 'llm' });
-        expect(outcome.composition.runs.map((r) => r.module)).toEqual(['density']);
-        expect(outcome.report.html).toContain('ZoneMap(z, \\"score\\", \\"Score by zone\\", \\"score\\")');
-    });
-});
-
-describe('pipeline with an opening-hours question (spec 008, SC-005)', () => {
-    it('composes the hours report with a WeekGrid layout and a time band placeholder, without fallback', async () => {
-        const gateway = createFakeGateway({ datasets: { ny: newYorkRows() } });
-        const layout = `root = Stack([head, top, weekCard, bandCard])
-head = CardHeader("When restaurants close")
-top = TextContent("Most uncovered: {{hours.metrics.topBand}}")
-w = Query("get_report_data", {key: "hours.week"}, [])
-b = Query("get_report_data", {key: "hours.bands"}, [])
-weekCard = Card([CardHeader("The week"), WeekGrid(w, "offerShare", "Restaurants open")])
-bandCard = Card([CardHeader("Uncovered bands"), Table([Col("Band", b.band), Col("Score", b.score)])])`;
-        const llm = new FakeLlm([selection([{ module: 'hours', params: { fromHour: 20 } }]), layout]);
-        const { logger } = recordingLogger();
-        const outcome = await runPipeline(
-            { datasetId: 'ny', question: 'When are restaurants closed late at night?' },
-            { gateway, llm, logger },
-        );
-        if (outcome.status !== 'rendered') throw new Error(`not rendered: ${JSON.stringify(outcome)}`);
-        expect(outcome.composition.origin).toEqual({ selection: 'llm', layout: 'llm' });
-        expect(outcome.composition.runs.map((r) => r.module)).toEqual(['hours']);
-        expect(outcome.report.html).toContain('WeekGrid(w, \\"offerShare\\", \\"Restaurants open\\", \\"percent\\")');
-        expect(outcome.report.html).toContain('Most uncovered: Sun 10 PM–12 AM');
     });
 });

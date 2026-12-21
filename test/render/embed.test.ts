@@ -1,26 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { createResultStore } from '../../src/modules/store.js';
 import { collectData, encodeJsonForScript, unwrapUntrusted } from '../../src/render/embed.js';
-import { milano } from '../modules/helpers.js';
+import { curious } from '../modules/helpers.js';
 import { catalog } from './helpers.js';
 
-const mi = milano();
+const mi = curious();
 const store = createResultStore();
-catalog.run({ module: 'leads' }, mi.places, mi.quality, store);
+catalog.run({ module: 'messaging' }, mi.ads, mi.quality, store);
 
 describe('collectData (FR-003, data-model.md EmbeddedData)', () => {
     it('embeds only the requested keys, sorted', () => {
-        const data = collectData(['leads.byGap', 'leads.all', 'nope'], store);
-        expect(Object.keys(data)).toEqual(['leads.all', 'leads.byGap']);
-        expect(data['leads.all']).toHaveLength((store.get('leads.all') as unknown[]).length);
+        const data = collectData(['messaging.offers', 'messaging.examples', 'nope'], store);
+        expect(Object.keys(data)).toEqual(['messaging.examples', 'messaging.offers']);
+        expect(data['messaging.examples']).toHaveLength((store.get('messaging.examples') as unknown[]).length);
     });
     it('unwraps untrusted text everywhere', () => {
         expect(unwrapUntrusted([{ label: { untrusted: '<b>x</b>' }, n: 1 }, { untrusted: 'y' }])).toEqual([
             { label: '<b>x</b>', n: 1 },
             'y',
         ]);
-        const byCategory = collectData(['leads.byCategory'], store)['leads.byCategory'] as { label: unknown }[];
-        expect(byCategory.every((r) => typeof r.label === 'string')).toBe(true);
+        const ctas = collectData(['messaging.ctaCounts'], store)['messaging.ctaCounts'] as { label: unknown }[];
+        expect(ctas.every((r) => typeof r.label === 'string')).toBe(true);
     });
 });
 
@@ -48,14 +48,14 @@ describe('hostile scraped data in the document (US3, T036)', () => {
         const data = hostileData();
         const composition = await composeWith(data, { layout: HOSTILE_LAYOUT });
         expect(composition.origin.layout).toBe('llm');
-        const { html } = await render(composition, metaFor(data));
+        const { html } = render(composition, metaFor(data));
         const app = (await import('../../src/render/document.js')).loadAppCode().js;
         const outsideApp = html.replace(app, '');
         expect(outsideApp.match(/<\/script/gi)).toHaveLength(4);
         expect(outsideApp).not.toContain('<!--');
         expect(outsideApp).not.toContain('<img');
         const block = /<script type="application\/json" id="report-data">(.*?)<\/script>/s.exec(html)![1]!;
-        const names = (JSON.parse(block)['leads.all'] as { name: string }[]).map((r) => r.name);
+        const names = (JSON.parse(block)['longevity.ads'] as { advertiser: string }[]).map((r) => r.advertiser);
         for (const name of HOSTILE_NAMES) expect(names).toContain(name);
     });
 });

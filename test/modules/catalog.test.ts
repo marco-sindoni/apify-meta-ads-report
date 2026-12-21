@@ -117,9 +117,7 @@ describe('requests', () => {
         const broken = createCatalog([
             { ...longevity, run: () => ({ tables: {}, selection: [], aggregates: {}, metrics: {}, notes: [] }) },
         ]);
-        expect(() =>
-            broken.run({ module: 'longevity' }, data.ads, data.quality, createResultStore()),
-        ).toThrow();
+        expect(() => broken.run({ module: 'longevity' }, data.ads, data.quality, createResultStore())).toThrow();
     });
 });
 

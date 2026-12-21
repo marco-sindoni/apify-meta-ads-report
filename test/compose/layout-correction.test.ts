@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { compose } from '../../src/compose/index.js';
+import { COMPOSE_CONFIG } from '../../src/compose/config.js';
 import { layoutHints } from '../../src/compose/correction.js';
 import { LAYOUT_ERROR_CODES } from '../../src/compose/types.js';
-import { milano } from '../modules/helpers.js';
-import { FakeLlm, selection } from './fake-llm.js';
+import { estimateTokens } from '../../src/modules/tokens.js';
+import { composeWith, english, gymshark, italian } from './helpers.js';
 import { GOOD_LAYOUT } from './layouts.js';
 
 const MARKER = 'GENERATEDTEXTMARKER';
-const farmacie = selection([{ module: 'leads', params: { categories: ['Farmacia'], gaps: ['noWebsite'] } }], 'it');
-const mi = milano();
+const QUESTION = 'annunci longevi di Gymshark';
 
 describe('hints of the layout correction (spec 012, US2, FR-005)', () => {
     it('gives one hint per frequent code and expression kind', () => {
@@ -23,15 +22,8 @@ describe('hints of the layout correction (spec 012, US2, FR-005)', () => {
 
     it('the correction request carries the hints and never quotes the answer in its own text', async () => {
         const rejected = `root = Stack([CardHeader("${MARKER}"), Table([Col("Nome", @Each(q, "item", item.name))])])
-q = Query("get_report_data", {key: "leads.all"}, [])`;
-        const llm = new FakeLlm([farmacie, rejected, GOOD_LAYOUT]);
-        const composition = await compose({
-            question: 'farmacie senza sito web',
-            places: mi.places,
-            quality: mi.quality,
-            llm,
-            logger: { info: () => undefined },
-        });
+q = Query("get_report_data", {key: "longevity.ads"}, [])`;
+        const { composition, llm } = await composeWith([gymshark, rejected, GOOD_LAYOUT], QUESTION);
         expect(composition.origin.layout).toBe('llm-corrected');
         const correction = llm.requests.at(-1)!.messages.at(-1)!.content;
         expect(correction).toContain('How to fix them:');
@@ -40,50 +32,31 @@ q = Query("get_report_data", {key: "leads.all"}, [])`;
     });
 });
 
-describe('layout request size with the new rules (spec 012, T022)', () => {
-    it.each(['milano', 'newYork'] as const)(
-        '%s: default report with every module, full selection, under the cap',
-        async (name) => {
-            const { estimateTokens } = await import('../../src/modules/tokens.js');
-            const { COMPOSE_CONFIG } = await import('../../src/compose/config.js');
-            const helpers = await import('../modules/helpers.js');
-            const data = name === 'milano' ? helpers.milano() : helpers.newYork();
-            const llm = new FakeLlm([GOOD_LAYOUT]);
-            await compose({ places: data.places, quality: data.quality, llm, logger: { info: () => undefined } });
-            const request = llm.requests.find((r) => r.step === 'layout')!;
-            // Measured 2026-12-19: system message 13,709 characters before spec 012, 12,217 after.
-            expect(request.messages[0]!.content.length).toBeLessThan(13_000);
-            expect(estimateTokens(request.messages)).toBeLessThanOrEqual(COMPOSE_CONFIG.LAYOUT_INPUT_CAP);
-        },
-    );
+describe('layout request size', () => {
+    it.each([
+        ['Italian', italian],
+        ['English', english],
+    ])('%s: default report with every module, full selection, under the cap', async (_name, data) => {
+        const { llm } = await composeWith([GOOD_LAYOUT], undefined, data);
+        const request = llm.requests.find((r) => r.step === 'layout')!;
+        expect(request.messages[0]!.content.length).toBeLessThan(13_000);
+        expect(estimateTokens(request.messages)).toBeLessThanOrEqual(COMPOSE_CONFIG.LAYOUT_INPUT_CAP);
+    });
 });
 
 describe('repairs in the composition (spec 012, US1, FR-009, FR-010)', () => {
     const KEY_AS_NAME = `root = Stack([head, table])
-head = CardHeader("Farmacie senza sito web")
-table = Table([Col("Nome", leads.all.name), Col("Punteggio", leads.all.score)])`;
+head = CardHeader("Annunci longevi")
+table = Table([Col("Nome", longevity.ads.advertiser), Col("Giorni", longevity.ads.daysRunning)])`;
     const UNREPAIRABLE = `root = Stack([Table([Col("Nome", @Each(q, "item", item.name))])])
-q = Query("get_report_data", {key: "leads.all"}, [])`;
-
-    async function composeWith(script: string[]) {
-        const lines: { message: string; data?: Record<string, unknown> }[] = [];
-        const llm = new FakeLlm([farmacie, ...script]);
-        const composition = await compose({
-            question: 'farmacie senza sito web',
-            places: mi.places,
-            quality: mi.quality,
-            llm,
-            logger: { info: (message: string, data?: Record<string, unknown>) => lines.push({ message, data }) },
-        });
-        return { composition, llm, lines };
-    }
+q = Query("get_report_data", {key: "longevity.ads"}, [])`;
 
     it('a repairable first answer is kept without a correction call', async () => {
-        const { composition, llm, lines } = await composeWith([KEY_AS_NAME]);
+        const { composition, llm, lines } = await composeWith([gymshark, KEY_AS_NAME], QUESTION);
         expect(composition.origin.layout).toBe('llm-repaired');
         expect(llm.steps().filter((s) => s === 'layout')).toHaveLength(1);
         expect(composition.layoutRepairs).toEqual({ kinds: ['data-key-reference'], droppedStatements: 0 });
-        expect(composition.layout?.program).toContain('= Query("get_report_data", {key: "leads.all"}, [])');
+        expect(composition.layout?.program).toContain('= Query("get_report_data", {key: "longevity.ads"}, [])');
         expect(composition.notes).toEqual([]);
         expect(lines.find((l) => l.message === 'Layout repaired')?.data).toEqual({
             attempt: 1,
@@ -94,14 +67,14 @@ q = Query("get_report_data", {key: "leads.all"}, [])`;
     });
 
     it('a repairable correction gives llm-corrected-repaired, never a third call', async () => {
-        const { composition, llm } = await composeWith([UNREPAIRABLE, KEY_AS_NAME]);
+        const { composition, llm } = await composeWith([gymshark, UNREPAIRABLE, KEY_AS_NAME], QUESTION);
         expect(composition.origin.layout).toBe('llm-corrected-repaired');
         expect(llm.steps().filter((s) => s === 'layout')).toHaveLength(2);
         expect(composition.layoutRepairs?.kinds).toContain('data-key-reference');
     });
 
     it('nothing repairable: correction, then the standard layout as before', async () => {
-        const { composition, llm } = await composeWith([UNREPAIRABLE, UNREPAIRABLE]);
+        const { composition, llm } = await composeWith([gymshark, UNREPAIRABLE, UNREPAIRABLE], QUESTION);
         expect(composition.origin.layout).toBe('fallback');
         expect(composition.layoutRepairs).toBeUndefined();
         expect(llm.steps().filter((s) => s === 'layout')).toHaveLength(2);
@@ -111,21 +84,13 @@ q = Query("get_report_data", {key: "leads.all"}, [])`;
 
 describe('partial fallback in the composition (spec 012, US4)', () => {
     const ONE_BROKEN = `root = Stack([head, table, extra])
-head = CardHeader("Farmacie senza sito web")
-q = Query("get_report_data", {key: "leads.all"}, [])
-table = Table([Col("Nome", q.name), Col("Punteggio", q.score)])
+head = CardHeader("Annunci longevi")
+q = Query("get_report_data", {key: "longevity.ads"}, [])
+table = Table([Col("Nome", q.advertiser), Col("Giorni", q.daysRunning)])
 extra = TextContent(@Count(q))`;
 
     it('after the correction, one broken statement is dropped: llm-partial, no note', async () => {
-        const lines: { message: string; data?: Record<string, unknown> }[] = [];
-        const llm = new FakeLlm([farmacie, ONE_BROKEN, ONE_BROKEN]);
-        const composition = await compose({
-            question: 'farmacie senza sito web',
-            places: mi.places,
-            quality: mi.quality,
-            llm,
-            logger: { info: (message: string, data?: Record<string, unknown>) => lines.push({ message, data }) },
-        });
+        const { composition, llm, lines } = await composeWith([gymshark, ONE_BROKEN, ONE_BROKEN], QUESTION);
         expect(composition.origin.layout).toBe('llm-partial');
         expect(composition.notes).toEqual([]);
         expect(composition.layoutRepairs).toEqual({ kinds: [], droppedStatements: 1 });

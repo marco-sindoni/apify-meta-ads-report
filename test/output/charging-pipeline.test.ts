@@ -114,7 +114,9 @@ describe('spending limit before acquisition', () => {
         expect(outcome.summary.limitReduced).toEqual({ requested: 1000, applied: 30, reason: 'spending-limit' });
         expect(outcome.summary.adsAnalyzed).toBe(30);
         expect(charger.total('ad-analyzed')).toBe(30);
-        expect(lines).toContain('warning Maximum ads reduced from 1000 to 30 to stay within your maximum cost per run.');
+        expect(lines).toContain(
+            'warning Maximum ads reduced from 1000 to 30 to stay within your maximum cost per run.',
+        );
         expect(outcome.summary.notes.map((n) => n.code)).toContain('spending-limit-reduced');
     });
 

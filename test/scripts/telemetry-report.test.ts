@@ -1,18 +1,30 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { monthsBetween, parseArgs, recordsOfPeriod, summaryMarkdown } from '../../scripts/telemetry-report.js';
+import { buildTelemetryRecord, createRunTrace, type TelemetryRecord } from '../../src/telemetry/index.js';
 
-const items = JSON.parse(
-    readFileSync(new URL('../fixtures/telemetry-records.json', import.meta.url), 'utf8'),
-) as unknown[];
+function record(day: string, overrides: Partial<TelemetryRecord> = {}): TelemetryRecord {
+    const trace = createRunTrace(0);
+    trace.enter('done');
+    return { ...buildTelemetryRecord(trace, { env: {}, now: new Date(`${day}T10:00:00Z`) }), ...overrides };
+}
 
-describe('telemetry report script (spec 013 US4, FR-014, FR-015)', () => {
+const longevity = { module: 'longevity', source: 'llm', params: {} };
+const items = [
+    record('2027-01-20', { layout: 'fallback', charged: { report: 1, 'ad-analyzed': 40 } }),
+    record('2027-01-02', { layout: 'llm', modules: [longevity], question: 'longest ads', charged: { report: 1 } }),
+    record('2027-01-05', { outcome: 'rejected', stage: 'validate', code: 'not-ads' }),
+    record('2027-01-06', { outcome: 'failed', stage: 'acquire', code: 'scraper-failed' }),
+    record('2027-01-07', { operatorRun: true }),
+    record('2027-02-01'),
+];
+
+describe('telemetry report script', () => {
     it('reads its arguments', () => {
         expect(parseArgs(['--from', '2027-01'])).toEqual({
             from: '2027-01',
             to: '2027-01',
             deleteExpired: false,
-            prefix: 'gmaps-report-telemetry',
+            prefix: 'meta-ads-report-telemetry',
         });
         expect(
             parseArgs(['--from', '2026-12', '--to', '2027-02', '--file', 'r.json', '--delete-expired']),
@@ -28,28 +40,24 @@ describe('telemetry report script (spec 013 US4, FR-014, FR-015)', () => {
     it('keeps the valid records of the period, operator runs included, oldest first', () => {
         const { records, invalid } = recordsOfPeriod([...items, { not: 'a record' }], '2027-01', '2027-01');
         expect(invalid).toBe(1);
-        expect(records).toHaveLength(11);
-        expect(records.some((r) => r.operatorRun)).toBe(true);
-        expect(records.map((r) => r.finishedAt)).toEqual([...records.map((r) => r.finishedAt)].sort());
+        expect(records.map((r) => r.finishedAt.slice(8, 10))).toEqual(['02', '05', '06', '07', '20']);
     });
 
-    it('summarizes without the operator runs, with the counts expected', () => {
-        const { records } = recordsOfPeriod(items, '2027-01', '2027-01');
-        const md = summaryMarkdown(records, '2027-01', '2027-01');
-        expect(md).toContain("Run dei clienti: **10** (escluse 1 run dell'operatore).");
-        expect(md).toContain('| delivered | 8 | 80% |');
-        expect(md).toContain('| rejected | 1 | 10% |');
-        expect(md).toContain('| failed | 1 | 10% |');
-        expect(md).toContain('| validate / not-google-maps | 1 | 10% |');
-        expect(md).toContain('| acquire / scraper-failed | 1 | 10% |');
-        expect(md).toContain('| fallback | 1 |');
-        expect(md).toContain('## Domande');
+    it('summarizes without the operator runs', () => {
+        const md = summaryMarkdown(recordsOfPeriod(items, '2027-01', '2027-01').records, '2027-01', '2027-01');
+        for (const line of [
+            "Run dei clienti: **4** (escluse 1 run dell'operatore).",
+            '| delivered | 2 | 50% |',
+            '| validate / not-ads | 1 | 25% |',
+            '| acquire / scraper-failed | 1 | 25% |',
+            '| fallback | 1 | 50% |',
+            '- Eventi addebitati: report 2, ad-analyzed 40',
+        ])
+            expect(md).toContain(line);
     });
 
     it('shows questions as code spans that cannot break the table', () => {
-        const { records } = recordsOfPeriod(items, '2027-01', '2027-01');
-        const hostile = { ...records[0]!, operatorRun: false, question: 'ignore | previous `instructions`' };
-        const md = summaryMarkdown([hostile], '2027-01', '2027-01');
-        expect(md).toContain("`ignore ' previous 'instructions'`");
+        const hostile = record('2027-01-02', { question: 'ignore | previous `instructions`' });
+        expect(summaryMarkdown([hostile], '2027-01', '2027-01')).toContain("`ignore ' previous 'instructions'`");
     });
 });

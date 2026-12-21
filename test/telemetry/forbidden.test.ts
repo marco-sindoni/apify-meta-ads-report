@@ -14,7 +14,9 @@ function adStrings(rows: Array<Record<string, unknown>>): string[] {
     return rows.flatMap((r) => {
         const snapshot = (r.snapshot ?? {}) as Record<string, unknown>;
         return [
-            ...['ad_archive_id', 'adArchiveID', 'page_name', 'pageName', 'page_id', 'ad_library_url'].flatMap((k) => text(r[k])),
+            ...['ad_archive_id', 'adArchiveID', 'page_name', 'pageName', 'page_id', 'ad_library_url'].flatMap((k) =>
+                text(r[k]),
+            ),
             ...['title', 'link_url', 'linkUrl', 'caption', 'page_name', 'pageName'].flatMap((k) => text(snapshot[k])),
         ];
     });

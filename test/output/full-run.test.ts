@@ -16,23 +16,40 @@ describe('whole run on the real fixtures', () => {
         ['LLM layout, English', 'curious', 'en', 'longest-running ads', [longevity, GOOD_LAYOUT_EN], 'llm'],
         ['rejected layout', 'curious', 'it', 'annunci più longevi', [longevity, BAD_LAYOUT, BAD_LAYOUT], 'fallback'],
         ['explore groups', 'curious', 'en', 'video ads by offer', [groups, EXPLORE_GROUPS_LAYOUT], 'llm'],
-        ['no question', 'curious', 'it', undefined, [{ error: 'http' as const }, { error: 'http' as const }], 'fallback'],
-        ['official scraper', 'official', 'en', undefined, [{ error: 'http' as const }, { error: 'http' as const }], 'fallback'],
-    ] as const)('%s: three outputs, language, events 1 + n', async (_name, datasetId, language, question, script, origin) => {
-        const { deps, output, charger } = actorDeps({ llm: [...script] });
-        const input = { datasetId, reportLanguage: language, ...(question ? { question } : {}) };
-        const outcome = await runActor(input, deps);
-        if (outcome.status !== 'delivered') throw new Error(outcome.message);
-        const summary = RunSummarySchema.parse(output.items[0]);
-        expect(summary.layout).toBe(origin);
-        expect(summary.language).toBe(language);
-        const html = output.records.get('report.html')?.value ?? '';
-        expect(html).toContain(`<html lang="${language}"`);
-        const ads = JSON.parse(output.records.get('ads.json')?.value ?? '{}').ads as unknown[];
-        expect(ads).toHaveLength(datasetId === 'curious' ? 120 : 20);
-        expect(charger.total('report')).toBe(1);
-        expect(charger.total('ad-analyzed')).toBe(ads.length);
-    });
+        [
+            'no question',
+            'curious',
+            'it',
+            undefined,
+            [{ error: 'http' as const }, { error: 'http' as const }],
+            'fallback',
+        ],
+        [
+            'official scraper',
+            'official',
+            'en',
+            undefined,
+            [{ error: 'http' as const }, { error: 'http' as const }],
+            'fallback',
+        ],
+    ] as const)(
+        '%s: three outputs, language, events 1 + n',
+        async (_name, datasetId, language, question, script, origin) => {
+            const { deps, output, charger } = actorDeps({ llm: [...script] });
+            const input = { datasetId, reportLanguage: language, ...(question ? { question } : {}) };
+            const outcome = await runActor(input, deps);
+            if (outcome.status !== 'delivered') throw new Error(outcome.message);
+            const summary = RunSummarySchema.parse(output.items[0]);
+            expect(summary.layout).toBe(origin);
+            expect(summary.language).toBe(language);
+            const html = output.records.get('report.html')?.value ?? '';
+            expect(html).toContain(`<html lang="${language}"`);
+            const ads = JSON.parse(output.records.get('ads.json')?.value ?? '{}').ads as unknown[];
+            expect(ads).toHaveLength(datasetId === 'curious' ? 120 : 20);
+            expect(charger.total('report')).toBe(1);
+            expect(charger.total('ad-analyzed')).toBe(ads.length);
+        },
+    );
 
     it('pages: reports the private one and names the advertisers', async () => {
         const { deps, output } = actorDeps();
