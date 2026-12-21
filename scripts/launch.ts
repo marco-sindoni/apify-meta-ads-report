@@ -10,6 +10,7 @@
  * check       reads back Actor, tasks and schedule (no --confirm needed)
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { ApifyClient } from 'apify-client';
 import { ACTOR_NAME, CLEANUP, pricingInfo, RUN_OPTIONS, STORE_PAGE } from './launch/store.js';
 import { PUBLIC_TASKS } from './launch/tasks.js';
@@ -59,14 +60,21 @@ async function setup(user: string): Promise<void> {
     await api('PUT', `/acts/${String(actor.id)}`, { categories }).catch((err: unknown) =>
         console.warn(`Categories not set: ${String(err)}`),
     );
-    const now = new Date().toISOString();
-    // Before publishing the price list is replaced freely; after, a change needs a decision and maybe a notice.
-    if (!actor.isPublic) {
+    // The API keeps the past price lists: a new one is appended, and only when it differs from the last. Once the Actor
+    // is public a change needs a decision and maybe a notice, so the list is left as it is.
+    const past = (actor.pricingInfos ?? []) as Json[];
+    const next = pricingInfo();
+    const same = (p: Json | undefined) =>
+        p !== undefined &&
+        p.minimalMaxTotalChargeUsd === next.minimalMaxTotalChargeUsd &&
+        isDeepStrictEqual(p.pricingPerEvent, next.pricingPerEvent);
+    if (same(past.at(-1))) console.log('Price list already set.');
+    else if (actor.isPublic) console.warn('The Actor is public: price list left as it is.');
+    else {
+        const now = new Date().toISOString();
         await api('PUT', `/acts/${String(actor.id)}`, {
-            pricingInfos: [{ ...pricingInfo(), createdAt: now, startedAt: now }],
+            pricingInfos: [...past, { ...next, createdAt: now, startedAt: now }],
         });
-    } else {
-        console.warn('The Actor is public: price list left as it is.');
     }
 
     const cleanup = await api('GET', `/acts/${user}~${CLEANUP.actorName}`);
