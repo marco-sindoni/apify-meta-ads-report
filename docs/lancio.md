@@ -18,3 +18,7 @@ Quasi tutto passa da `scripts/launch.ts` (spec 002), che si può rilanciare senz
 
 - Aumentare un prezzo, aggiungere un evento o cambiare modello richiede 14 giorni di preavviso, al massimo una volta al mese.
 - Lo Store prova ogni giorno l'actor con l'input precompilato: deve finire in meno di 5 minuti con il dataset non vuoto (20 annunci di una pagina, circa 30 secondi). Se cambia il comportamento dello scraper, controllare prima questo.
+
+## Stato
+
+Pubblicato il 2026-12-21 (build 0.1.13) con i 7 task pubblici. Restano i passi manuali di Marco: https://claude.ai/artifact/FqV9dsfdc5vaVUKwZETkeB
