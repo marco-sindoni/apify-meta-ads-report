@@ -1,0 +1,21 @@
+{
+  "title": "Telemetry cleanup input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "prefix": {
+      "title": "Dataset prefix",
+      "type": "string",
+      "description": "Prefix of the monthly telemetry datasets.",
+      "editor": "textfield",
+      "default": "gmaps-report-telemetry"
+    },
+    "keepMonths": {
+      "title": "Months kept",
+      "type": "integer",
+      "description": "Months kept, the current one included.",
+      "minimum": 1,
+      "default": 6
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "google-maps-market-report",
+  "isPublic": true,
+  "stats": {
+    "totalBuilds": 39,
+    "totalRuns": 154,
+    "totalUsers": 1,
+    "totalUsers7Days": 0,
+    "totalUsers30Days": 0,
+    "totalUsers90Days": 0,
+    "lastRunStartedAt": "2026-12-20T14:08:22.210Z",
+    "actorReviewCount": 0,
+    "actorReviewRating": 0,
+    "bookmarkCount": 0
+  },
+  "pricingInfos": [
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "place-analyzed": {
+            "eventTitle": "Place analyzed",
+            "eventDescription": "Each place analyzed in the report. Not charged for rejected, closed or duplicate places.",
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.002
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.002
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.0018
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.0016
+              },
+              "PLATINUM": {
+                "tieredEventPriceUsd": 0.0016
+              },
+              "DIAMOND": {
+                "tieredEventPriceUsd": 0.0016
+              }
+            },
+            "isPrimaryEvent": true,
+            "isOneTimeEvent": false
+          },
+          "report": {
+            "eventTitle": "Report generated",
+            "eventDescription": "One interactive report saved to your key-value store, with the summary in your dataset. Charged only after the report is saved.",
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.05
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.05
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.04
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.03
+              },
+              "PLATINUM": {
+                "tieredEventPriceUsd": 0.03
+              },
+              "DIAMOND": {
+                "tieredEventPriceUsd": 0.03
+              }
+            },
+            "isOneTimeEvent": true
+          }
+        }
+      },
+      "minimalMaxTotalChargeUsd": 0.07,
+      "startedAt": "2026-12-20T00:18:44.303Z",
+      "createdAt": "2026-12-20T00:18:45.687Z",
+      "apifyMarginPercentage": 0.2
+    }
+  ]
+}

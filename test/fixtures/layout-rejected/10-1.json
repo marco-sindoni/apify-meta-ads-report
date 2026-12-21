@@ -1,0 +1,95 @@
+{
+  "question": "Compare leads without a website and leads with a low rating",
+  "fixture": "newYork",
+  "language": "en",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [],
+        "gaps": [
+          "noWebsite"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    },
+    {
+      "runId": "leads2",
+      "module": "leads",
+      "params": {
+        "categories": [],
+        "gaps": [
+          "lowRating"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([header, summary, compareRow, leadsCard], \"column\", \"l\")\nheader = CardHeader(\"Lead comparison\", \"Leads without a website vs. leads with a low rating\")\nsummary = Callout(\"info\", \"Two lead runs compared\", \"Both runs analyzed the same places; the first run targets missing websites, the second targets low ratings.\")\nnoWebsiteMetrics = Card([TextContent(\"No website\", \"small\"), TextContent(\"{{leads.metrics.noWebsite}} leads\", \"large-heavy\"), TextContent(\"Top score {{leads.metrics.topScore}}\", \"small\")], \"sunk\")\nlowRatingMetrics = Card([TextContent(\"Low rating\", \"small\"), TextContent(\"{{leads2.metrics.lowRating}} leads\", \"large-heavy\"), TextContent(\"Top score {{leads2.metrics.topScore}}\", \"small\")], \"sunk\")\ncompareRow = Stack([noWebsiteMetrics, lowRatingMetrics], \"row\", \"m\", \"stretch\", \"start\", true)\nleadsCard = Card([CardHeader(\"Lead ranking by run\", \"Priority leads from each run\"), Tabs([noWebsiteTab, lowRatingTab])])\nnoWebsiteTab = TabItem(\"noWebsite\", \"No website\", [noWebsiteTable])\nlowRatingTab = TabItem(\"lowRating\", \"Low rating\", [lowRatingTable])\nnoWebsiteTable = Table([Col(\"Rank\", Query(\"get_report_data\", {key: \"leads.all\"}, []).rank, \"number\"), Col(\"Name\", Query(\"get_report_data\", {key: \"leads.all\"}, []).name), Col(\"Category\", Query(\"get_report_data\", {key: \"leads.all\"}, []).category), Col(\"Score\", Query(\"get_report_data\", {key: \"leads.all\"}, []).score, \"number\"), Col(\"Rating\", Query(\"get_report_data\", {key: \"leads.all\"}, []).rating, \"number\")])\nlowRatingTable = Table([Col(\"Rank\", Query(\"get_report_data\", {key: \"leads2.all\"}, []).rank, \"number\"), Col(\"Name\", Query(\"get_report_data\", {key: \"leads2.all\"}, []).name), Col(\"Category\", Query(\"get_report_data\", {key: \"leads2.all\"}, []).category), Col(\"Score\", Query(\"get_report_data\", {key: \"leads2.all\"}, []).score, \"number\"), Col(\"Rating\", Query(\"get_report_data\", {key: \"leads2.all\"}, []).rating, \"number\")])",
+  "errors": [
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "noWebsiteTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "noWebsiteTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "noWebsiteTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "noWebsiteTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "noWebsiteTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "lowRatingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "lowRatingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "lowRatingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "lowRatingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "lowRatingTable",
+      "kind": "member-of-non-query"
+    }
+  ]
+}

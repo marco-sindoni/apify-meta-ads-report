@@ -1,0 +1,54 @@
+{
+  "question": "scrivimi una mail per questi clienti",
+  "fixture": "milano",
+  "language": "it",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [],
+        "gaps": [
+          "noWebsite",
+          "unclaimed",
+          "noPhone",
+          "noHours",
+          "lowRating"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    },
+    {
+      "runId": "density",
+      "module": "density",
+      "params": {
+        "categories": [],
+        "topK": 5
+      }
+    },
+    {
+      "runId": "hours",
+      "module": "hours",
+      "params": {
+        "categories": [],
+        "days": [],
+        "fromHour": 0,
+        "toHour": 24,
+        "topK": 5
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "I can't write the emails to the customers from this data, but I can show you the lead priorities and the places they target so you can draft them. The report contains the lead list, the underserved zones and the uncovered hours.\n\nroot = Stack([intro, leadCard, zoneCard, hoursCard], \"column\", \"l\")\n\nintro = TextContent(\"Non posso scrivere le email, ma ecco i lead da contattare con i dati su cui basarle.\", \"default\")\n\nleadsQ = Query(\"get_report_data\", {key: \"leads.all\"}, [])\nleadMetrics = Query(\"get_report_data\", {key: \"leads.metrics\"}, {})\nleadCount = leadMetrics.leadCount\nleadTable = Table([Col(\"Nome\", leadsQ.name, \"string\"), Col(\"Categoria\", leadsQ.category, \"string\"), Col(\"Punteggio\", leadsQ.score, \"number\"), Col(\"Lacune\", leadsQ.gaps, \"string\"), Col(\"Recensioni\", leadsQ.reviewsCount, \"number\"), Col(\"Voto\", leadsQ.rating, \"number\")])\nleadHead = CardHeader(\"Lead prioritari\", \"Leads found\")\nleadSummary = TextContent(\"{{leads.metrics.leadCount}} lead trovati su {{leads.metrics.placesAnalyzed}} attività analizzate, {{leads.metrics.noWebsite}} senza sito web.\", \"default\")\nleadCard = Card([leadHead, leadSummary, leadTable])\n\nzonesQ = Query(\"get_report_data\", {key: \"density.ranking\"}, [])\nzoneTable = Table([Col(\"Zona\", zonesQ.label, \"string\"), Col(\"Punteggio\", zonesQ.score, \"number\"), Col(\"Attività\", zonesQ.places, \"number\")])\nzoneCard = Card([CardHeader(\"Zone sotto-servite\", \"Relative to the places found\"), TextContent(\"{{density.metrics.underservedZones}} zone sembrano sotto-servite.\", \"default\"), zoneTable])\n\nhoursQ = Query(\"get_report_data\", {key: \"hours.bands\"}, [])\nhoursTable = Table([Col(\"Fascia\", hoursQ.label, \"string\"), Col(\"Punteggio\", hoursQ.score, \"number\")])\nhoursCard = Card([CardHeader(\"Orari non coperti\", \"Declared hours\"), TextContent(\"La fascia più scoperta è {{hours.metrics.topBand}}.\", \"default\"), hoursTable])",
+  "errors": [
+    {
+      "code": "truncated",
+      "message": "The program is incomplete (cut off or unbalanced): write a complete, shorter program."
+    },
+    {
+      "code": "missing-root",
+      "message": "The program has no root: the first line must be root = Stack([...])."
+    }
+  ]
+}

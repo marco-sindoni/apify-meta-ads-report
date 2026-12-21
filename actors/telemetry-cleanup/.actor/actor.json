@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "gmaps-report-telemetry-cleanup",
+  "title": "Google Maps Market Report: telemetry cleanup",
+  "description": "Private. Deletes the monthly telemetry datasets older than 6 months. Started by a monthly schedule.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 128,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

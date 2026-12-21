@@ -1,0 +1,113 @@
+{
+  "question": "Who should I call first to sell a website?",
+  "fixture": "newYork",
+  "language": "en",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [],
+        "gaps": [
+          "noWebsite"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([header, kpis, topCard, chartCard], \"column\", \"l\")\nheader = CardHeader(\"Who to call first\", \"Leads without a website, in priority order\")\nkpis = Stack([kpiLeads, kpiNoWeb, kpiTop], \"row\", \"m\", \"stretch\", \"start\", true)\nkpiLeads = Card([TextContent(\"Leads found\", \"small\"), TextContent(\"{{leads.metrics.leadCount}}\", \"large-heavy\")], \"sunk\")\nkpiNoWeb = Card([TextContent(\"Without a website\", \"small\"), TextContent(\"{{leads.metrics.noWebsite}}\", \"large-heavy\")], \"sunk\")\nkpiTop = Card([TextContent(\"Top lead score\", \"small\"), TextContent(\"{{leads.metrics.topScore}}\", \"large-heavy\")], \"sunk\")\ntopCard = Card([CardHeader(\"Call these first\", \"Highest scores, all lack a website\"), leadTable], \"card\")\nleadTable = Table([Col(\"Rank\", leads.all.rank, \"number\"), Col(\"Business\", leads.all.name), Col(\"Category\", leads.all.category), Col(\"Score\", leads.all.score, \"number\"), Col(\"Reviews\", leads.all.reviewsCount, \"number\"), Col(\"Rating\", leads.all.rating, \"number\"), Col(\"Phone\", leads.all.phone)])\nchartCard = Card([CardHeader(\"Leads by category\", \"Where the leads sit\"), categoryChart], \"card\")\ncategoryChart = HorizontalBarChart(leads.byCategory.label, [Series(\"Leads\", leads.byCategory.count)])",
+  "errors": [
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "leadTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "HorizontalBarChart.labels: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "categoryChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Series.values: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "categoryChart",
+      "kind": "member-of-non-query"
+    }
+  ]
+}

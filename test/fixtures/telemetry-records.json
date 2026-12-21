@@ -1,0 +1,2077 @@
+[
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Where should I open a new gym?",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-02T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Which hair salons should I contact first to sell websites?",
+    "language": "en",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "leads",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm-corrected",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "forbidden-expression"
+        ]
+      }
+    ],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-03T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "farmacie aperte la sera a Milano",
+    "language": "it",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "hours",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-04T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "rejected",
+    "stage": "validate",
+    "code": "not-google-maps",
+    "errorName": null,
+    "operatorRun": false,
+    "question": "quanti ristoranti per CAP?",
+    "language": null,
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-05T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": null,
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 84,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 84
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-06T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "dove manca un panificio?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "fallback",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "digits-in-text"
+        ]
+      },
+      {
+        "attempt": 2,
+        "codes": [
+          "digits-in-text"
+        ]
+      }
+    ],
+    "notes": [
+      "layout-fallback"
+    ],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-07T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Where should I open a new gym?",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-08T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "failed",
+    "stage": "acquire",
+    "code": "scraper-failed",
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Which hair salons should I contact first to sell websites?",
+    "language": null,
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-09T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "farmacie aperte la sera a Milano",
+    "language": "it",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 83,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "hours",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 83
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-10T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": true,
+    "question": null,
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 84,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm-corrected",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "forbidden-expression"
+        ]
+      }
+    ],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 84
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-11T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "restaurants with at least 1,000 reviews and rating under 4.5",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-12T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "dove manca un panificio?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-13T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Where should I open a new gym?",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-14T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Which hair salons should I contact first to sell websites?",
+    "language": "en",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 83,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "leads",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "fallback",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "digits-in-text"
+        ]
+      },
+      {
+        "attempt": 2,
+        "codes": [
+          "digits-in-text"
+        ]
+      }
+    ],
+    "notes": [
+      "layout-fallback"
+    ],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 83
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-15T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "rejected",
+    "stage": "validate",
+    "code": "not-google-maps",
+    "errorName": null,
+    "operatorRun": false,
+    "question": null,
+    "language": null,
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-16T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "quanti ristoranti per CAP?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-17T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "restaurants with at least 1,000 reviews and rating under 4.5",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-18T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "dove manca un panificio?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm-corrected",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "forbidden-expression"
+        ]
+      }
+    ],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-19T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "failed",
+    "stage": "acquire",
+    "code": "scraper-failed",
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Where should I open a new gym?",
+    "language": null,
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-20T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": true,
+    "question": null,
+    "language": "en",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 84,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "leads",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 84
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-21T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "farmacie aperte la sera a Milano",
+    "language": "it",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "hours",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-22T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "quanti ristoranti per CAP?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "fallback",
+    "layoutRejections": [
+      {
+        "attempt": 1,
+        "codes": [
+          "digits-in-text"
+        ]
+      },
+      {
+        "attempt": 2,
+        "codes": [
+          "digits-in-text"
+        ]
+      }
+    ],
+    "notes": [
+      "layout-fallback"
+    ],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.003,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-23T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "restaurants with at least 1,000 reviews and rating under 4.5",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-24T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "dove manca un panificio?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 83,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 83
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-25T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": null,
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 84,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 84
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-26T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "rejected",
+    "stage": "validate",
+    "code": "not-google-maps",
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Which hair salons should I contact first to sell websites?",
+    "language": null,
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-27T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "farmacie aperte la sera a Milano",
+    "language": "it",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "hours",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "quanti ristoranti per CAP?",
+    "language": "it",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-02T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "restaurants with at least 1,000 reviews and rating under 4.5",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 83,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "explore",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 83
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-03T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5
+    },
+    "outcome": "failed",
+    "stage": "acquire",
+    "code": "scraper-failed",
+    "errorName": null,
+    "operatorRun": true,
+    "question": null,
+    "language": null,
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": null,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": null,
+    "layout": null,
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {},
+    "basemap": null,
+    "reportBytes": null,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2026-12-04T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Where should I open a new gym?",
+    "language": "en",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 80,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "density",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.004,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 80
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-01-05T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "Which hair salons should I contact first to sell websites?",
+    "language": "en",
+    "source": {
+      "mode": "dataset"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 81,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "leads",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.005,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 81
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  },
+  {
+    "formatVersion": 1,
+    "actorVersion": "0.1.50",
+    "finishedAt": "2027-02-06T10:00:00.000Z",
+    "durationMs": 40000,
+    "timingsMs": {
+      "input": 5,
+      "acquire": 20000,
+      "validate": 100,
+      "compose": 9000,
+      "render": 900,
+      "deliver": 300
+    },
+    "outcome": "delivered",
+    "stage": "done",
+    "code": null,
+    "errorName": null,
+    "operatorRun": false,
+    "question": "farmacie aperte la sera a Milano",
+    "language": "it",
+    "source": {
+      "mode": "search",
+      "searchTerms": [
+        "gym"
+      ],
+      "location": "Bergamo, Italy"
+    },
+    "places": {
+      "requested": 100,
+      "analyzed": 82,
+      "rowsRead": 100,
+      "invalid": 0,
+      "permanentlyClosed": 2,
+      "temporarilyClosed": 1,
+      "duplicates": 0,
+      "overLimit": 0
+    },
+    "limitReduced": null,
+    "modules": [
+      {
+        "module": "hours",
+        "source": "llm",
+        "params": {}
+      }
+    ],
+    "refusedModules": [],
+    "uncoveredParts": [
+      "con parcheggio"
+    ],
+    "selection": "llm",
+    "layout": "llm",
+    "layoutRejections": [],
+    "notes": [],
+    "llm": {
+      "calls": [],
+      "totalCost": 0.002,
+      "totalInputTokens": 10000,
+      "totalOutputTokens": 1500
+    },
+    "charged": {
+      "report": 1,
+      "place-analyzed": 82
+    },
+    "basemap": "neutral",
+    "reportBytes": 900000,
+    "truncated": false
+  }
+]

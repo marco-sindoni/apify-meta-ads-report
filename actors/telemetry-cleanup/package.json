@@ -1,0 +1,16 @@
+{
+  "name": "gmaps-report-telemetry-cleanup",
+  "version": "0.1.0",
+  "description": "Deletes the monthly telemetry datasets of Google Maps Market Report after 6 months (spec 013)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "monthlyUsageCycle": {
+    "startAt": "2026-12-13T00:00:00.000Z",
+    "endAt": "2027-01-12T23:59:59.999Z"
+  },
+  "limits": {
+    "maxMonthlyUsageUsd": 6
+  },
+  "current": {
+    "monthlyUsageUsd": 5.305697423631231,
+    "monthlyActorComputeUnits": 1.503409166666667,
+    "monthlyExternalDataTransferGbytes": 0.038905407302081585,
+    "monthlyProxySerps": 0,
+    "monthlyUnblockerUnits": 0,
+    "monthlyResidentialProxyGbytes": 0,
+    "actorMemoryGbytes": 0,
+    "actorCount": 2,
+    "actorTaskCount": 0,
+    "scheduleCount": 1,
+    "activeActorJobCount": 0,
+    "teamAccountSeatCount": 1
+  }
+}

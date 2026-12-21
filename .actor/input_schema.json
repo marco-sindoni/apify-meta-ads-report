@@ -1,0 +1,48 @@
+{
+  "title": "Google Maps Market Report input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "question": {
+      "title": "Question",
+      "type": "string",
+      "description": "What do you want to know? E.g. \"Where should I open a new gym?\" or \"Which hair salons should I contact first to sell websites?\" Questions are logged anonymously to improve the service (see Privacy in the README).",
+      "editor": "textarea",
+      "maxLength": 500,
+      "prefill": "Which pizzerias without a website should I contact first?"
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Places to search on Google Maps, e.g. [\"gym\"]. Requires a location. Ignored when an existing dataset ID is given. Google Maps is always searched in English.",
+      "editor": "stringList",
+      "prefill": ["pizza"],
+      "sectionCaption": "Search Google Maps"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Area to search, e.g. \"Bergamo, Italy\". Required with search terms.",
+      "editor": "textfield",
+      "prefill": "Bergamo, Italy"
+    },
+    "maxPlaces": {
+      "title": "Maximum places",
+      "type": "integer",
+      "description": "Upper limit of places to scrape and analyze, in total across all search terms. Keeps the cost predictable: 100 places cost about $0.25 for the report plus about $0.40 for Google Maps Scraper with a new search (free-plan prices, see \"How much does it cost\" in the README). With an existing dataset, at most twice this many rows are read.",
+      "default": 100,
+      "prefill": 20,
+      "minimum": 10,
+      "maximum": 1000
+    },
+    "datasetId": {
+      "title": "Existing dataset ID",
+      "type": "string",
+      "resourceType": "dataset",
+      "resourcePermissions": ["READ"],
+      "description": "Optional: ID (or \"username~dataset-name\") of a dataset already produced by Google Maps Scraper. When set, no new scraping is done and search terms are ignored: a 100-place report then costs about $0.25 (free-plan prices).",
+      "sectionCaption": "Use existing data"
+    }
+  },
+  "required": []
+}

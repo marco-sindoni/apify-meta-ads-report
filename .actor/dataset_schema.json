@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "summary": {
+      "title": "Summary",
+      "transformation": {
+        "fields": ["query", "placesAnalyzed", "keyFindings", "reportUrl", "detailsUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Question",
+            "format": "text"
+          },
+          "placesAnalyzed": {
+            "label": "Places analyzed",
+            "format": "number"
+          },
+          "keyFindings": {
+            "label": "Key findings",
+            "format": "array"
+          },
+          "reportUrl": {
+            "label": "Interactive report",
+            "format": "link"
+          },
+          "detailsUrl": {
+            "label": "Details (JSON)",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

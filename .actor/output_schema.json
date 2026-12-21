@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Maps Market Report output",
+  "properties": {
+    "report": {
+      "type": "string",
+      "title": "Interactive report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/report.html"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Summary",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=summary"
+    },
+    "details": {
+      "type": "string",
+      "title": "Place details (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/places.json"
+    }
+  }
+}

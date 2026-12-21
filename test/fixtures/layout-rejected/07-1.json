@@ -1,0 +1,47 @@
+{
+  "question": "pizzerie con la scheda non rivendicata",
+  "fixture": "newYork",
+  "language": "it",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [
+          "Pizza restaurant",
+          "Pizza Takeout",
+          "Pizza delivery"
+        ],
+        "gaps": [
+          "unclaimed"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([header, kpis, noLeadsCallout, gapChart])\nheader = CardHeader(\"Lead priorities\", \"Pizzerie con la scheda Google non rivendicata\")\nkpis = Stack([leadsKpi, analyzedKpi, unclaimedKpi], \"row\", \"m\", \"start\", \"start\", true)\nleadsKpi = Card([TextContent(\"Lead trovati\", \"small\"), TextContent(\"{{leads.metrics.leadCount}}\", \"large-heavy\")], \"sunk\")\nanalyzedKpi = Card([TextContent(\"Attività analizzate\", \"small\"), TextContent(\"{{leads.metrics.placesAnalyzed}}\", \"large-heavy\")], \"sunk\")\nunclaimedKpi = Card([TextContent(\"Schede non rivendicate\", \"small\"), TextContent(\"{{leads.metrics.unclaimed}}\", \"large-heavy\")], \"sunk\")\nnoLeadsCallout = Callout(\"warning\", \"Nessun lead trovato\", \"Nessuna pizzeria con scheda Google non rivendicata nei dati analizzati: {{leads.metrics.excludedByCategory}} attività sono state escluse dal filtro sulle categorie.\")\ngapChart = Card([CardHeader(\"Lead per tipo di lacuna\", \"Scheda non rivendicata\"), HorizontalBarChart(leads.byGap.label, [Series(\"Lead\", leads.byGap.count)])])",
+  "errors": [
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "HorizontalBarChart.labels: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "gapChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Series.values: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "gapChart",
+      "kind": "member-of-non-query"
+    }
+  ]
+}

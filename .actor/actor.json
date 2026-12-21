@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "google-maps-market-report",
+  "title": "Google Maps Market Report: Gaps, Leads & Opening Hours",
+  "description": "Turns Google Maps Scraper data into an interactive AI report: underserved areas, prioritized leads and uncovered opening hours.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,59 @@
+{
+  "question": "farmacie senza sito web, e quante farmacie ci sono per CAP",
+  "fixture": "milano",
+  "language": "it",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [
+          "Farmacia"
+        ],
+        "gaps": [
+          "noWebsite"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    },
+    {
+      "runId": "explore",
+      "module": "explore",
+      "params": {
+        "categories": [
+          "Farmacia"
+        ],
+        "groupBy": "postalCode",
+        "sortBy": "count",
+        "order": "desc",
+        "minGroupSize": 1,
+        "topK": 10
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([intro, leadsCard, capCard], \"column\", \"l\")\n\nintro = TextContent(\"Farmacie senza sito web e distribuzione per CAP\", \"large-heavy\")\n\nleadsMetricA = Card([TextContent(\"Leads senza sito web\", \"small\"), TextContent(\"{{leads.metrics.noWebsite}}\", \"large-heavy\")], \"sunk\")\nleadsMetricB = Card([TextContent(\"Farmacie analizzate\", \"small\"), TextContent(\"{{leads.metrics.placesAnalyzed}}\", \"large-heavy\")], \"sunk\")\nleadsMetrics = Stack([leadsMetricA, leadsMetricB], \"row\", \"m\", \"stretch\", \"start\", true)\n\nleadsTable = Table([Col(\"Nome\", leads.all.name), Col(\"Punteggio\", leads.all.score, \"number\"), Col(\"Recensioni\", leads.all.reviewsCount, \"number\"), Col(\"Valutazione\", leads.all.rating, \"number\")])\nleads = Query(\"get_report_data\", {key: \"leads.all\"}, [])\nleadsCard = Card([CardHeader(\"Farmacie senza sito web\", \"Priorità di contatto\"), leadsMetrics, leadsTable])\n\ncapRows = Query(\"get_report_data\", {key: \"explore.groups\"}, [])\ncapChart = HorizontalBarChart(capRows.label, [Series(\"Farmacie\", capRows.count)])\ncapTable = Table([Col(\"CAP\", capRows.label), Col(\"Farmacie\", capRows.count, \"number\"), Col(\"Quota\", capRows.share, \"number\"), Col(\"Valutazione media\", capRows.avgRating, \"number\")])\ncapCard = Card([CardHeader(\"Farmacie per CAP\", \"Distribuzione sul totale analizzato\"), capChart, capTable])",
+  "errors": [
+    {
+      "code": "unknown-field",
+      "message": "Col.data: \"leads.all\" has no field \"all\". Available fields: rank, name, category, score, gaps, contact, reviewsCount, rating, phone, website, possibleChain, lat, lng, id.",
+      "statementId": "leadsTable"
+    },
+    {
+      "code": "unknown-field",
+      "message": "Col.data: \"leads.all\" has no field \"all\". Available fields: rank, name, category, score, gaps, contact, reviewsCount, rating, phone, website, possibleChain, lat, lng, id.",
+      "statementId": "leadsTable"
+    },
+    {
+      "code": "unknown-field",
+      "message": "Col.data: \"leads.all\" has no field \"all\". Available fields: rank, name, category, score, gaps, contact, reviewsCount, rating, phone, website, possibleChain, lat, lng, id.",
+      "statementId": "leadsTable"
+    },
+    {
+      "code": "unknown-field",
+      "message": "Col.data: \"leads.all\" has no field \"all\". Available fields: rank, name, category, score, gaps, contact, reviewsCount, rating, phone, website, possibleChain, lat, lng, id.",
+      "statementId": "leadsTable"
+    }
+  ]
+}

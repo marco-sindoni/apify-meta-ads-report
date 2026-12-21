@@ -1,0 +1,172 @@
+{
+  "question": "Who should I call first?",
+  "fixture": "newYork",
+  "language": "en",
+  "runs": [
+    {
+      "runId": "leads",
+      "module": "leads",
+      "params": {
+        "categories": [],
+        "gaps": [
+          "noWebsite",
+          "unclaimed",
+          "noPhone",
+          "noHours",
+          "lowRating"
+        ],
+        "minReviews": 0,
+        "topK": 10
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([header, kpiRow, priorityCard, gapCard, categoryCard, mapCard, notesCard], \"column\", \"l\")\n\nheader = CardHeader(\"Who to call first\", \"Top lead priorities from the leads run\")\n\nkpiLeads = Card([TextContent(\"Leads found\", \"small\"), TextContent(\"{{leads.metrics.leadCount}}\", \"large-heavy\")], \"sunk\")\nkpiTop = Card([TextContent(\"Highest score\", \"small\"), TextContent(\"{{leads.metrics.topScore}}\", \"large-heavy\")], \"sunk\")\nkpiNoContact = Card([TextContent(\"No phone and no website\", \"small\"), TextContent(\"{{leads.metrics.noContact}}\", \"large-heavy\")], \"sunk\")\nkpiRow = Stack([kpiLeads, kpiTop, kpiNoContact], \"row\", \"m\", \"stretch\", \"start\", true)\n\npriorityTable = Table([Col(\"Rank\", leads.all.rank, \"number\"), Col(\"Name\", leads.all.name), Col(\"Category\", leads.all.category), Col(\"Score\", leads.all.score, \"number\"), Col(\"Gaps\", leads.all.gaps), Col(\"Phone\", leads.all.phone), Col(\"Website\", leads.all.website), Col(\"Rating\", leads.all.rating, \"number\"), Col(\"Reviews\", leads.all.reviewsCount, \"number\")])\npriorityCard = Card([CardHeader(\"Call order\", \"Leads in priority order, highest score first\"), priorityTable])\n\ngapChart = HorizontalBarChart(leads.byGap.label, [Series(\"Leads\", leads.byGap.count)])\ngapCard = Card([CardHeader(\"Gaps behind the leads\", \"How many leads show each gap\"), gapChart])\n\ncategoryChart = HorizontalBarChart(leads.byCategory.label, [Series(\"Leads\", leads.byCategory.count)])\ncategoryCard = Card([CardHeader(\"Leads by category\", \"Where the leads cluster\"), categoryChart])\n\nmapCard = Card([CardHeader(\"Where the leads are\", \"Map of the lead locations\"), PlaceMap(leads.all, \"Lead locations\")])\n\nnotesCard = Callout(\"info\", \"Start with the top rows\", \"Call the highest-score leads first; rows with no phone and no website are the hardest to reach. {{leads.metrics.possibleChains}} leads may be part of chains and deserve a quick check.\")",
+  "errors": [
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"leads\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "priorityTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "HorizontalBarChart.labels: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "gapChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Series.values: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "gapChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "HorizontalBarChart.labels: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "categoryChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Series.values: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "categoryChart",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "invalid-map",
+      "message": "PlaceMap needs a whole table Query with lat and lng columns, e.g. PlaceMap(q) with q reading one of: leads.all.",
+      "statementId": "mapCard"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "PlaceMap.rows: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "mapCard",
+      "kind": "member-of-non-query"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+import type { ComponentRenderProps } from '@openuidev/react-lang';
+import { useMemo, useState, type ReactNode } from 'react';
+import type { NumberFormat } from '../../../modules/types.js';
+import { formatNumber } from '../../format.js';
+import { fillText } from '../../texts.js';
+import { asArray, textOf, useReport } from '../context.js';
+import { ExternalLink, safeHref } from '../markdown.js';
+import { PAGE_SIZE } from './chart-data.js';
+
+interface ColNode {
+    props?: { label?: string; data?: unknown; type?: string; format?: NumberFormat };
+}
+
+interface Column {
+    label: string;
+    data: unknown[];
+    numeric: boolean;
+    format?: NumberFormat;
+}
+
+const isMissing = (v: unknown) => v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v));
+
+/** Sort on the raw value; missing values always last (FR-020). */
+export function compareCells(a: unknown, b: unknown, direction: 1 | -1): number {
+    const ma = isMissing(a);
+    const mb = isMissing(b);
+    if (ma || mb) return ma === mb ? 0 : ma ? 1 : -1;
+    if (typeof a === 'number' && typeof b === 'number') return (a - b) * direction;
+    return textOf(a).localeCompare(textOf(b)) * direction;
+}
+
+function Cell({ value, column }: { value: unknown; column: Column }): ReactNode {
+    const { numberLocale } = useReport();
+    if (isMissing(value)) return <span className="r-missing">—</span>;
+    if (column.numeric && typeof value === 'number') return formatNumber(value, column.format, numberLocale);
+    if (typeof value === 'boolean') return value ? '✓' : '';
+    const text = textOf(value);
+    const href = typeof value === 'string' ? safeHref(value) : undefined;
+    if (href)
+        return <ExternalLink href={href}>{text.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}</ExternalLink>;
+    return text;
+}
+
+export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
+    const { texts } = useReport();
+    const columns: Column[] = useMemo(
+        () =>
+            (props.columns ?? [])
+                .filter((c) => c?.props)
+                .map((c) => {
+                    const data = asArray(c.props!.data);
+                    const format = c.props!.format;
+                    const numeric =
+                        !!format ||
+                        (c.props!.type === 'number' && data.every((v) => isMissing(v) || typeof v === 'number'));
+                    return { label: c.props!.label ?? '', data, numeric, ...(format ? { format } : {}) };
+                }),
+        [props.columns],
+    );
+    const [sort, setSort] = useState<{ col: number; dir: 1 | -1 } | null>(null);
+    const [page, setPage] = useState(0);
+    const rowCount = columns.reduce((n, c) => Math.max(n, c.data.length), 0);
+
+    const order = useMemo(() => {
+        const idx = Array.from({ length: rowCount }, (_, i) => i);
+        if (sort) {
+            const data = columns[sort.col]?.data ?? [];
+            idx.sort((a, b) => compareCells(data[a], data[b], sort.dir) || a - b);
+        }
+        return idx;
+    }, [rowCount, sort, columns]);
+
+    if (columns.length === 0 || rowCount === 0) return <p className="r-empty">{texts['table.empty']}</p>;
+
+    const pages = Math.ceil(rowCount / PAGE_SIZE);
+    const current = Math.min(page, pages - 1);
+    const visible = order.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
+    const toggle = (col: number) => {
+        setPage(0);
+        setSort((s) => {
+            if (s?.col !== col) return { col, dir: columns[col]?.numeric ? -1 : 1 };
+            return { col, dir: s.dir === 1 ? -1 : 1 };
+        });
+    };
+
+    return (
+        <div className="r-table-wrap">
+            <div className="r-table-scroll">
+                <table className="r-table">
+                    <thead>
+                        <tr>
+                            {columns.map((c, i) => (
+                                <th
+                                    key={i}
+                                    className={c.numeric ? 'r-num' : undefined}
+                                    aria-sort={sort?.col === i ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => toggle(i)}
+                                        title={fillText(texts['table.sort'], { column: c.label })}
+                                    >
+                                        {c.label}
+                                        <span className="r-sort" aria-hidden="true">
+                                            {sort?.col === i ? (sort.dir === 1 ? '▲' : '▼') : ''}
+                                        </span>
+                                    </button>
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {visible.map((row) => (
+                            <tr key={row}>
+                                {columns.map((c, i) => {
+                                    const value = c.data[row];
+                                    return (
+                                        <td
+                                            key={i}
+                                            className={c.numeric ? 'r-num' : undefined}
+                                            title={c.numeric ? undefined : textOf(value) || undefined}
+                                        >
+                                            <Cell value={value} column={c} />
+                                        </td>
+                                    );
+                                })}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            {pages > 1 ? (
+                <div className="r-pager">
+                    <button type="button" disabled={current === 0} onClick={() => setPage(current - 1)}>
+                        {texts['table.previous']}
+                    </button>
+                    <span>{fillText(texts['table.page'], { page: String(current + 1), pages: String(pages) })}</span>
+                    <button type="button" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>
+                        {texts['table.next']}
+                    </button>
+                </div>
+            ) : null}
+        </div>
+    );
+}

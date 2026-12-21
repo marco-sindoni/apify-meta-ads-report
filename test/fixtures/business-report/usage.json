@@ -1,0 +1,472 @@
+{
+  "usageCycle": {
+    "startAt": "2026-12-13T00:00:00.000Z",
+    "endAt": "2027-01-12T23:59:59.999Z"
+  },
+  "monthlyServiceUsage": {
+    "ACTOR_COMPUTE_UNITS": {
+      "quantity": 1.503409166666667,
+      "baseAmountUsd": 0.30068183333333337,
+      "baseUnitPriceUsd": 0.19999999999999998,
+      "amountAfterVolumeDiscountUsd": 0.30068183333333337,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 1.503409166666667,
+          "unitPriceUsd": 0.19999999999999998,
+          "priceUsd": 0.30068183333333337
+        }
+      ]
+    },
+    "DATASET_READS": {
+      "quantity": 16583,
+      "baseAmountUsd": 0.0066332,
+      "baseUnitPriceUsd": 4e-07,
+      "amountAfterVolumeDiscountUsd": 0.0066332,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 16583,
+          "unitPriceUsd": 4e-07,
+          "priceUsd": 0.0066332
+        }
+      ]
+    },
+    "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+      "quantity": 0.03414090733636194,
+      "baseAmountUsd": 3.414090733636194e-05,
+      "baseUnitPriceUsd": 0.001,
+      "amountAfterVolumeDiscountUsd": 3.414090733636194e-05,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 0.03414090733636194,
+          "unitPriceUsd": 0.001,
+          "priceUsd": 3.414090733636194e-05
+        }
+      ]
+    },
+    "DATASET_WRITES": {
+      "quantity": 837,
+      "baseAmountUsd": 0.004185,
+      "baseUnitPriceUsd": 5e-06,
+      "amountAfterVolumeDiscountUsd": 0.004185,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 837,
+          "unitPriceUsd": 5e-06,
+          "priceUsd": 0.004185
+        }
+      ]
+    },
+    "DATA_TRANSFER_EXTERNAL_GBYTES": {
+      "quantity": 0.038905407302081585,
+      "baseAmountUsd": 0.007781081460416317,
+      "baseUnitPriceUsd": 0.19999999999999998,
+      "amountAfterVolumeDiscountUsd": 0.007781081460416317,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 0.038905407302081585,
+          "unitPriceUsd": 0.19999999999999998,
+          "priceUsd": 0.007781081460416317
+        }
+      ]
+    },
+    "DATA_TRANSFER_INTERNAL_GBYTES": {
+      "quantity": 0.0613649832084775,
+      "baseAmountUsd": 0.003068249160423875,
+      "baseUnitPriceUsd": 0.05,
+      "amountAfterVolumeDiscountUsd": 0.003068249160423875,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 0.0613649832084775,
+          "unitPriceUsd": 0.05,
+          "priceUsd": 0.003068249160423875
+        }
+      ]
+    },
+    "KEY_VALUE_STORE_LISTS": {
+      "quantity": 13,
+      "baseAmountUsd": 0.00065,
+      "baseUnitPriceUsd": 4.9999999999999996e-05,
+      "amountAfterVolumeDiscountUsd": 0.00065,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 13,
+          "unitPriceUsd": 4.9999999999999996e-05,
+          "priceUsd": 0.00065
+        }
+      ]
+    },
+    "KEY_VALUE_STORE_READS": {
+      "quantity": 357,
+      "baseAmountUsd": 0.0017850000000000001,
+      "baseUnitPriceUsd": 5e-06,
+      "amountAfterVolumeDiscountUsd": 0.0017850000000000001,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 357,
+          "unitPriceUsd": 5e-06,
+          "priceUsd": 0.0017850000000000001
+        }
+      ]
+    },
+    "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+      "quantity": 1.013272318213494,
+      "baseAmountUsd": 0.0010132723182134941,
+      "baseUnitPriceUsd": 0.0010000000000000002,
+      "amountAfterVolumeDiscountUsd": 0.0010132723182134941,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 1.013272318213494,
+          "unitPriceUsd": 0.0010000000000000002,
+          "priceUsd": 0.0010132723182134941
+        }
+      ]
+    },
+    "KEY_VALUE_STORE_WRITES": {
+      "quantity": 615,
+      "baseAmountUsd": 0.03075,
+      "baseUnitPriceUsd": 5e-05,
+      "amountAfterVolumeDiscountUsd": 0.030750000000000003,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 615,
+          "unitPriceUsd": 5e-05,
+          "priceUsd": 0.030750000000000003
+        }
+      ]
+    },
+    "PAID_ACTORS_PER_EVENT": {
+      "quantity": 4.9491000000000005,
+      "baseAmountUsd": 4.9491000000000005,
+      "baseUnitPriceUsd": 1,
+      "amountAfterVolumeDiscountUsd": 4.9491000000000005,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 4.9491000000000005,
+          "unitPriceUsd": 1,
+          "priceUsd": 4.9491000000000005
+        }
+      ]
+    },
+    "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+      "quantity": 0.003911612876789444,
+      "baseAmountUsd": 1.5646451507157778e-05,
+      "baseUnitPriceUsd": 0.004,
+      "amountAfterVolumeDiscountUsd": 1.5646451507157778e-05,
+      "priceTiers": [
+        {
+          "quantityAbove": 0,
+          "discountPercent": 0,
+          "tierQuantity": 0.003911612876789444,
+          "unitPriceUsd": 0.004,
+          "priceUsd": 1.5646451507157778e-05
+        }
+      ]
+    }
+  },
+  "dailyServiceUsages": [
+    {
+      "date": "2026-12-13T00:00:00.000Z",
+      "serviceUsage": {
+        "PAID_ACTORS_PER_EVENT": {
+          "quantity": 1.3006,
+          "baseAmountUsd": 1.3006
+        },
+        "DATASET_READS": {
+          "quantity": 1200,
+          "baseAmountUsd": 0.00047999999999999996
+        },
+        "KEY_VALUE_STORE_READS": {
+          "quantity": 15,
+          "baseAmountUsd": 7.500000000000001e-05
+        },
+        "KEY_VALUE_STORE_LISTS": {
+          "quantity": 10,
+          "baseAmountUsd": 0.0005
+        },
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 0.002034069038927555,
+          "baseAmountUsd": 0.000406813807785511
+        },
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.00025064313718000004,
+          "baseAmountUsd": 2.5064313718000003e-07
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.00013884980931499997,
+          "baseAmountUsd": 5.553992372599999e-07
+        },
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0008855203800375,
+          "baseAmountUsd": 8.855203800375001e-07
+        }
+      },
+      "totalUsageCreditsUsd": 1.30206350537054
+    },
+    {
+      "date": "2026-12-14T00:00:00.000Z",
+      "serviceUsage": {
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0010000820660791667,
+          "baseAmountUsd": 1.0000820660791668e-06
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0005442072159025,
+          "baseAmountUsd": 2.17682886361e-06
+        },
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0034883949484424996,
+          "baseAmountUsd": 3.4883949484424996e-06
+        },
+        "DATASET_READS": {
+          "quantity": 150,
+          "baseAmountUsd": 5.9999999999999995e-05
+        },
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 4.7927722334861755e-05,
+          "baseAmountUsd": 9.585544466972352e-06
+        }
+      },
+      "totalUsageCreditsUsd": 7.625085034510402e-05
+    },
+    {
+      "date": "2026-12-15T00:00:00.000Z",
+      "serviceUsage": {
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0010153899897375,
+          "baseAmountUsd": 1.0153899897375e-06
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0005525372148075,
+          "baseAmountUsd": 2.21014885923e-06
+        },
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0035417906500274997,
+          "baseAmountUsd": 3.5417906500274996e-06
+        },
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 0.00014733150601387024,
+          "baseAmountUsd": 2.946630120277405e-05
+        },
+        "DATASET_READS": {
+          "quantity": 100,
+          "baseAmountUsd": 3.9999999999999996e-05
+        }
+      },
+      "totalUsageCreditsUsd": 7.623363070176904e-05
+    },
+    {
+      "date": "2026-12-16T00:00:00.000Z",
+      "serviceUsage": {
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0033606554342299998,
+          "baseAmountUsd": 3.3606554342299997e-06
+        },
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0009634606401277777,
+          "baseAmountUsd": 9.634606401277778e-07
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0005242792070566667,
+          "baseAmountUsd": 2.097116828226667e-06
+        }
+      },
+      "totalUsageCreditsUsd": 6.421232902584445e-06
+    },
+    {
+      "date": "2026-12-17T00:00:00.000Z",
+      "serviceUsage": {
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0035822189357525005,
+          "baseAmountUsd": 3.5822189357525006e-06
+        },
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0010269803068069447,
+          "baseAmountUsd": 1.0269803068069448e-06
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0005588442313991666,
+          "baseAmountUsd": 2.2353769255966664e-06
+        }
+      },
+      "totalUsageCreditsUsd": 6.844576168156111e-06
+    },
+    {
+      "date": "2026-12-18T00:00:00.000Z",
+      "serviceUsage": {
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.004008153513439722,
+          "baseAmountUsd": 4.008153513439722e-06
+        },
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.02850852610909639,
+          "baseAmountUsd": 2.850852610909639e-05
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0005540741458052778,
+          "baseAmountUsd": 2.216296583221111e-06
+        },
+        "DATASET_READS": {
+          "quantity": 3560,
+          "baseAmountUsd": 0.001424
+        },
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 0.0027441252022981644,
+          "baseAmountUsd": 0.0005488250404596329
+        },
+        "DATA_TRANSFER_INTERNAL_GBYTES": {
+          "quantity": 0.011505392380058765,
+          "baseAmountUsd": 0.0005752696190029383
+        },
+        "PAID_ACTORS_PER_EVENT": {
+          "quantity": 0.7749000000000001,
+          "baseAmountUsd": 0.7749000000000001
+        },
+        "ACTOR_COMPUTE_UNITS": {
+          "quantity": 0.2968738888888889,
+          "baseAmountUsd": 0.059374777777777776
+        },
+        "KEY_VALUE_STORE_READS": {
+          "quantity": 53,
+          "baseAmountUsd": 0.00026500000000000004
+        },
+        "KEY_VALUE_STORE_WRITES": {
+          "quantity": 116,
+          "baseAmountUsd": 0.0058000000000000005
+        },
+        "DATASET_WRITES": {
+          "quantity": 317,
+          "baseAmountUsd": 0.001585
+        }
+      },
+      "totalUsageCreditsUsd": 0.8445076054134462
+    },
+    {
+      "date": "2026-12-19T00:00:00.000Z",
+      "serviceUsage": {
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.4166918971750406,
+          "baseAmountUsd": 0.00041669189717504065
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0006073575994222221,
+          "baseAmountUsd": 2.4294303976888885e-06
+        },
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.008522001958041666,
+          "baseAmountUsd": 8.522001958041667e-06
+        },
+        "DATASET_READS": {
+          "quantity": 10844,
+          "baseAmountUsd": 0.0043376
+        },
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 0.011628225445747375,
+          "baseAmountUsd": 0.002325645089149475
+        },
+        "PAID_ACTORS_PER_EVENT": {
+          "quantity": 2.7145,
+          "baseAmountUsd": 2.7145
+        },
+        "DATASET_WRITES": {
+          "quantity": 476,
+          "baseAmountUsd": 0.00238
+        },
+        "KEY_VALUE_STORE_READS": {
+          "quantity": 159,
+          "baseAmountUsd": 0.000795
+        },
+        "KEY_VALUE_STORE_WRITES": {
+          "quantity": 361,
+          "baseAmountUsd": 0.01805
+        },
+        "ACTOR_COMPUTE_UNITS": {
+          "quantity": 1.0294630555555557,
+          "baseAmountUsd": 0.20589261111111115
+        },
+        "DATA_TRANSFER_INTERNAL_GBYTES": {
+          "quantity": 0.03705649171024561,
+          "baseAmountUsd": 0.0018528245855122805
+        }
+      },
+      "totalUsageCreditsUsd": 2.950561324115304
+    },
+    {
+      "date": "2026-12-20T00:00:00.000Z",
+      "serviceUsage": {
+        "DATA_TRANSFER_EXTERNAL_GBYTES": {
+          "quantity": 0.022303728386759758,
+          "baseAmountUsd": 0.004460745677351952
+        },
+        "KEY_VALUE_STORE_READS": {
+          "quantity": 130,
+          "baseAmountUsd": 0.0006500000000000001
+        },
+        "KEY_VALUE_STORE_WRITES": {
+          "quantity": 138,
+          "baseAmountUsd": 0.006900000000000001
+        },
+        "ACTOR_COMPUTE_UNITS": {
+          "quantity": 0.17707222222222224,
+          "baseAmountUsd": 0.03541444444444445
+        },
+        "DATASET_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.006752171516390555,
+          "baseAmountUsd": 6.752171516390555e-06
+        },
+        "KEY_VALUE_STORE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.5638153387894256,
+          "baseAmountUsd": 0.0005638153387894256
+        },
+        "REQUEST_QUEUE_TIMED_STORAGE_GBYTE_HOURS": {
+          "quantity": 0.0004314634530811111,
+          "baseAmountUsd": 1.7258538123244443e-06
+        },
+        "DATA_TRANSFER_INTERNAL_GBYTES": {
+          "quantity": 0.012803099118173122,
+          "baseAmountUsd": 0.0006401549559086561
+        },
+        "PAID_ACTORS_PER_EVENT": {
+          "quantity": 0.15910000000000002,
+          "baseAmountUsd": 0.15910000000000002
+        },
+        "DATASET_READS": {
+          "quantity": 729,
+          "baseAmountUsd": 0.0002916
+        },
+        "DATASET_WRITES": {
+          "quantity": 44,
+          "baseAmountUsd": 0.00022
+        },
+        "KEY_VALUE_STORE_LISTS": {
+          "quantity": 3,
+          "baseAmountUsd": 0.00015000000000000001
+        }
+      },
+      "totalUsageCreditsUsd": 0.20839923844182323
+    }
+  ],
+  "totalUsageCreditsUsdBeforeVolumeDiscount": 5.305697423631231,
+  "totalUsageCreditsUsdAfterVolumeDiscount": 5.305697423631231
+}

@@ -1,0 +1,81 @@
+{
+  "question": "Which neighborhood has the fewest restaurants?",
+  "fixture": "newYork",
+  "language": "en",
+  "runs": [
+    {
+      "runId": "density",
+      "module": "density",
+      "params": {
+        "categories": [
+          "Restaurant"
+        ],
+        "topK": 5
+      }
+    }
+  ],
+  "attempt": 1,
+  "program": "root = Stack([header, answerCard, rankingCard, notesCard], \"column\", \"l\")\n\nheader = CardHeader(\"Underserved zones\", \"Restaurant\")\n\ntopZone = density.ranking[0]\nanswerCard = Card([TextContent(\"Based on the collected places, the zones with the fewest restaurants are the most underserved. The two top-ranked zones have no restaurant offer at all.\", \"default\"), Callout(\"info\", \"Relative measure\", \"Zones are compared only with the rest of the collected area, since no population data is available.\", true)])\n\nrankingTable = Table([Col(\"Rank\", density.ranking.rank, \"number\"), Col(\"Zone\", density.ranking.label), Col(\"Score\", density.ranking.score, \"number\"), Col(\"Restaurants\", density.ranking.offer, \"number\"), Col(\"Other places\", density.ranking.context, \"number\"), Col(\"Reasons\", density.ranking.reasons)])\nrankingCard = Card([CardHeader(\"Most underserved zones\", \"Ranked by score\"), rankingTable])\n\ngapsNote = Callout(\"warning\", \"Possible gaps\", \"{{density.metrics.possibleGaps}} empty zones are surrounded by zones with places. They may be parks or water, so check them before drawing conclusions.\", true)\nnotesCard = Card([gapsNote, TextContent(\"Analyzed {{density.metrics.placesAnalyzed}} places, of which {{density.metrics.offerPlaces}} are restaurants and {{density.metrics.contextPlaces}} are other places.\", \"small\")])",
+  "errors": [
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "unresolved-reference",
+      "message": "\"density\" is used but never defined: define it or remove the reference."
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    },
+    {
+      "code": "forbidden-expression",
+      "message": "Col.data: only fields of a Query result are allowed (e.g. q.name).",
+      "statementId": "rankingTable",
+      "kind": "member-of-non-query"
+    }
+  ]
+}
