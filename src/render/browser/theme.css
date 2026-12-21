@@ -293,6 +293,19 @@ a {
     font-size: 0.85rem;
     color: var(--r-muted);
 }
+.r-pager button {
+    font: inherit;
+    border: 1px solid var(--r-border);
+    background: var(--r-card-bg);
+    color: var(--r-text);
+    border-radius: 6px;
+    padding: 3px 10px;
+    cursor: pointer;
+}
+.r-pager button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
 /* Charts */
 .r-chart {
     margin: 0;
@@ -486,38 +499,6 @@ a {
         grid-template-columns: minmax(70px, 40%) 1fr auto;
     }
 }
-@media screen and (max-width: 600px) {
-    .r-stacked,
-    .r-stacked tbody,
-    .r-stacked tr {
-        display: block;
-    }
-    .r-stacked thead {
-        display: none;
-    }
-    .r-stacked tr {
-        padding: 10px 0;
-        border-bottom: 1px solid var(--r-border);
-    }
-    .r-stacked td,
-    .r-stacked td.r-num,
-    .r-stacked td.r-long {
-        display: grid;
-        grid-template-columns: 38% 1fr;
-        gap: 8px;
-        min-width: 0;
-        max-width: none;
-        padding: 3px 0;
-        border: 0;
-        text-align: left;
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
-    .r-stacked td::before {
-        content: attr(data-label);
-        color: var(--r-muted);
-    }
-}
 @media print {
     html,
     body {
@@ -530,5 +511,82 @@ a {
     .r-table th,
     .r-table td {
         white-space: normal;
+    }
+}
+/* Phones: narrower wrapping columns with the name always in sight; tables with ad texts become one card per ad. */
+@media screen and (max-width: 600px) {
+    .r-table th,
+    .r-table td {
+        white-space: normal;
+        max-width: 150px;
+        padding: 6px;
+        overflow-wrap: break-word;
+        vertical-align: top;
+    }
+    .r-table td.r-num,
+    .r-table td.r-link {
+        white-space: nowrap;
+    }
+    .r-table td.r-long {
+        min-width: 200px;
+        max-width: 240px;
+    }
+    .r-table th button {
+        text-align: inherit;
+    }
+    .r-hbar-label {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+    .r-table th.r-name,
+    .r-table td.r-name {
+        position: sticky;
+        left: 0;
+        min-width: 110px;
+        max-width: 150px;
+        z-index: 1;
+        background: var(--r-card-bg);
+        box-shadow: 1px 0 0 var(--r-border);
+    }
+    .r-cards,
+    .r-cards tbody,
+    .r-cards tr {
+        display: block;
+    }
+    .r-cards thead {
+        display: none;
+    }
+    .r-cards tr {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--r-border);
+    }
+    .r-table.r-cards td,
+    .r-table.r-cards td.r-num,
+    .r-table.r-cards td.r-link,
+    .r-table.r-cards td.r-long {
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        gap: 8px;
+        min-width: 0;
+        max-width: none;
+        padding: 3px 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .r-cards td::before {
+        content: attr(data-label);
+        color: var(--r-muted);
+    }
+    .r-table.r-cards td.r-name {
+        position: static;
+        min-width: 0;
+        max-width: none;
+        box-shadow: none;
+        font-weight: 600;
+    }
+    .r-table.r-cards td.r-name::before {
+        font-weight: 400;
     }
 }

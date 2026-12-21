@@ -16,10 +16,10 @@ const OFFER_PATTERNS: Record<OfferCode, Patterns> = {
         /\bup to \d{1,2}\s?%/u,
         /\d{1,2}\s?% del prezzo|metà prezzo|half price/u,
     ],
+    // A price, not an amount off ("save $50", "$50 off") nor an order threshold ("free shipping over $75").
     priceShown: [
-        /[€$£]\s?\d+([.,]\d{1,2})?/u,
-        /\d+([.,]\d{1,2})?\s?(€|\$|£|(eur|euro|usd|gbp)\b)/u,
-        /\b(da|a partire da|from|only|solo|desde|ab|dès|à partir de)\s\d+([.,]\d{1,2})?\s?(€|\$|£)/u,
+        /(?<!\b(?:save|over|above|spend|risparmi\w*|oltre|sopra|spendi|ahorra|spare|ab einem wert von)\s(?:up to\s|fino a\s|i\s)?)(?<![\d.,])[€$£]\s?\d[\d.,]*(?![\d.,]*(?:\+|\s?(?:off\b|discount|credit|di sconto|de descuento|rabatt|de réduction|orders?\b)))/u,
+        /(?<!\b(?:save|over|above|spend|risparmi\w*|oltre|sopra|i|spendi|ahorra|spare)\s(?:up to\s|fino a\s|i\s)?)(?<![\d.,])\d[\d.,]*\s?(€|\$(?!\d)|£(?!\d)|(eur|euro|usd|gbp)\b)(?!\s?(?:off\b|di sconto|de descuento|rabatt|de réduction|di spesa))/u,
     ],
     freeShipping: [
         /spedizion[ei] gratu\w*/u,
@@ -37,7 +37,7 @@ const OFFER_PATTERNS: Record<OfferCode, Patterns> = {
         /essai gratuit|retours? gratuits?|satisfait ou rembours/u,
     ],
     installments: [
-        /\b(a|in|comode|piccole|\d+) rate\b(?! of)|tasso zero|interessi zero|paga in \d+|klarna|scalapay|afterpay|paypal in \d+/u,
+        /\b(a|in|comode|piccole|due|tre|quattro|\d+) rate\b(?! of)|tasso zero|interessi zero|paga in \d+|klarna|scalapay|afterpay|paypal in \d+/u,
         /installments?|pay in \d+|buy now,? pay later|0% apr|financing/u,
         /a plazos|sin intereses|en \d+ cuotas/u,
         /ratenzahlung|in raten|0 ?% finanzierung/u,
@@ -57,12 +57,14 @@ const OFFER_PATTERNS: Record<OfferCode, Patterns> = {
         /nur (heute|für kurze zeit|bis)|begrenzte zeit|letzte chance|sale endet/u,
         /durée limitée|aujourd'hui seulement|derniers jours|soldes|dernière chance/u,
     ],
+    // Words that present something new; "new" alone is everywhere ("your new favorite", "New York").
     newArrival: [
-        /\bnuov[aoie]\b|novità|appena arrivat\w*|in arrivo|lancio/u,
-        /\bnew\b|just (dropped|landed|arrived)|introducing|now available|launch/u,
-        /\bnuev[oa]s?\b|novedad/u,
-        /\bneu(e|er|es|heit)?\b|jetzt erhältlich/u,
-        /\bnouveau\b|\bnouvelle\b|nouveauté/u,
+        /\bnuov[aoie] (arriv\w*|collezion\w*|modell\w*|line[ae]|gamma|versione|prodott\w*|gust\w*|color\w*|edizione|apertur\w*)|novità|appena arrivat\w*|in arrivo\b|\bnuov[aoie]\s?[!:]/u,
+        /^[^\p{L}\d]*new (?!to\b|york\b|jersey\b|zealand\b|year|here\b|customers?\b)/mu,
+        /\b(brand[- ]|all[- ])new\b|\bnew\s?[!:]|\bnew[- ]?(arrivals?|in\b|collections?|season|range|line|drops?|releases?|launch\w*|products?|models?|version|flavou?rs?|colou?rs?|styles?|designs?|edition|formula|scents?)|just (dropped|landed|arrived|launched)|\bintroducing\b|now available|we('ve| have)? (just )?launch(ed|ing)/u,
+        /\bnuev[oa]s? (colecci[oó]n|modelos?|productos?|l[ií]nea|gama|color\w*|versi[oó]n)|novedad|reci[eé]n llegad\w*/u,
+        /\bneu\s?[!:]|\bjetzt neu\b|\bneu (im|in|bei|eingetroffen)\b|\bneue[rsn]? (kollektion|modelle?|produkte?|farben?|linie|version|laufschuhe?)|neuheit\w*|jetzt erhältlich/u,
+        /\bnouve(au|aux|lle|lles) (collection|modèles?|produits?|gamme|coloris|version|arrivages?)|nouveauté|vient d'arriver/u,
     ],
     gift: [
         /in regalo|omaggio|\bregalo\b|gratis con/u,

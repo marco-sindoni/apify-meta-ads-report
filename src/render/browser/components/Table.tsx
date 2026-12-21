@@ -22,6 +22,15 @@ const AD_LIBRARY = /^https:\/\/(www\.)?facebook\.com\/ads\/library\//i;
 
 /** Longer texts (ad copy, notes) wrap in a wider cell instead of being cut. */
 const LONG_TEXT = 36;
+/** Texts longer than this (ad copy, never a name) turn the table into cards on phones. */
+const CARD_TEXT = 90;
+
+/** A web address without scheme, "www." and tracking parameters; the link itself keeps the full address. */
+export const shownUrl = (url: string): string =>
+    url
+        .replace(/^https?:\/\/(www\.)?/i, '')
+        .replace(/[?#].*$/, '')
+        .replace(/\/$/, '');
 
 const isLongText = (text: string) => text.length > LONG_TEXT && !safeHref(text);
 
@@ -44,9 +53,7 @@ function Cell({ value, column }: { value: unknown; column: Column }): ReactNode 
     const text = textOf(value);
     const href = typeof value === 'string' ? safeHref(value) : undefined;
     if (href) {
-        const shown = AD_LIBRARY.test(href)
-            ? texts['link.adLibrary']
-            : text.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+        const shown = AD_LIBRARY.test(href) ? texts['link.adLibrary'] : shownUrl(text);
         return <ExternalLink href={href}>{shown}</ExternalLink>;
     }
     return formatDate(text, numberLocale);
@@ -69,7 +76,9 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
         [props.columns],
     );
     // Tables with long texts become one card per row on phones: the text would sit off-screen otherwise.
-    const stacked = columns.length > 2 && columns.some((c) => !c.numeric && c.data.some((v) => isLongText(textOf(v))));
+    const cards =
+        columns.length > 2 &&
+        columns.some((c) => !c.numeric && c.data.some((v) => textOf(v).length > CARD_TEXT && !safeHref(textOf(v))));
     const [sort, setSort] = useState<{ col: number; dir: 1 | -1 } | null>(null);
     const [page, setPage] = useState(0);
     const rowCount = columns.reduce((n, c) => Math.max(n, c.data.length), 0);
@@ -87,6 +96,8 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
 
     const pages = Math.ceil(rowCount / PAGE_SIZE);
     const current = Math.min(page, pages - 1);
+    // The first text column (the name) stays in sight on phones while a table without cards scrolls.
+    const nameColumn = columns.findIndex((c) => !c.numeric);
     const visible = order.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
     const toggle = (col: number) => {
         setPage(0);
@@ -99,13 +110,13 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
     return (
         <div className="r-table-wrap">
             <div className="r-table-scroll">
-                <table className={stacked ? 'r-table r-stacked' : 'r-table'}>
+                <table className={cards ? 'r-table r-cards' : 'r-table'}>
                     <thead>
                         <tr>
                             {columns.map((c, i) => (
                                 <th
                                     key={i}
-                                    className={c.numeric ? 'r-num' : undefined}
+                                    className={c.numeric ? 'r-num' : i === nameColumn ? 'r-name' : undefined}
                                     aria-sort={sort?.col === i ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}
                                 >
                                     <button
@@ -128,12 +139,19 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
                                 {columns.map((c, i) => {
                                     const value = c.data[row];
                                     const text = c.numeric ? '' : textOf(value);
-                                    const long = isLongText(text);
+                                    const kind = c.numeric
+                                        ? 'r-num'
+                                        : safeHref(text)
+                                          ? 'r-link'
+                                          : isLongText(text)
+                                            ? 'r-long'
+                                            : '';
+                                    const cellClass = `${kind}${i === nameColumn ? ' r-name' : ''}`.trim() || undefined;
                                     return (
                                         <td
                                             key={i}
-                                            className={c.numeric ? 'r-num' : long ? 'r-long' : undefined}
-                                            data-label={stacked ? c.label : undefined}
+                                            className={cellClass}
+                                            data-label={cards ? c.label : undefined}
                                             title={text || undefined}
                                         >
                                             <Cell value={value} column={c} />

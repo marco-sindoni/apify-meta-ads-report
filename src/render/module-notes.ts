@@ -12,6 +12,8 @@ export const MODULE_NOTE_TEXTS: Partial<Record<TextsLanguage, Record<string, str
         'no-matching-advertiser': 'Nessun annuncio è degli inserzionisti richiesti.',
         'single-ad-advertisers':
             'Alcuni inserzionisti ({count}) hanno un solo annuncio: la loro durata mediana dice poco.',
+        'repeated-texts':
+            'Annunci non elencati perché ripetono il testo di un altro annuncio dello stesso inserzionista: {count}. La colonna versioni li conta.',
         'no-active-ads': 'Nessuno di questi annunci è ancora in corso.',
         'all-filtered-out': 'Nessun annuncio in corso dura da almeno {minDays} giorni.',
         'older-ads-outside-calendar':

@@ -3,7 +3,7 @@ export const COMPOSE_CONFIG = Object.freeze({
     SELECT_INPUT_CAP: 6000,
     LAYOUT_INPUT_CAP: 16000,
     /** Step 1 of the choice: modules only, no settings (spec 011). */
-    SELECT_MAX_OUTPUT: 400,
+    SELECT_MAX_OUTPUT: 800,
     /** Step 2 of the choice: one request per run with the settings of its module only (spec 011). */
     PARAMS_INPUT_CAP: 4000,
     PARAMS_MAX_OUTPUT: 500,

@@ -11,11 +11,13 @@ describe('ads.json', () => {
         expect(detail.formatVersion).toBe(1);
         expect(detail.ads).toHaveLength(120);
         expect(detail.counts).toMatchObject({ analyzed: 120, rowsRead: 121, scraperErrors: 1, political: 0 });
-        const active = detail.ads.filter((a) => a.active);
-        for (const a of active) {
+        // One ad per text: the repeats have no rank of their own.
+        const listed = detail.ads.filter((a) => a.results['longevity.ads']);
+        expect(listed.length).toBeGreaterThan(5);
+        for (const a of listed) {
+            expect(a.active).toBe(true);
             expect(a.results['longevity.ads']).toEqual({ rank: expect.any(Number), daysRunning: a.daysRunning });
         }
-        expect(detail.ads.filter((a) => a.results['longevity.ads'])).toHaveLength(active.length);
         expect(detail.ads[0]).not.toHaveProperty('inputUrl');
     });
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Ad } from '../data/types.js';
-import type { AggregateRow, UntrustedText } from './types.js';
+import type { AggregateRow, Note, UntrustedText } from './types.js';
 
 /** Advertiser filter shared by the modules: same schema everywhere, so structured output gets one entry. */
 export const AdvertisersParamSchema = z
@@ -23,15 +23,51 @@ export function byAdvertisers(ads: readonly Ad[], names: readonly string[]): Ad[
 
 export const untrusted = (s: string): UntrustedText => ({ untrusted: s });
 
+/** Spaces, and the blank or invisible characters used in ads to push the text down. */
+const BLANKS = /[\s\u00ad\u115f\u1160\u2800\u3164\u200b\u2060\ufeff]+/g;
+
 /** First `max` characters of a text, on a word boundary, with an ellipsis. */
 export function excerpt(text: string | null, max = 160): string | null {
     if (text === null) return null;
-    const flat = text.replace(/\s+/g, ' ').trim();
+    const flat = text.replace(BLANKS, ' ').trim();
     if (flat.length <= max) return flat;
     const cut = flat.slice(0, max - 1);
     const space = cut.lastIndexOf(' ');
     return `${(space > max * 0.6 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
+
+/**
+ * One ad per text and advertiser: advertisers run the same text many times, and a list of repeats hides the other
+ * ads. The first ad of the given order stands for all; `versions` is at least the number of repeats. Ads without text
+ * are all kept.
+ */
+export function mergeRepeats(ads: readonly Ad[]): { ads: Ad[]; repeats: number } {
+    const groups = new Map<string, Ad[]>();
+    for (const a of ads) {
+        const words = excerpt(a.text ?? a.title, 1000)?.toLowerCase();
+        const key = words ? `${a.advertiserId}\n${words}` : a.id;
+        const group = groups.get(key);
+        if (group) group.push(a);
+        else groups.set(key, [a]);
+    }
+    const merged = [...groups.values()].map((group) => ({
+        ...group[0]!,
+        versions: Math.max(group.length, ...group.map((a) => a.versions)),
+    }));
+    return { ads: merged, repeats: ads.length - merged.length };
+}
+
+/** Says that a table has fewer rows than the ads counted. */
+export const repeatsNote = (repeats: number): Note[] =>
+    repeats === 0
+        ? []
+        : [
+              {
+                  code: 'repeated-texts',
+                  message: `Ads left out of the list because they repeat the text of another ad of the same advertiser: ${repeats}. The versions column counts them.`,
+                  values: { count: repeats },
+              },
+          ];
 
 export function median(values: readonly number[]): number {
     if (values.length === 0) return 0;

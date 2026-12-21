@@ -68,6 +68,19 @@ export function domainOf(url: string | null): string | null {
     }
 }
 
+/** Ad trackers and link shorteners: the shop is in the address shown on the ad. */
+const REDIRECT_HOST =
+    /(^|\.)(doubleclick\.net|bit\.ly|tinyurl\.com|adjust\.com|onelink\.me|app\.link|l\.facebook\.com)$/;
+
+/** Landing domain; for a redirect, the domain written on the ad when there is one. */
+function landingDomainOf(url: string | null, shown: unknown): string | null {
+    const domain = domainOf(url);
+    if (domain === null || !REDIRECT_HOST.test(domain)) return domain;
+    const caption = text(shown)?.replace(/^https?:\/\//i, '');
+    const visible = caption && /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(caption) ? domainOf(`https://${caption}`) : null;
+    return visible ?? domain;
+}
+
 /** Meta's dynamic-ad templates such as `{{product.name}}` are not real text (plan R4). */
 const TEMPLATE = /\{\{[^}]*\}\}/;
 
@@ -208,7 +221,10 @@ export function toAd(row: Obj, rawFormat: RawFormat, collectedAt: string): Ad {
         title: cut(title),
         cta: text(field(snapshot, 'cta_text', 'ctaText')),
         ctaType: text(field(snapshot, 'cta_type', 'ctaType')),
-        landingDomain: domainOf(landingUrl),
+        landingDomain: landingDomainOf(
+            landingUrl,
+            field(snapshot, 'caption') ?? cards.map((c) => c.caption).find((c) => text(c) !== null),
+        ),
         landingUrl,
         versions: Math.max(1, Math.round(num(field(row, 'collation_count', 'collationCount')) ?? 1)),
         ...reach(row),

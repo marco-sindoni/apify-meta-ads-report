@@ -34,7 +34,7 @@ export function makeAd(overrides: Partial<Ad> = {}): Ad {
         daysRunning: 40,
         platforms: ['facebook', 'instagram'],
         format: 'image',
-        text: 'Comfortable shoes for every day',
+        text: `Comfortable shoes for every day, model ${counter}`,
         title: null,
         cta: 'Shop now',
         ctaType: 'SHOP_NOW',

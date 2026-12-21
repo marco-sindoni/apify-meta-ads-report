@@ -92,6 +92,15 @@ describe('fields of an ad', () => {
         expect(domainOf('https://WWW.Shop.Example/x')).toBe('shop.example');
     });
 
+    it('reads the domain shown on the ad when the link is a tracker', () => {
+        const link_url = 'https://ad.doubleclick.net/ddm/clk/1';
+        expect(ad({}, { link_url, caption: 'www.argos.co.uk/beds' }).landingDomain).toBe('argos.co.uk');
+        expect(ad({}, { link_url, caption: 'Sleep better' }).landingDomain).toBe('ad.doubleclick.net');
+        expect(ad({}, { link_url: 'https://acme.example/x', caption: 'other.example' }).landingDomain).toBe(
+            'acme.example',
+        );
+    });
+
     it('sums EU and UK reach by country, age and gender', () => {
         const breakdown = (country: string, male: number, female: number) => ({
             country,

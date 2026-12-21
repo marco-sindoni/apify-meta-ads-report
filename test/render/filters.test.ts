@@ -39,6 +39,12 @@ describe('settings used, printed under the header', () => {
         ]);
     });
 
+    it('cuts long lists and counts the rest', () => {
+        const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        const [f] = pageFilters([run('longevity', { advertisers: names })], catalog, reportLocale('it'));
+        expect(f?.items).toEqual([{ label: 'Inserzionisti', value: 'A, B, C, D, E, F… (+2)' }]);
+    });
+
     it('writes them in English', () => {
         const [f] = pageFilters([explore], catalog, reportLocale('en'));
         expect(f?.title).toBe('Explore: filter, group, sort');

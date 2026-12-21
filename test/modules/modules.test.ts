@@ -7,7 +7,14 @@ const codes = (notes: readonly { code: string }[]) => notes.map((n) => n.code);
 
 /** Two advertisers: Acme with three ads (one stopped), Bolt with one. Collected on 2026-12-21. */
 const ads = [
-    makeAd({ id: 'a1', startDate: '2026-12-01', daysRunning: 20, format: 'video', offers: ['percentDiscount'] }),
+    makeAd({
+        id: 'a1',
+        text: 'Shoes 20% off',
+        startDate: '2026-12-01',
+        daysRunning: 20,
+        format: 'video',
+        offers: ['percentDiscount'],
+    }),
     makeAd({ id: 'a2', startDate: '2026-08-01', daysRunning: 142, angles: ['price'], euReach: 100, versions: 3 }),
     makeAd({ id: 'a3', startDate: '2025-10-01', daysRunning: 10, active: false, cta: 'Learn more' }),
     makeAd({ id: 'b1', advertiserName: 'Bolt', startDate: '2026-11-02', daysRunning: 49, text: null, title: null }),
@@ -41,6 +48,25 @@ describe('longevity', () => {
         const { tables, metrics } = runModule('longevity', ads);
         expect(rows(tables, 'ads').map((r) => r.id)).toEqual(['a2', 'b1', 'a1']);
         expect(metrics).toMatchObject({ activeAds: 3, over30: 2, over90: 1, over90Share: 0.333, longestDays: 142 });
+    });
+
+    it('shows the repeats of a text once, and says how many it left out', () => {
+        const repeated = [
+            makeAd({ id: 'r1', daysRunning: 90, text: 'Same words' }),
+            makeAd({ id: 'r2', daysRunning: 80, text: 'Same\u2800\u2800 WORDS' }),
+            makeAd({ id: 'r3', daysRunning: 70, text: 'Same words', advertiserName: 'Bolt' }),
+            makeAd({ id: 'r4', daysRunning: 60, text: null }),
+            makeAd({ id: 'r5', daysRunning: 50, text: null }),
+        ];
+        const { tables, metrics, notes } = runModule('longevity', repeated);
+        expect(rows(tables, 'ads').map((r) => [r.id, r.rank, r.versions])).toEqual([
+            ['r1', 1, 2],
+            ['r3', 2, 1],
+            ['r4', 3, 1],
+            ['r5', 4, 1],
+        ]);
+        expect(metrics.activeAds).toBe(5);
+        expect(notes).toContainEqual(expect.objectContaining({ code: 'repeated-texts', values: { count: 1 } }));
     });
 
     it('explains empty results', () => {
@@ -171,7 +197,8 @@ describe('totals agree on the real fixture', () => {
         const calendar = runModule('calendar', real);
         expect(sum(rows(calendar.tables, 'periods'), 'started') + calendar.metrics.beforeWindow!).toBe(real.length);
         const longevity = runModule('longevity', real);
-        expect(rows(longevity.tables, 'ads')).toHaveLength(real.filter((a) => a.active).length);
+        const repeats = Number(longevity.notes.find((n) => n.code === 'repeated-texts')?.values?.count);
+        expect(rows(longevity.tables, 'ads').length + repeats).toBe(real.filter((a) => a.active).length);
         const explore = runModule('explore', real, { groupBy: 'format' });
         expect(sum(rows(explore.tables, 'groups'), 'ads')).toBe(real.length);
     });
