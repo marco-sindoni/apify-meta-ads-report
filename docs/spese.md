@@ -14,3 +14,4 @@ Tetto: **5 $** per tutto il progetto (Marco, 2026-12-21). Costi letti dalle run 
 | 2026-12-21 | Tre pagine insieme: trovato il terzo concorrente senza spazio | oNa5uBmijYb1eTK3C | 0,071 | 0,781 |
 | 2026-12-21 | Tre pagine dopo la correzione, esempio inglese del README | fqXdcXkX020Ec2kk4 | 0,136 | 0,917 |
 | 2026-12-21 | Build dell'actor (differenza con il consumo dell'account: 0,938 $) | – | 0,021 | 0,938 |
+| 2026-12-21 | Prova di 6 task pubblici da 100 annunci (`scripts/launch.ts test-tasks`) | 4W0h0PcXukXeMsVdw e successive | 0,506 | 1,444 |

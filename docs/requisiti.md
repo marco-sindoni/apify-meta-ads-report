@@ -11,7 +11,7 @@ Priorità: **MVP** = necessario al primo lancio · **Dopo** = successivo al lanc
 | O1 | Idea scelta da Marco il 2026-12-21 tra 5 proposte (documento "5 idee per un nuovo actor di report"): annunci dei concorrenti dalla Meta Ad Library. La prima scelta (recensioni Google) è stata scartata perché compass offre già un'analisi AI dei concorrenti a 0,025 $ per concorrente | Deciso | MVP |
 | O2 | Base di codice: copia del primo actor (`apify-gmaps-report-actor` @ `7facaa2`), adattata | Deciso | MVP |
 | O3 | Delega: Claude decide spec, piano, task, merge e pubblicazione senza chiedere; tetto di spesa 5 $ per tutte le run reali del progetto | Deciso | MVP |
-| O4 | Promozione: 7 task pubblici in inglese (pagine di atterraggio SEO), creati via API | Deciso | MVP |
+| O4 | Promozione: 7 task pubblici in inglese (pagine di atterraggio SEO), creati via API (`scripts/launch/tasks.ts`) | Fatto | MVP |
 | O5 | Al termine: pagina HTML per Marco con i soli passi manuali, con le spunte | Deciso | MVP |
 
 ## 2. Dati
@@ -39,4 +39,4 @@ Priorità: **MVP** = necessario al primo lancio · **Dopo** = successivo al lanc
 | ID | Requisito | Stato | Priorità |
 |---|---|---|---|
 | R1 | Report in italiano o inglese (campo di input), come il primo actor | Deciso | MVP |
-| R2 | Prezzo a evento: `report` + `ad-analyzed`, con sconti per piano dello Store; cifre nella spec 001 | Deciso | MVP |
+| R2 | Prezzo a evento: `report` + `ad-analyzed`, con sconti per piano dello Store; cifre nella spec 001; impostato via API il 2026-12-21 | Fatto | MVP |

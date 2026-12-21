@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "meta-ads-competitor-report",
   "title": "Meta Ads Competitor Report: Facebook & Instagram Ad Analysis",
-  "description": "Turns Meta Ad Library ads into an interactive AI report: who advertises, which ads keep running, offers, messages and audience.",
+  "description": "See what competitors advertise on Facebook and Instagram. Give their pages or a keyword, ask a question and get an interactive AI report from the Meta Ad Library: longest-running ads, offers, messages and audience. In English or Italian, every number computed from real data.",
   "version": "0.1",
   "buildTag": "latest",
   "minMemoryMbytes": 512,
