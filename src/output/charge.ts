@@ -23,28 +23,28 @@ export interface Charger {
 /** What should be charged for a delivered report (data-model.md ChargePlan). */
 export interface ChargePlan {
     report: 0 | 1;
-    placeAnalyzed: number;
+    adAnalyzed: number;
     alreadyCharged: Record<EventName, number>;
     toCharge: Record<EventName, number>;
 }
 
-/** One report event, one event per analyzed place; none per place when no module ran (FR-010, FR-013, FR-014). */
+/** One report event, one event per analyzed ad; none per ad when no module ran (FR-010, FR-013, FR-014). */
 export function chargePlan(
-    placesAnalyzed: number,
+    adsAnalyzed: number,
     modulesRun: number,
     charger: Pick<Charger, 'chargedCount'>,
 ): ChargePlan {
     const report = 1 as const;
-    const placeAnalyzed = modulesRun > 0 ? placesAnalyzed : 0;
+    const adAnalyzed = modulesRun > 0 ? adsAnalyzed : 0;
     const alreadyCharged = {
         [EVENTS.report]: charger.chargedCount(EVENTS.report),
-        [EVENTS.placeAnalyzed]: charger.chargedCount(EVENTS.placeAnalyzed),
+        [EVENTS.adAnalyzed]: charger.chargedCount(EVENTS.adAnalyzed),
     } as Record<EventName, number>;
     const toCharge = {
         [EVENTS.report]: Math.max(0, report - alreadyCharged[EVENTS.report]),
-        [EVENTS.placeAnalyzed]: Math.max(0, placeAnalyzed - alreadyCharged[EVENTS.placeAnalyzed]),
+        [EVENTS.adAnalyzed]: Math.max(0, adAnalyzed - alreadyCharged[EVENTS.adAnalyzed]),
     } as Record<EventName, number>;
-    return { report, placeAnalyzed, alreadyCharged, toCharge };
+    return { report, adAnalyzed, alreadyCharged, toCharge };
 }
 
 export interface ChargeLine {
@@ -60,7 +60,7 @@ export interface ChargeLogger {
 }
 
 /**
- * Charges the plan: report first, then places (research R3). Never throws: a failed or partial charge is logged and
+ * Charges the plan: report first, then ads (research R3). Never throws: a failed or partial charge is logged and
  * the run stays successful, the report is already delivered (FR-015).
  */
 export async function chargeDelivered(
@@ -72,7 +72,7 @@ export async function chargeDelivered(
     const lines: ChargeLine[] = [];
     const steps: [EventName, string][] = [
         [EVENTS.report, `${runId}-report`],
-        [EVENTS.placeAnalyzed, `${runId}-places`],
+        [EVENTS.adAnalyzed, `${runId}-ads`],
     ];
     for (const [event, key] of steps) {
         const requested = plan.toCharge[event];

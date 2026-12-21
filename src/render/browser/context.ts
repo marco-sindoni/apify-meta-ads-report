@@ -1,17 +1,14 @@
 import { createContext, useContext } from 'react';
 import type { PageTextKey } from '../texts.js';
-import type { Basemap } from '../types.js';
 
 export interface ReportSettings {
     numberLocale: string;
     texts: Record<PageTextKey, string>;
-    basemap: Basemap | null;
 }
 
 export const ReportContext = createContext<ReportSettings>({
     numberLocale: 'en-US',
     texts: {} as Record<PageTextKey, string>,
-    basemap: null,
 });
 
 export const useReport = () => useContext(ReportContext);

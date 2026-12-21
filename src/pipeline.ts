@@ -4,11 +4,11 @@ import { compose, type Composition, type LlmClient } from './compose/index.js';
 import { LAYOUT_REJECTED_KEY } from './compose/diagnostics.js';
 import { note } from './compose/notes.js';
 import { validateAndNormalize } from './data/index.js';
-import { parseInputOrError } from './input.js';
+import { INPUT_LIMITS, parseInputOrError, requestedAds, type ActorInput } from './input.js';
 import { createCatalog } from './modules/catalog.js';
-import { renderReport, type MapDeps, type RenderedReport, type RunMetadata } from './render/index.js';
+import { renderReport, type RenderedReport, type RunMetadata } from './render/index.js';
 import type { DataProvenance } from './acquire/types.js';
-import type { Place, QualityReport } from './data/types.js';
+import type { Ad, QualityReport } from './data/types.js';
 import type { Catalog } from './modules/catalog.js';
 import type { CollectionInfo } from './modules/types.js';
 import { rawQuestionOf, type RunTrace } from './telemetry/index.js';
@@ -34,8 +34,6 @@ export interface PipelineDeps {
     gateway: ApifyGateway;
     llm: LlmClient;
     logger: PipelineLogger;
-    /** Map background; absent = neutral background, no download (spec 005 FR-023c). */
-    map?: MapDeps;
     /** Prices and spending limit for stage 1b (spec 006); absent = no limit check. */
     charger?: Pick<Charger, 'pricing'>;
     /** Run record for telemetry (spec 013); the stages fill it as they go. */
@@ -60,7 +58,7 @@ export type PipelineOutcome =
           question?: string;
           composition: Composition;
           report: RenderedReport;
-          places: Place[];
+          ads: Ad[];
           quality: QualityReport;
           provenance: DataProvenance;
           cap: SpendingCap;
@@ -76,26 +74,34 @@ const CUSTOMER_ACQUISITION_FAILURES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * How complete the analyzed data may be (spec 007, research R9): places cut by maxPlaces after validation,
- * and in search mode whether the scraper returned at least maxPlaces rows (so it probably stopped early).
+ * How complete the analyzed data may be: ads cut by the limit after validation, and in search mode whether the
+ * scraper returned at least as many rows as asked (so it probably stopped early).
  */
 export function collectionInfo(provenance: DataProvenance, quality: QualityReport): CollectionInfo {
     return {
         truncatedByLimit: quality.truncatedByLimit,
-        searchLimitReached: provenance.mode === 'search' && provenance.rowsReceived >= provenance.maxPlaces,
+        searchLimitReached: provenance.mode === 'search' && provenance.rowsReceived >= provenance.maxAds,
     };
 }
 
-/** Header data of the report, from the acquisition (data-model.md RunMetadata). */
-export function runMetadata(provenance: DataProvenance, placeCount: number): RunMetadata {
-    return {
-        source:
-            provenance.mode === 'search'
-                ? { kind: 'search', terms: provenance.searchTerms ?? [], location: provenance.location ?? '' }
-                : { kind: 'dataset', datasetId: provenance.datasetId },
-        placeCount,
-        generatedAt: provenance.acquiredAt,
-    };
+/** The input with the ads the spending limit covers, spread evenly over the advertisers. */
+export function withAdLimit(input: ActorInput, applied: number): ActorInput {
+    if (input.datasetId) return input;
+    const pages = input.advertisers?.length ?? 0;
+    return pages > 0
+        ? { ...input, maxAdsPerAdvertiser: Math.max(1, Math.floor(applied / pages)) }
+        : { ...input, maxAds: applied };
+}
+
+/** Header data of the report: page names from the ads, never the URLs typed. */
+export function runMetadata(provenance: DataProvenance, ads: readonly Ad[]): RunMetadata {
+    const source: RunMetadata['source'] =
+        provenance.mode === 'dataset'
+            ? { kind: 'dataset', datasetId: provenance.datasetId }
+            : provenance.keyword !== undefined
+              ? { kind: 'keyword', keyword: provenance.keyword, country: provenance.country ?? 'ALL' }
+              : { kind: 'advertisers', names: [...new Set(ads.map((a) => a.advertiserName))] };
+    return { source, adCount: ads.length, generatedAt: provenance.acquiredAt };
 }
 
 /**
@@ -147,19 +153,24 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
         const price = await readScraperPrice(gateway);
         if (price.source === 'fallback') {
             logger.warning(
-                'Could not read the Google Maps Scraper price list; using the highest known price ' +
-                    `(${price.pricePerPlace} $ per place) to reserve the budget.`,
+                'Could not read the scraper price list; using the highest known price ' +
+                    `(${price.pricePerAd} $ per ad) to reserve the budget.`,
             );
         }
         search = {
-            terms: Math.max(parsed.input.searchTerms?.length ?? 1, 1),
-            scraperPricePerPlace: price.pricePerPlace,
+            sources: Math.max(parsed.input.advertisers?.length ?? 1, 1),
+            overshootPerSource: ACQUIRE.scraperOvershootPerSource,
+            scraperPricePerAd: price.pricePerAd,
             scraperStartReserveUsd: ACQUIRE.scraperStartReserveUsd,
             scraperMinimumUsd: price.minimumChargeUsd,
             llmReserveUsd: ACQUIRE.llmReserveUsd,
         };
     }
-    const cap = spendingCap(pricing, parsed.input.maxPlaces, search);
+    const cap = spendingCap(
+        pricing,
+        parsed.input.datasetId ? INPUT_LIMITS.datasetMaxAds : requestedAds(parsed.input),
+        search,
+    );
     if (cap.kind === 'insufficient') {
         logger.error('Spending limit too low for a report', { limitUsd: cap.limitUsd, requiredUsd: cap.requiredUsd });
         return failed('spending-limit', 'spending-limit', spendingLimitMessage(cap));
@@ -168,18 +179,19 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
     if (cap.kind === 'reduced') {
         logger.warning(spendingReducedMessage(cap));
     }
-    const input = { ...parsed.input, maxPlaces: cap.applied };
+    const input = withAdLimit(parsed.input, cap.applied);
     lap('input');
     trace?.enter('acquire');
 
     const request = toAcquisitionRequest(input);
+    if (request.mode === 'dataset') request.maxAds = Math.min(request.maxAds, cap.applied);
     if (request.mode === 'search' && cap.scraperBudgetUsd !== undefined) {
         request.maxTotalChargeUsd = cap.scraperBudgetUsd;
     }
     if (request.mode === 'dataset' && request.ignoredSearch) {
-        logger.warning('Both a dataset ID and search terms were given: using the dataset, the search is ignored.');
+        logger.warning('Both a dataset ID and a search were given: using the dataset, the search is ignored.');
     }
-    logger.info('Acquiring data', { mode: request.mode, maxPlaces: request.maxPlaces });
+    logger.info('Acquiring data', { mode: request.mode, maxAds: request.maxAds });
 
     const acquired = await acquire(request, gateway);
     if (acquired.status === 'failed') {
@@ -192,18 +204,22 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
     lap('acquire');
     trace?.enter('validate');
 
-    const validation = validateAndNormalize(acquired.rows, { maxPlaces: request.maxPlaces });
+    const validation = validateAndNormalize(acquired.rows, {
+        language: input.reportLanguage,
+        collectedAt: acquired.provenance.acquiredAt,
+        maxAds: request.maxAds,
+    });
     if (validation.status === 'rejected') {
         logger.error('Dataset rejected', { reason: validation.reason, ...validation.details });
         return failed('validate', validation.reason, validation.message);
     }
     if (trace) {
         trace.quality = validation.quality;
-        trace.placesAnalyzed = validation.places.length;
+        trace.adsAnalyzed = validation.ads.length;
     }
     logger.info('Dataset accepted', {
-        places: validation.places.length,
-        language: validation.quality.profile.language,
+        ads: validation.ads.length,
+        advertisers: validation.quality.profile.advertiserCount,
         modules: validation.quality.modules,
     });
 
@@ -213,9 +229,12 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
     // Stages 5–6: module choice from the question, module runs and layout (spec 004).
     const composition = await compose({
         ...(input.question ? { question: input.question } : {}),
-        places: validation.places,
+        ads: validation.ads,
         quality: validation.quality,
-        collection: collectionInfo(acquired.provenance, validation.quality),
+        context: {
+            collection: collectionInfo(acquired.provenance, validation.quality),
+            collectedAt: acquired.provenance.acquiredAt,
+        },
         catalog,
         llm,
         logger,
@@ -240,17 +259,15 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
     trace?.enter('render');
 
     // Stage 7: self-contained HTML report (spec 005).
-    const report = await renderReport(composition, runMetadata(acquired.provenance, validation.places.length), {
+    const report = renderReport(composition, runMetadata(acquired.provenance, validation.ads), {
         catalog,
         logger,
-        ...(deps.map ? { map: deps.map } : {}),
     });
     const placeholders = report.warnings.filter((w) => w.startsWith('Placeholder')).length;
     const pruned = report.warnings.filter((w) => w.startsWith('Unreachable')).length;
-    const basemap = report.basemap.reason ? `${report.basemap.kind} (${report.basemap.reason})` : report.basemap.kind;
     logger.info(
         `Report rendered: ${report.bytes} bytes, layout ${report.layoutOrigin}, language ${report.locale.language}, ` +
-            `basemap ${basemap}, ${placeholders} placeholders missing, ${pruned} statements pruned.`,
+            `${placeholders} placeholders missing, ${pruned} statements pruned.`,
     );
     if (trace) trace.report = report;
     lap('render');
@@ -259,7 +276,7 @@ export async function runPipeline(rawInput: unknown, deps: PipelineDeps): Promis
         ...(input.question ? { question: input.question } : {}),
         composition,
         report,
-        places: validation.places,
+        ads: validation.ads,
         quality: validation.quality,
         provenance: acquired.provenance,
         cap,
@@ -308,7 +325,7 @@ export async function runActor(rawInput: unknown, deps: ActorDeps): Promise<Acto
         deps.trace.enter('done');
     }
     deps.logger.info(
-        `Run output saved: report ${delivered.outputs.reportBytes} bytes, places.json ${delivered.outputs.detailsBytes} ` +
+        `Run output saved: report ${delivered.outputs.reportBytes} bytes, ads.json ${delivered.outputs.detailsBytes} ` +
             `bytes, summary ${delivered.outputs.summaryBytes} bytes.`,
         { events, timingsMs: timings },
     );

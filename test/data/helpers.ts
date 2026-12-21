@@ -1,20 +1,27 @@
 import { readFileSync } from 'node:fs';
 
-export type FixtureName =
-    'milano-ristoranti-farmacie' | 'new-york-restaurants' | 'synthetic/not-google-maps' | 'synthetic/edge-cases';
+export type FixtureName = 'ads-curious-coder' | 'ads-apify-official';
+export type Row = Record<string, unknown>;
+
+/** When the fixtures were collected: running days are counted up to this moment. */
+export const COLLECTED_AT = '2026-12-21T21:20:00.000Z';
 
 /** Loads a JSON fixture from `test/fixtures/` by name (without extension). Returns a fresh copy each call. */
-export function loadFixture(name: FixtureName): Array<Record<string, unknown>> {
-    const url = new URL(`../fixtures/${name}.json`, import.meta.url);
-    return JSON.parse(readFileSync(url, 'utf8')) as Array<Record<string, unknown>>;
+export function loadFixture(name: FixtureName): Row[] {
+    return JSON.parse(readFileSync(new URL(`../fixtures/${name}.json`, import.meta.url), 'utf8')) as Row[];
 }
 
-/** Milano rows, the real scraper output used as the main fixture. */
-export function milanoRows(): Array<Record<string, unknown>> {
-    return loadFixture('milano-ristoranti-farmacie');
-}
+/** 121 real rows of curious_coder/facebook-ads-library-scraper: sports and mattress brands, one private page. */
+export const curiousRows = (): Row[] => loadFixture('ads-curious-coder');
 
-/** New York rows, the real English-locale scraper output (US places, hours with AM/PM and U+202F). */
-export function newYorkRows(): Array<Record<string, unknown>> {
-    return loadFixture('new-york-restaurants');
-}
+/** 20 real rows of apify/facebook-ads-scraper (another format, no reach data). */
+export const officialRows = (): Row[] => loadFixture('ads-apify-official');
+
+/** Rows that are not ads: what a Google Maps dataset looks like. */
+export const mapsRows = (count = 10): Row[] =>
+    Array.from({ length: count }, (_, i) => ({
+        placeId: `place-${i}`,
+        title: `Pizzeria ${i}`,
+        categoryName: 'Pizza restaurant',
+        location: { lat: 45.4, lng: 9.2 },
+    }));

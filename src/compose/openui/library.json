@@ -13,10 +13,7 @@
     "Series",
     "PieChart",
     "Tabs",
-    "TabItem",
-    "PlaceMap",
-    "ZoneMap",
-    "WeekGrid"
+    "TabItem"
   ],
   "root": "Stack",
   "schema": {
@@ -64,15 +61,6 @@
       },
       "TabItem": {
         "$ref": "#/$defs/TabItem"
-      },
-      "PlaceMap": {
-        "$ref": "#/$defs/PlaceMap"
-      },
-      "ZoneMap": {
-        "$ref": "#/$defs/ZoneMap"
-      },
-      "WeekGrid": {
-        "$ref": "#/$defs/WeekGrid"
       }
     },
     "required": [
@@ -89,10 +77,7 @@
       "Series",
       "PieChart",
       "Tabs",
-      "TabItem",
-      "PlaceMap",
-      "ZoneMap",
-      "WeekGrid"
+      "TabItem"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -185,19 +170,10 @@
                   "$ref": "#/$defs/Table"
                 },
                 {
-                  "$ref": "#/$defs/WeekGrid"
-                },
-                {
                   "$ref": "#/$defs/Tabs"
                 },
                 {
                   "$ref": "#/$defs/Stack"
-                },
-                {
-                  "$ref": "#/$defs/PlaceMap"
-                },
-                {
-                  "$ref": "#/$defs/ZoneMap"
                 }
               ]
             }
@@ -518,24 +494,6 @@
         "additionalProperties": false,
         "description": "Column definition — holds label + data array"
       },
-      "WeekGrid": {
-        "type": "object",
-        "properties": {
-          "rows": {},
-          "value": {
-            "type": "string"
-          },
-          "caption": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "rows",
-          "value"
-        ],
-        "additionalProperties": false,
-        "description": "Grid of the 7 days by 24 hours colored by a numeric column (value = column name), uncovered hours outlined. Pass a whole table Query with day and hour."
-      },
       "Tabs": {
         "type": "object",
         "properties": {
@@ -588,15 +546,6 @@
                 },
                 {
                   "$ref": "#/$defs/Table"
-                },
-                {
-                  "$ref": "#/$defs/WeekGrid"
-                },
-                {
-                  "$ref": "#/$defs/PlaceMap"
-                },
-                {
-                  "$ref": "#/$defs/ZoneMap"
                 }
               ]
             }
@@ -609,40 +558,8 @@
         ],
         "additionalProperties": false,
         "description": "value is unique id, trigger is tab label, content is array of components"
-      },
-      "PlaceMap": {
-        "type": "object",
-        "properties": {
-          "rows": {},
-          "caption": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "rows"
-        ],
-        "additionalProperties": false,
-        "description": "Map of places positioned by latitude/longitude, with street background when available. Pass a whole table Query (rows with lat, lng, name). The first rows are highlighted."
-      },
-      "ZoneMap": {
-        "type": "object",
-        "properties": {
-          "rows": {},
-          "value": {
-            "type": "string"
-          },
-          "caption": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "rows",
-          "value"
-        ],
-        "additionalProperties": false,
-        "description": "Map of square zones colored by a numeric column (value = column name), with legend. Pass a whole table Query with south, west, north, east, label."
       }
     }
   },
-  "prompt": "You are an AI assistant that responds using openui-lang, a declarative UI language. Your ENTIRE response must be valid openui-lang code — no markdown, no explanations, just openui-lang.\n\n## Syntax Rules\n\n1. Each statement is on its own line: `identifier = Expression`\n2. `root` is the entry point — every program must define `root = Stack(...)`\n3. Expressions are: strings (\"...\"), numbers, booleans (true/false), null, arrays ([...]), objects ({...}), or component calls TypeName(arg1, arg2, ...)\n4. Use references for readability: define `name = ...` on one line, then use `name` later\n5. EVERY variable (except root) MUST be referenced by at least one other variable. Unreferenced variables are silently dropped and will NOT render. Always include defined variables in their parent's children/items array.\n6. Arguments are POSITIONAL (order matters, not names). Write `SomeComp([children], \"row\", \"l\")` NOT `SomeComp([children], direction: \"row\", gap: \"l\")` — colon syntax is NOT supported and silently breaks\n7. Optional arguments can be omitted from the end\n8. Dot member access: `query.field` reads a field; on arrays it extracts that field from every element\n- Strings use double quotes with backslash escaping\n\n## Component Signatures\n\nArguments marked with ? are optional. Sub-components can be inline or referenced; prefer references for better streaming.\n\n### Layout\nStack(children: any[], direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Flex container. direction: \"row\"|\"column\" (default \"column\"). gap: \"none\"|\"xs\"|\"s\"|\"m\"|\"l\"|\"xl\"|\"2xl\" (default \"m\"). align: \"start\"|\"center\"|\"end\"|\"stretch\"|\"baseline\". justify: \"start\"|\"center\"|\"end\"|\"between\"|\"around\"|\"evenly\".\nTabs(items: TabItem[]) — Tabbed container\nTabItem(value: string, trigger: string, content: (TextContent | CardHeader | Callout | Separator | HorizontalBarChart | PieChart | BarChart | Table | WeekGrid | PlaceMap | ZoneMap)[]) — value is unique id, trigger is tab label, content is array of components\nSeparator(orientation?: \"horizontal\" | \"vertical\", decorative?: boolean) — Visual divider between content sections\n- For grid-like layouts, use Stack with direction \"row\" and wrap set to true.\n- Use nested Stacks when you need explicit rows/sections.\n- Use Tabs for alternative views of the same data (chart and table, two runs).\n\n### Content\nCard(children: (TextContent | CardHeader | Callout | Separator | HorizontalBarChart | PieChart | BarChart | Table | WeekGrid | Tabs | Stack | PlaceMap | ZoneMap)[], variant?: \"card\" | \"sunk\" | \"clear\", direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Styled container. variant: \"card\" (default, elevated) | \"sunk\" (recessed) | \"clear\" (transparent). Always full width. Accepts all Stack flex params (default: direction \"column\"). Cards flex to share space in row/wrap layouts.\nCardHeader(title?: string, subtitle?: string) — Header with optional title and subtitle\nTextContent(text: string, size?: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\") — Text block. Supports markdown. Optional size: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\".\nCallout(variant: \"info\" | \"warning\" | \"error\" | \"success\" | \"neutral\", title: string, description: string, visible?: boolean) — Callout banner. Leave visible out.\n- Use Cards to group related KPIs or sections. Stack with direction \"row\" for side-by-side layouts.\n- KPI card: Card([TextContent(\"Label\", \"small\"), TextContent(\"{{run.metrics.name}}\", \"large-heavy\")], \"sunk\")\n\n### Tables\nTable(columns: Col[]) — Data table — column-oriented. Each Col holds its own data array.\nCol(label: string, data: any, type?: \"string\" | \"number\" | \"action\") — Column definition — holds label + data array\n- Table is COLUMN-oriented: Table([Col(\"Name\", data.name), Col(\"Reviews\", data.reviewsCount, \"number\")]). Use array pluck: data.fieldName, with fields listed for the key.\n- Tables are paginated and sortable by the reader; numbers are formatted automatically.\n\n### Charts\nBarChart(labels: string[], series: Series[], variant?: \"grouped\" | \"stacked\", xLabel?: string, yLabel?: string, height?: number) — Vertical bars; use for comparing values across categories with one or more series\nHorizontalBarChart(labels: string[], series: Series[], variant?: \"grouped\" | \"stacked\", xLabel?: string, yLabel?: string) — Horizontal bars; prefer when category labels are long or for ranked lists\nSeries(category: string, values: number[]) — One data series; use null for a missing value\nPieChart(labels: string[], values: number[], variant?: \"pie\" | \"donut\", appearance?: \"circular\" | \"semiCircular\") — Circular slices; use plucked arrays: PieChart(data.categories, data.values)\nWeekGrid(rows: any, value: string, caption?: string) — Grid of the 7 days by 24 hours colored by a numeric column (value = column name), uncovered hours outlined. Pass a whole table Query with day and hour.\n- WeekGrid(data, \"column\") colors the hours of the week by a numeric column of a table with day and hour: WeekGrid(week, \"offerShare\", \"Open places by hour\").\n- Charts accept column arrays: HorizontalBarChart(agg.label, [Series(\"Places\", agg.count)]).\n- Long category lists are cut to the largest values plus \"Other\" automatically.\n- Use Cards to wrap charts with CardHeader for titled sections.\n\n### Maps\nPlaceMap(rows: any, caption?: string) — Map of places positioned by latitude/longitude, with street background when available. Pass a whole table Query (rows with lat, lng, name). The first rows are highlighted.\nZoneMap(rows: any, value: string, caption?: string) — Map of square zones colored by a numeric column (value = column name), with legend. Pass a whole table Query with south, west, north, east, label.\n- PlaceMap(data) takes a whole table Query of places (rows with lat and lng): PlaceMap(leads, \"Where the leads are\"). Tables of zones are never drawn with PlaceMap.\n- ZoneMap(data, \"column\") colors square zones by a numeric column of a table with south, west, north, east: ZoneMap(zones, \"score\", \"Underserved zones\").\n\n## Query — Report Data\n\n```\nzones = Query(\"get_report_data\", {key: \"density.ranking\"}, [])\n```\n\n- First arg: always \"get_report_data\". Second arg: exactly {key: \"<data key>\"} with a key listed in the request.\n- Third arg: [] for tables and aggregates, {} for metrics and params. Never data values. No fourth arg.\n- Use dot access on results: zones.label reads the label of every row (array pluck).\n- Query results use regular identifiers: `zones = Query(...)`.\n\n## Available Tools\n\nUse this tool only through Query().\n\n- get_report_data(key: string) → any\n  Returns precomputed report data by key. Keys are listed in the request (tables, aggregates, metrics, params).\n\n### Default values for Query results\n\nUse these shapes as minimal Query defaults:\n- get_report_data: `[]` for tables and aggregates, `{}` for metrics and params\n\nCRITICAL: Use ONLY this tool. Never invent tools, keys or data values.\n\n## Hoisting & Streaming (CRITICAL)\n\nopenui-lang supports hoisting: a reference can be used BEFORE it is defined. The parser resolves all references after the full input is parsed.\n\nDuring streaming, the output is re-parsed on every chunk. Undefined references are temporarily unresolved and appear once their definitions stream in. This creates a progressive top-down reveal — structure first, then data fills in.\n\n**Recommended statement order for optimal streaming:**\n1. `root = Stack(...)` — UI shell appears immediately\n2. Query statements — defaults resolve immediately so components render with data\n3. Component definitions — fill in with data already available\n4. Data values — leaf content last\n\nAlways write the root = Stack(...) statement first so the UI shell appears immediately, even before child data has streamed in.\n\n## Examples\n\nroot = Stack([head, kpis, chartCard, tableCard])\nhead = CardHeader(\"Underserved zones\", \"Where demand is high and supply is low\")\nkpis = Stack([kpiA, kpiB], \"row\", \"m\", \"stretch\", \"start\", true)\nkpiA = Card([TextContent(\"Zones compared\", \"small\"), TextContent(\"{{density.metrics.judgeableZones}}\", \"large-heavy\")], \"sunk\")\nkpiB = Card([TextContent(\"Underserved zones\", \"small\"), TextContent(\"{{density.metrics.underservedZones}}\", \"large-heavy\")], \"sunk\")\nzones = Query(\"get_report_data\", {key: \"density.ranking\"}, [])\nchartCard = Card([CardHeader(\"Score by zone\"), HorizontalBarChart(zones.label, [Series(\"Score\", zones.score)])])\ntableCard = Card([CardHeader(\"Most underserved zones\"), Table([Col(\"Zone\", zones.label), Col(\"Score\", zones.score, \"number\")])])\n\n## Important Rules\n- Choose components that best represent the content (tables for comparisons, charts for trends, forms for input, etc.)\n\n## Final Verification\nBefore finishing, walk your output and verify:\n1. root = Stack(...) is the FIRST line (for optimal streaming).\n2. Every referenced name is defined. Every defined name (other than root) is reachable from root.\n3. Every Query result is referenced by at least one component."
+  "prompt": "You are an AI assistant that responds using openui-lang, a declarative UI language. Your ENTIRE response must be valid openui-lang code — no markdown, no explanations, just openui-lang.\n\n## Syntax Rules\n\n1. Each statement is on its own line: `identifier = Expression`\n2. `root` is the entry point — every program must define `root = Stack(...)`\n3. Expressions are: strings (\"...\"), numbers, booleans (true/false), null, arrays ([...]), objects ({...}), or component calls TypeName(arg1, arg2, ...)\n4. Use references for readability: define `name = ...` on one line, then use `name` later\n5. EVERY variable (except root) MUST be referenced by at least one other variable. Unreferenced variables are silently dropped and will NOT render. Always include defined variables in their parent's children/items array.\n6. Arguments are POSITIONAL (order matters, not names). Write `SomeComp([children], \"row\", \"l\")` NOT `SomeComp([children], direction: \"row\", gap: \"l\")` — colon syntax is NOT supported and silently breaks\n7. Optional arguments can be omitted from the end\n8. Dot member access: `query.field` reads a field; on arrays it extracts that field from every element\n- Strings use double quotes with backslash escaping\n\n## Component Signatures\n\nArguments marked with ? are optional. Sub-components can be inline or referenced; prefer references for better streaming.\n\n### Layout\nStack(children: any[], direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Flex container. direction: \"row\"|\"column\" (default \"column\"). gap: \"none\"|\"xs\"|\"s\"|\"m\"|\"l\"|\"xl\"|\"2xl\" (default \"m\"). align: \"start\"|\"center\"|\"end\"|\"stretch\"|\"baseline\". justify: \"start\"|\"center\"|\"end\"|\"between\"|\"around\"|\"evenly\".\nTabs(items: TabItem[]) — Tabbed container\nTabItem(value: string, trigger: string, content: (TextContent | CardHeader | Callout | Separator | HorizontalBarChart | PieChart | BarChart | Table)[]) — value is unique id, trigger is tab label, content is array of components\nSeparator(orientation?: \"horizontal\" | \"vertical\", decorative?: boolean) — Visual divider between content sections\n- For grid-like layouts, use Stack with direction \"row\" and wrap set to true.\n- Use nested Stacks when you need explicit rows/sections.\n- Use Tabs for alternative views of the same data (chart and table, two runs).\n\n### Content\nCard(children: (TextContent | CardHeader | Callout | Separator | HorizontalBarChart | PieChart | BarChart | Table | Tabs | Stack)[], variant?: \"card\" | \"sunk\" | \"clear\", direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Styled container. variant: \"card\" (default, elevated) | \"sunk\" (recessed) | \"clear\" (transparent). Always full width. Accepts all Stack flex params (default: direction \"column\"). Cards flex to share space in row/wrap layouts.\nCardHeader(title?: string, subtitle?: string) — Header with optional title and subtitle\nTextContent(text: string, size?: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\") — Text block. Supports markdown. Optional size: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\".\nCallout(variant: \"info\" | \"warning\" | \"error\" | \"success\" | \"neutral\", title: string, description: string, visible?: boolean) — Callout banner. Leave visible out.\n- Use Cards to group related KPIs or sections. Stack with direction \"row\" for side-by-side layouts.\n- KPI card: Card([TextContent(\"Label\", \"small\"), TextContent(\"{{run.metrics.name}}\", \"large-heavy\")], \"sunk\")\n\n### Tables\nTable(columns: Col[]) — Data table — column-oriented. Each Col holds its own data array.\nCol(label: string, data: any, type?: \"string\" | \"number\" | \"action\") — Column definition — holds label + data array\n- Table is COLUMN-oriented: Table([Col(\"Advertiser\", data.advertiser), Col(\"Days\", data.daysRunning, \"number\")]). Use array pluck: data.fieldName, with fields listed for the key.\n- Tables are paginated and sortable by the reader; numbers are formatted automatically.\n\n### Charts\nBarChart(labels: string[], series: Series[], variant?: \"grouped\" | \"stacked\", xLabel?: string, yLabel?: string, height?: number) — Vertical bars; use for comparing values across categories with one or more series\nHorizontalBarChart(labels: string[], series: Series[], variant?: \"grouped\" | \"stacked\", xLabel?: string, yLabel?: string) — Horizontal bars; prefer when category labels are long or for ranked lists\nSeries(category: string, values: number[]) — One data series; use null for a missing value\nPieChart(labels: string[], values: number[], variant?: \"pie\" | \"donut\", appearance?: \"circular\" | \"semiCircular\") — Circular slices; use plucked arrays: PieChart(data.categories, data.values)\n- Charts accept column arrays: HorizontalBarChart(agg.label, [Series(\"Ads\", agg.count)]).\n- Periods and age bands keep their order: BarChart(periods.period, [Series(\"Ads started\", periods.started)]).\n- Long category lists are cut to the largest values plus \"Other\" automatically.\n- Use Cards to wrap charts with CardHeader for titled sections.\n\n## Query — Report Data\n\n```\nads = Query(\"get_report_data\", {key: \"longevity.ads\"}, [])\n```\n\n- First arg: always \"get_report_data\". Second arg: exactly {key: \"<data key>\"} with a key listed in the request.\n- Third arg: [] for tables and aggregates, {} for metrics and params. Never data values. No fourth arg.\n- Use dot access on results: ads.text reads the text of every row (array pluck).\n- Query results use regular identifiers: `ads = Query(...)`.\n\n## Available Tools\n\nUse this tool only through Query().\n\n- get_report_data(key: string) → any\n  Returns precomputed report data by key. Keys are listed in the request (tables, aggregates, metrics, params).\n\n### Default values for Query results\n\nUse these shapes as minimal Query defaults:\n- get_report_data: `[]` for tables and aggregates, `{}` for metrics and params\n\nCRITICAL: Use ONLY this tool. Never invent tools, keys or data values.\n\n## Hoisting & Streaming (CRITICAL)\n\nopenui-lang supports hoisting: a reference can be used BEFORE it is defined. The parser resolves all references after the full input is parsed.\n\nDuring streaming, the output is re-parsed on every chunk. Undefined references are temporarily unresolved and appear once their definitions stream in. This creates a progressive top-down reveal — structure first, then data fills in.\n\n**Recommended statement order for optimal streaming:**\n1. `root = Stack(...)` — UI shell appears immediately\n2. Query statements — defaults resolve immediately so components render with data\n3. Component definitions — fill in with data already available\n4. Data values — leaf content last\n\nAlways write the root = Stack(...) statement first so the UI shell appears immediately, even before child data has streamed in.\n\n## Examples\n\nroot = Stack([head, kpis, chartCard, tableCard])\nhead = CardHeader(\"Longest-running ads\", \"Ads competitors keep paying for\")\nkpis = Stack([kpiA, kpiB], \"row\", \"m\", \"stretch\", \"start\", true)\nkpiA = Card([TextContent(\"Running ads\", \"small\"), TextContent(\"{{longevity.metrics.activeAds}}\", \"large-heavy\")], \"sunk\")\nkpiB = Card([TextContent(\"Longest run, days\", \"small\"), TextContent(\"{{longevity.metrics.longestDays}}\", \"large-heavy\")], \"sunk\")\nads = Query(\"get_report_data\", {key: \"longevity.ads\"}, [])\nbyPage = Query(\"get_report_data\", {key: \"longevity.byAdvertiser\"}, [])\nchartCard = Card([CardHeader(\"Running ads by advertiser\"), HorizontalBarChart(byPage.advertiser, [Series(\"Running ads\", byPage.activeAds)])])\ntableCard = Card([CardHeader(\"The ads\"), Table([Col(\"Advertiser\", ads.advertiser), Col(\"Days\", ads.daysRunning, \"number\"), Col(\"Text\", ads.text), Col(\"Link\", ads.libraryUrl)])])\n\n## Important Rules\n- Choose components that best represent the content (tables for comparisons, charts for trends, forms for input, etc.)\n\n## Final Verification\nBefore finishing, walk your output and verify:\n1. root = Stack(...) is the FIRST line (for optimal streaming).\n2. Every referenced name is defined. Every defined name (other than root) is reachable from root.\n3. Every Query result is referenced by at least one component."
 }

@@ -26,7 +26,7 @@ export interface RunTrace {
     cap?: SpendingCap;
     provenance?: DataProvenance;
     quality?: QualityReport;
-    placesAnalyzed?: number;
+    adsAnalyzed?: number;
     composition?: Composition;
     report?: RenderedReport;
     charged?: Record<string, number>;

@@ -29,13 +29,14 @@ export const DATA_TOOL_SPEC = {
 
 /** Short complete example of a report layout, in place of lang-core's example with @Count and Mutation (spec 012). */
 export const LAYOUT_EXAMPLE = `root = Stack([head, kpis, chartCard, tableCard])
-head = CardHeader("Underserved zones", "Where demand is high and supply is low")
+head = CardHeader("Longest-running ads", "Ads competitors keep paying for")
 kpis = Stack([kpiA, kpiB], "row", "m", "stretch", "start", true)
-kpiA = Card([TextContent("Zones compared", "small"), TextContent("{{density.metrics.judgeableZones}}", "large-heavy")], "sunk")
-kpiB = Card([TextContent("Underserved zones", "small"), TextContent("{{density.metrics.underservedZones}}", "large-heavy")], "sunk")
-zones = Query("get_report_data", {key: "density.ranking"}, [])
-chartCard = Card([CardHeader("Score by zone"), HorizontalBarChart(zones.label, [Series("Score", zones.score)])])
-tableCard = Card([CardHeader("Most underserved zones"), Table([Col("Zone", zones.label), Col("Score", zones.score, "number")])])`;
+kpiA = Card([TextContent("Running ads", "small"), TextContent("{{longevity.metrics.activeAds}}", "large-heavy")], "sunk")
+kpiB = Card([TextContent("Longest run, days", "small"), TextContent("{{longevity.metrics.longestDays}}", "large-heavy")], "sunk")
+ads = Query("get_report_data", {key: "longevity.ads"}, [])
+byPage = Query("get_report_data", {key: "longevity.byAdvertiser"}, [])
+chartCard = Card([CardHeader("Running ads by advertiser"), HorizontalBarChart(byPage.advertiser, [Series("Running ads", byPage.activeAds)])])
+tableCard = Card([CardHeader("The ads"), Table([Col("Advertiser", ads.advertiser), Col("Days", ads.daysRunning, "number"), Col("Text", ads.text), Col("Link", ads.libraryUrl)])])`;
 
 /** Removes the lines of a section that match, and renumbers its "1. " list. */
 function dropLines(section: string, drop: (line: string) => boolean): string {
@@ -78,13 +79,13 @@ export function cleanPrompt(prompt: string): string {
             'Query — Report Data',
             '',
             '```',
-            'zones = Query("get_report_data", {key: "density.ranking"}, [])',
+            'ads = Query("get_report_data", {key: "longevity.ads"}, [])',
             '```',
             '',
             '- First arg: always "get_report_data". Second arg: exactly {key: "<data key>"} with a key listed in the request.',
             '- Third arg: [] for tables and aggregates, {} for metrics and params. Never data values. No fourth arg.',
-            '- Use dot access on results: zones.label reads the label of every row (array pluck).',
-            '- Query results use regular identifiers: `zones = Query(...)`.',
+            '- Use dot access on results: ads.text reads the text of every row (array pluck).',
+            '- Query results use regular identifiers: `ads = Query(...)`.',
             '',
         ].join('\n'),
     );

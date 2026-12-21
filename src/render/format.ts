@@ -3,26 +3,20 @@
  * and the page (cells, axes): no Node-only imports.
  */
 import type { NumberFormat } from '../modules/types.js';
-import { decodeWeekband, MAX_BAND_HOUR } from '../modules/weekband.js';
 import type { ReportLocale } from './types.js';
 
 export const MISSING_VALUE = '—';
 
-type NumericFormat = Exclude<NumberFormat, 'weekday' | 'hour' | 'weekband'>;
-
-const OPTIONS: Record<NumericFormat, Intl.NumberFormatOptions> = {
+const OPTIONS: Record<NumberFormat, Intl.NumberFormatOptions> = {
     // 'always': Italian CLDR data would otherwise leave four-digit numbers unseparated (1250 instead of 1.250).
     count: { maximumFractionDigits: 0, useGrouping: 'always' },
-    score: { maximumFractionDigits: 0, useGrouping: 'always' },
-    rating: { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: 'always' },
     percent: { style: 'percent', maximumFractionDigits: 0 },
     decimal: { maximumFractionDigits: 2, useGrouping: 'always' },
-    coordinate: { minimumFractionDigits: 5, maximumFractionDigits: 5, useGrouping: false },
 };
 
 const cache = new Map<string, Intl.NumberFormat>();
 
-function formatter(format: NumericFormat, numberLocale: string): Intl.NumberFormat {
+function formatter(format: NumberFormat, numberLocale: string): Intl.NumberFormat {
     const key = `${numberLocale}|${format}`;
     let f = cache.get(key);
     if (!f) {
@@ -44,36 +38,25 @@ function dateFormatter(numberLocale: string, options: Intl.DateTimeFormatOptions
     return f;
 }
 
-/** Short day name, 0 = Monday (2024-01-01 was a Monday). */
-export function formatWeekday(day: number, numberLocale: string): string {
-    if (!Number.isInteger(day) || day < 0 || day > 6) return MISSING_VALUE;
-    return dateFormatter(numberLocale, { weekday: 'short' }).format(Date.UTC(2024, 0, 1 + day));
-}
+const ISO_DATE = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/;
 
-/** Hour 0–30 in the locale's clock ("20" / "8 PM"); 24 is "24" on 24-hour clocks; past 24 = next day. */
-export function formatHour(hour: number, numberLocale: string): string {
-    if (!Number.isInteger(hour) || hour < 0 || hour > MAX_BAND_HOUR) return MISSING_VALUE;
-    const f = dateFormatter(numberLocale, { hour: 'numeric' });
-    const text = f.format(Date.UTC(2024, 0, 1, hour % 24));
-    if (hour === 24 && /^\p{Nd}+$/u.test(text)) return '24';
-    return text;
-}
+/** Whether a text is a date or month as modules write them (YYYY-MM-DD, YYYY-MM). */
+export const isIsoDate = (text: string): boolean => ISO_DATE.test(text);
 
-export function formatWeekband(value: number, numberLocale: string): string {
-    const b = decodeWeekband(value);
-    if (!b) return MISSING_VALUE;
-    const days =
-        b.dayFrom === b.dayTo
-            ? formatWeekday(b.dayFrom, numberLocale)
-            : `${formatWeekday(b.dayFrom, numberLocale)}–${formatWeekday(b.dayTo, numberLocale)}`;
-    return `${days} ${formatHour(b.fromHour, numberLocale)}–${formatHour(b.toHour, numberLocale)}`;
+/** An ISO date ("2026-12-14") or month ("2026-12") in the report locale; any other text as it is. */
+export function formatDate(text: string, numberLocale: string): string {
+    const m = ISO_DATE.exec(text);
+    if (!m) return text;
+    const at = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3] ?? 1));
+    if (Number.isNaN(at)) return text;
+    const options: Intl.DateTimeFormatOptions = m[3]
+        ? { day: 'numeric', month: 'short', year: 'numeric' }
+        : { month: 'short', year: 'numeric' };
+    return dateFormatter(numberLocale, options).format(at);
 }
 
 export function formatNumber(value: unknown, format: NumberFormat | undefined, numberLocale: string): string {
     if (typeof value !== 'number' || !Number.isFinite(value)) return MISSING_VALUE;
-    if (format === 'weekday') return formatWeekday(value, numberLocale);
-    if (format === 'hour') return formatHour(value, numberLocale);
-    if (format === 'weekband') return formatWeekband(value, numberLocale);
     return formatter(format ?? 'decimal', numberLocale).format(value);
 }
 

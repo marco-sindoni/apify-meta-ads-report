@@ -1,5 +1,5 @@
 import type { ComponentRenderProps } from '@openuidev/react-lang';
-import { formatNumber } from '../../format.js';
+import { formatDate, formatNumber } from '../../format.js';
 import { fillText } from '../../texts.js';
 import { asArray, textOf, useReport } from '../context.js';
 import { BAR_ROW_PX, groupCategories, MAX_BARS, MAX_SLICES, type ChartSeries } from './chart-data.js';
@@ -22,10 +22,13 @@ function readSeries(nodes: unknown): ChartSeries[] {
 }
 
 function useChart(labelsRaw: unknown, seriesRaw: unknown, max: number) {
-    const { texts } = useReport();
+    const { texts, numberLocale } = useReport();
     const labels = asArray(labelsRaw).map((l) => textOf(l));
     const series = readSeries(seriesRaw);
-    return groupCategories(labels, series, max, (count) => fillText(texts['chart.other'], { count: String(count) }));
+    const data = groupCategories(labels, series, max, (count) =>
+        fillText(texts['chart.other'], { count: String(count) }),
+    );
+    return { ...data, labels: data.labels.map((l) => formatDate(l, numberLocale)) };
 }
 
 function Legend({ series }: { series: ChartSeries[] }) {

@@ -25,9 +25,6 @@ export const LAYOUT_ERROR_CODES = [
     'too-large',
     // spec 005
     'unknown-field',
-    'invalid-map',
-    // spec 008
-    'invalid-chart',
     // spec 012
     'wrong-language',
 ] as const;
@@ -106,7 +103,7 @@ export interface LlmUsage {
 export const USER_NOTE_CODES = [
     'no-module-available',
     'question-not-covered',
-    'category-not-found',
+    'advertiser-not-found',
     'module-unavailable',
     'selection-fallback',
     'layout-fallback',
@@ -114,7 +111,6 @@ export const USER_NOTE_CODES = [
     'input-too-large',
     // spec 005
     'render-fallback',
-    'map-basemap-unavailable',
     // spec 009, real runs
     'question-number-unused',
     // spec 011

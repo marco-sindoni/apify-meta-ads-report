@@ -1,10 +1,10 @@
 import { foreignLanguage } from '../layout/text-language.js';
-import type { ModuleId, Place, QualityReport } from '../../data/types.js';
+import type { Ad, ModuleId, QualityReport } from '../../data/types.js';
 import type { Catalog } from '../../modules/catalog.js';
 import { createResultStore, type ResultStore } from '../../modules/store.js';
-import type { CollectionInfo } from '../../modules/types.js';
+import type { RunContext } from '../../modules/types.js';
 import type { CallBudget, CallLogger } from '../budget.js';
-import { buildCategoryList, countCategories } from '../categories.js';
+import { buildAdvertiserList, countAdvertisers } from '../advertisers.js';
 import { COMPOSE_CONFIG } from '../config.js';
 import { correctionMessages } from '../correction.js';
 import { note } from '../notes.js';
@@ -17,18 +17,18 @@ import { moduleChoiceJsonSchema, moduleParamsJsonSchema } from './schema.js';
 
 export interface PlanInput {
     question?: string;
-    places: readonly Place[];
+    ads: readonly Ad[];
     quality: QualityReport;
     catalog: Catalog;
     budget: CallBudget;
-    /** How complete the data may be, for the modules (spec 007). */
-    collection?: CollectionInfo;
+    /** Collection facts for the modules: moment and completeness. */
+    context?: RunContext;
     logger?: CallLogger;
 }
 
 /**
  * Log line of a refused answer: step, error codes and, for refusals of module settings, the module and our own
- * message (closed vocabulary). Never the answer itself, nor categories written by the composer (added after the
+ * message (closed vocabulary). Never the answer itself, nor names written by the composer (added after the
  * 009 real runs, where a refused choice lost a filter on correction). `run` is the index of the run (step 2).
  */
 export function logSelectionRejected(
@@ -43,7 +43,7 @@ export function logSelectionRejected(
         attempt,
         errors: [...new Set(errors.map((e) => e.code))],
         details: errors
-            .filter((e) => e.module !== undefined && e.code !== 'category-not-found')
+            .filter((e) => e.module !== undefined && e.code !== 'advertiser-not-found')
             .map((e) => `${e.module}: ${e.message.slice(0, 200)}`),
     });
 }
@@ -57,14 +57,6 @@ export interface PlanResult {
     notes: UserNote[];
     /** Parts of the question no module covers, as quoted by the LLM (no reasons): telemetry only (spec 013). */
     uncoveredParts: string[];
-}
-
-const DEFAULT_LANGUAGE = 'en';
-/** Report languages (Marco, 2026-12-19): Italian or English; every other question language gets an English report. */
-const REPORT_LANGUAGES = new Set(['it', 'en']);
-export function reportLanguageOf(questionLanguage: string): string {
-    const primary = questionLanguage.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-    return REPORT_LANGUAGES.has(primary) ? primary : DEFAULT_LANGUAGE;
 }
 
 /** Available modules of the report without a question (FR-009); explore stays out (spec 009, FR-016). */
@@ -82,8 +74,8 @@ function defaultRuns(catalog: Catalog, quality: QualityReport): PlannedRun[] {
 /** Notes explaining why the question could not be used as asked. */
 function notesFromErrors(errors: SelectionError[], quality: QualityReport): UserNote[] {
     const notes: UserNote[] = [note('selection-fallback')];
-    const categories = [...new Set(errors.filter((e) => e.code === 'category-not-found').map((e) => e.category))];
-    if (categories.length > 0) notes.push(note('category-not-found', undefined, categories.map(String)));
+    const names = [...new Set(errors.filter((e) => e.code === 'advertiser-not-found').map((e) => e.advertiser))];
+    if (names.length > 0) notes.push(note('advertiser-not-found', undefined, names.map(String)));
     for (const e of errors.filter((x) => x.code === 'module-unavailable')) {
         const reason = quality.modules[e.module as ModuleId]?.reason;
         notes.push(note('module-unavailable', reason));
@@ -121,7 +113,6 @@ type RunOutcome =
 
 type ChosenRuns = {
     runs: PlannedRun[];
-    language: string;
     origin: SelectionOrigin;
     notes: UserNote[];
     uncoveredParts?: string[];
@@ -133,15 +124,15 @@ type ChosenRuns = {
  * own module and one correction; then the run names and the check of the question's numbers.
  */
 async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRuns> {
-    const { places, quality, catalog, budget, logger } = input;
+    const { ads, quality, catalog, budget, logger } = input;
+    const language = quality.profile.language;
     const description = catalog.describe(quality);
-    const sizes = [COMPOSE_CONFIG.CATEGORY_LIST_LIMIT, ...COMPOSE_CONFIG.CATEGORY_REDUCTION];
-    const lists = sizes.map((size) => buildCategoryList(places, size));
-    const ctx = { catalog, quality, categories: countCategories(places) };
+    const sizes = [COMPOSE_CONFIG.ADVERTISER_LIST_LIMIT, ...COMPOSE_CONFIG.ADVERTISER_REDUCTION];
+    const lists = sizes.map((size) => buildAdvertiserList(ads, size));
+    const ctx = { catalog, quality, advertisers: countAdvertisers(ads) };
     let uncoveredParts: string[] = [];
-    const fallback = (notes: UserNote[], language = DEFAULT_LANGUAGE): ChosenRuns => ({
+    const fallback = (notes: UserNote[]): ChosenRuns => ({
         runs: defaultRuns(catalog, quality),
-        language,
         origin: 'fallback',
         notes,
         uncoveredParts,
@@ -188,15 +179,14 @@ async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRun
         corrected = true;
     }
     budget.accept(choiceIndex);
-    // The whole report in one language: the choice's question language mapped to a report language.
-    const choice = { ...choiceCheck.choice, language: reportLanguageOf(choiceCheck.choice.language) };
+    const choice = choiceCheck.choice;
     uncoveredParts = choice.uncovered.map((u) => u.part);
     // The part is the user's own words; a reason the LLM wrote in another language is left out (spec 012).
     const uncoveredTexts = choice.uncovered.map((u) =>
-        u.reason.trim() === '' || foreignLanguage(u.reason, choice.language) ? u.part : `${u.part}: ${u.reason}`,
+        u.reason.trim() === '' || foreignLanguage(u.reason, language) ? u.part : `${u.part}: ${u.reason}`,
     );
     if (choice.runs.length === 0) {
-        return fallback([note('question-not-covered', undefined, uncoveredTexts)], choice.language);
+        return fallback([note('question-not-covered', undefined, uncoveredTexts)]);
     }
 
     // Step 2: the settings of each run, in parallel; LAYOUT_RESERVE calls always stay for the layout.
@@ -262,14 +252,13 @@ async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRun
     if (usable.length === 0) {
         // Same notes as a failed one-step choice: the reason of the first failure decides.
         const first = failed[0]!;
-        if (first.reason === 'too-large') return fallback([note('input-too-large')], choice.language);
-        if (first.reason === 'llm') return fallback([note('llm-unavailable')], choice.language);
+        if (first.reason === 'too-large') return fallback([note('input-too-large')]);
+        if (first.reason === 'llm') return fallback([note('llm-unavailable')]);
         return fallback(
             notesFromErrors(
                 failed.flatMap((o) => o.errors),
                 quality,
             ),
-            choice.language,
         );
     }
     /** A note about one run: the English title for the summary, the module for the page (spec 011). */
@@ -281,12 +270,12 @@ async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRun
         const module = choice.runs[i]!.module;
         if (outcome.status === 'default') notes.push(runNote('run-params-default', module));
         if (outcome.status === 'failed') {
-            const categories = outcome.errors
-                .filter((e) => e.code === 'category-not-found')
-                .map((e) => String(e.category));
+            const names = outcome.errors
+                .filter((e) => e.code === 'advertiser-not-found')
+                .map((e) => String(e.advertiser));
             notes.push(
-                categories.length > 0
-                    ? note('category-not-found', undefined, categories)
+                names.length > 0
+                    ? note('advertiser-not-found', undefined, names)
                     : runNote('run-params-invalid', module),
             );
         }
@@ -339,7 +328,6 @@ async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRun
 
     return {
         runs: planned,
-        language: choice.language,
         origin: corrected ? 'llm-corrected' : 'llm',
         notes,
         uncoveredParts,
@@ -348,7 +336,7 @@ async function chooseRuns(input: PlanInput, question: string): Promise<ChosenRun
 
 /** Plans the runs (from the question or by default) and executes them into a new store. */
 export async function planRuns(input: PlanInput): Promise<PlanResult> {
-    const { question, places, quality, catalog } = input;
+    const { question, ads, quality, catalog } = input;
     const store = createResultStore();
     // The always-available explore module alone does not make a report (spec 009): same exit as before.
     const available = defaultModules(catalog, quality);
@@ -362,7 +350,7 @@ export async function planRuns(input: PlanInput): Promise<PlanResult> {
             store,
             runs: [],
             refusedRuns: [],
-            language: DEFAULT_LANGUAGE,
+            language: quality.profile.language,
             origin: 'none',
             notes: [note('no-module-available', reasons)],
             uncoveredParts: [],
@@ -371,13 +359,13 @@ export async function planRuns(input: PlanInput): Promise<PlanResult> {
 
     const chosen = question
         ? await chooseRuns(input, question)
-        : { runs: defaultRuns(catalog, quality), language: DEFAULT_LANGUAGE, origin: 'default' as const, notes: [] };
+        : { runs: defaultRuns(catalog, quality), origin: 'default' as const, notes: [] };
 
     const runs: ExecutedRun[] = [];
     const refusedRuns: PlanResult['refusedRuns'] = [];
     for (const planned of chosen.runs) {
         const request = { module: planned.module, params: planned.params, ...(planned.as ? { as: planned.as } : {}) };
-        const outcome = catalog.run(request, places, quality, store, input.collection);
+        const outcome = catalog.run(request, ads, quality, store, input.context);
         if (outcome.status === 'ok') {
             runs.push({
                 runId: outcome.runId,
@@ -393,7 +381,7 @@ export async function planRuns(input: PlanInput): Promise<PlanResult> {
         store,
         runs,
         refusedRuns,
-        language: chosen.language,
+        language: quality.profile.language,
         origin: chosen.origin,
         notes: chosen.notes,
         uncoveredParts: chosen.uncoveredParts ?? [],

@@ -15,9 +15,9 @@ export const COMPOSE_CONFIG = Object.freeze({
     /** Calls always kept for the layout and its correction (spec 011, FR-014). */
     LAYOUT_RESERVE: 2,
     MAX_RUNS: 4,
-    CATEGORY_LIST_LIMIT: 40,
-    /** Category list sizes tried, in order, when the select input is over its cap. */
-    CATEGORY_REDUCTION: Object.freeze([20, 10]),
+    ADVERTISER_LIST_LIMIT: 40,
+    /** Advertiser list sizes tried, in order, when the select input is over its cap. */
+    ADVERTISER_REDUCTION: Object.freeze([20, 10]),
     /** Top-K sizes tried, in order, for every composer package when the layout input is over its cap. */
     SELECTION_REDUCTION: Object.freeze([5, 3]),
     MAX_STATEMENTS: 80,

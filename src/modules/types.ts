@@ -44,30 +44,20 @@ export interface CollectionInfo {
 
 export const COMPLETE_COLLECTION: CollectionInfo = Object.freeze({ truncatedByLimit: 0, searchLimitReached: false });
 
-export interface ModuleContext {
-    profile: DatasetProfile;
+/** What a run knows about the collection, passed by the pipeline. */
+export interface RunContext {
     /** Absent means complete (tests that call a module directly). */
     collection?: CollectionInfo;
     /** Moment the ads were collected (ISO 8601); absent = the latest start date of the ads. */
     collectedAt?: string;
 }
 
+export interface ModuleContext extends RunContext {
+    profile: DatasetProfile;
+}
+
 /** How a number is shown in the report (spec 005, research R3). */
-/**
- * `weekday` (0 = Monday … 6 = Sunday), `hour` (0–30, past 24 = next day) and `weekband` (an encoded time band,
- * see `encodeWeekband`) are shown as day and hour names in the report language (spec 008, research R6).
- */
-export const NUMBER_FORMATS = [
-    'count',
-    'rating',
-    'score',
-    'percent',
-    'decimal',
-    'coordinate',
-    'weekday',
-    'hour',
-    'weekband',
-] as const;
+export const NUMBER_FORMATS = ['count', 'percent', 'decimal'] as const;
 export type NumberFormat = (typeof NUMBER_FORMATS)[number];
 
 export interface ColumnDeclaration {
@@ -83,25 +73,17 @@ export interface TableDeclaration {
     columns: readonly ColumnDeclaration[];
     /** Columns copied into the run summary's top rows (spec 006); a subset of `columns`. */
     summaryColumns?: readonly string[];
-    /** Column holding the place id: the table has one row per ad and goes into ads.json (spec 006). */
+    /** Column holding the ad id: the table has one row per ad and goes into ads.json (spec 006). */
     adKey?: string;
     /** Columns copied into ads.json for each ad, with `adKey` (spec 006); a subset of `columns`. */
     adColumns?: readonly string[];
-    /** Numeric column coloring the ZoneMap of the fallback layout (spec 007); needs the bounds columns. */
-    zoneValue?: string;
-    /** Numeric column coloring the WeekGrid of the fallback layout (spec 008); needs `day` and `hour`. */
-    weekValue?: string;
-    /** Only for places.json (spec 007): not described to the composer, not readable by layouts. */
+    /** Bar chart drawn above the table by the standard layout: label column and numeric columns. */
+    chart?: { label: string; values: readonly string[] };
+    /** Only for ads.json (spec 007): not described to the composer, not readable by layouts. */
     internal?: boolean;
     /** May be empty by design (spec 009): the fallback layout leaves it out when it has no rows. */
     emptyByDesign?: boolean;
 }
-
-/** Columns a table needs to be drawn on a WeekGrid (spec 008). */
-export const WEEK_GRID_COLUMNS = ['day', 'hour'] as const;
-
-/** Columns a table needs to be drawn as zones on a ZoneMap (spec 007). */
-export const ZONE_BOUNDS_COLUMNS = ['south', 'west', 'north', 'east'] as const;
 
 export interface MetricDeclaration {
     name: string;
@@ -137,17 +119,17 @@ export interface ModuleDefinition<P> extends ModuleMeta {
     /** Strict schema with defaults: `{}` must be valid. */
     paramsSchema: z.ZodType<P>;
     /** Pure and synchronous: no network, no LLM, no charging. */
-    run(places: readonly Ad[], params: P, ctx: ModuleContext): ModuleResult;
+    run(ads: readonly Ad[], params: P, ctx: ModuleContext): ModuleResult;
 }
 
 /** A module as registered in the catalog: params type erased, checked by `paramsSchema` before `run`. */
 export interface RegisteredModule extends ModuleMeta {
     paramsSchema: z.ZodType;
-    run(places: readonly Ad[], params: unknown, ctx: ModuleContext): ModuleResult;
+    run(ads: readonly Ad[], params: unknown, ctx: ModuleContext): ModuleResult;
 }
 
 export function defineModule<P>(definition: ModuleDefinition<P>): RegisteredModule {
-    return { ...definition, run: (places, params, ctx) => definition.run(places, params as P, ctx) };
+    return { ...definition, run: (ads, params, ctx) => definition.run(ads, params as P, ctx) };
 }
 
 /** A request to run a module (data-model.md RunRequest). */

@@ -8,20 +8,19 @@ import type { PlannedRun } from '../types.js';
 import { ModuleChoiceSchema, SelectionSchema } from './schema.js';
 
 export type SelectionErrorCode =
-    'format' | 'no-runs' | 'too-many-runs' | 'duplicate-run-id' | 'category-not-found' | RefusalCode;
+    'format' | 'no-runs' | 'too-many-runs' | 'duplicate-run-id' | 'advertiser-not-found' | RefusalCode;
 
 export interface SelectionError {
     code: SelectionErrorCode;
     /** English, says what is allowed. */
     message: string;
     module?: string;
-    /** For category-not-found: the category as written by the composer. */
-    category?: string;
+    /** For advertiser-not-found: the page name as written by the composer. */
+    advertiser?: string;
 }
 
 export interface CheckedSelection {
     runs: PlannedRun[];
-    language: string;
     uncovered: { part: string; reason: string }[];
 }
 
@@ -30,7 +29,6 @@ export type SelectionCheck = { ok: true; selection: CheckedSelection } | { ok: f
 /** Step 1 of the choice (spec 011): modules and the part of the question each one covers. */
 export interface CheckedChoice {
     runs: { module: ModuleId; part: string }[];
-    language: string;
     uncovered: { part: string; reason: string }[];
 }
 
@@ -41,12 +39,12 @@ export type RunParamsCheck = { ok: true; params: Record<string, unknown> } | { o
 export interface SelectionContext {
     catalog: Catalog;
     quality: QualityReport;
-    /** Lower-cased category → spelling in the data (every category of the dataset). */
-    categories: ReadonlyMap<string, { name: string }>;
+    /** Lower-cased page name → spelling in the data (every advertiser of the dataset). */
+    advertisers: ReadonlyMap<string, { name: string }>;
 }
 
-/** Settings holding category names, checked against the category list. */
-const CATEGORY_SETTINGS = ['categories', 'excludeCategories'] as const;
+/** Settings holding advertiser names, checked against the advertiser list. */
+const ADVERTISER_SETTINGS = ['advertisers'] as const;
 
 /** Parses the answer as JSON, tolerating a fenced block around it. */
 function parseJson(content: string): unknown {
@@ -141,25 +139,20 @@ export function checkChoice(content: string, ctx: SelectionContext): ChoiceCheck
     if (!parsed.success) {
         return {
             ok: false,
-            errors: [
-                formatError(
-                    parsed.error.issues,
-                    '{ runs: [{ module, part }], language, uncovered: [{ part, reason }] }',
-                ),
-            ],
+            errors: [formatError(parsed.error.issues, '{ runs: [{ module, part }], uncovered: [{ part, reason }] }')],
         };
     }
-    const { runs, language, uncovered } = parsed.data;
+    const { runs, uncovered } = parsed.data;
     const errors = moduleErrors(runs, uncovered, ctx);
     if (errors.length > 0) return { ok: false, errors };
     return {
         ok: true,
-        choice: { runs: runs.map((r) => ({ module: r.module as ModuleId, part: r.part })), language, uncovered },
+        choice: { runs: runs.map((r) => ({ module: r.module as ModuleId, part: r.part })), uncovered },
     };
 }
 
 /**
- * Settings of one run (spec 011, step 2): own keys only, empty values removed, categories present in the data
+ * Settings of one run (spec 011, step 2): own keys only, empty values removed, advertisers present in the data
  * (rewritten with their spelling), then the catalog's own check (003, FR-006). All errors are collected.
  */
 export function checkParams(module: ModuleId, rawParams: unknown, ctx: SelectionContext): RunParamsCheck {
@@ -169,20 +162,20 @@ export function checkParams(module: ModuleId, rawParams: unknown, ctx: Selection
     }
     const params = ownSettings(ctx.catalog, module, cleaned as Record<string, unknown>);
     const errors: SelectionError[] = [];
-    // Category settings take only categories of the data, rewritten with their spelling (explore: excludeCategories).
-    for (const setting of CATEGORY_SETTINGS) {
+    // Advertiser settings take only page names of the data, rewritten with their spelling.
+    for (const setting of ADVERTISER_SETTINGS) {
         const values = params[setting];
         if (!Array.isArray(values)) continue;
         const rewritten: string[] = [];
         for (const value of values) {
-            const found = typeof value === 'string' ? ctx.categories.get(value.trim().toLowerCase()) : undefined;
+            const found = typeof value === 'string' ? ctx.advertisers.get(value.trim().toLowerCase()) : undefined;
             if (found) rewritten.push(found.name);
             else {
                 errors.push({
-                    code: 'category-not-found',
+                    code: 'advertiser-not-found',
                     module,
-                    category: String(value),
-                    message: `Category ${JSON.stringify(value)} is not in the data: use only categories from the "categories" list, or none.`,
+                    advertiser: String(value),
+                    message: `Advertiser ${JSON.stringify(value)} is not in the data: use only names from the "advertisers" list, or none.`,
                 });
             }
         }
@@ -236,7 +229,7 @@ export function assembleRuns(runs: readonly { module: ModuleId; params: Record<s
 }
 
 /**
- * Checks a whole answer in the one-step shape `{ runs: [{ module, params, as? }], language, uncovered }`: the
+ * Checks a whole answer in the one-step shape `{ runs: [{ module, params, as? }], uncovered }`: the
  * same checks as the two steps together (modules, then settings, then run names). Used by the evaluation
  * script and the tests of the settings checks.
  */
@@ -252,14 +245,11 @@ export function checkSelection(content: string, ctx: SelectionContext): Selectio
         return {
             ok: false,
             errors: [
-                formatError(
-                    parsed.error.issues,
-                    '{ runs: [{ module, params, as? }], language, uncovered: [{ part, reason }] }',
-                ),
+                formatError(parsed.error.issues, '{ runs: [{ module, params, as? }], uncovered: [{ part, reason }] }'),
             ],
         };
     }
-    const { runs, language, uncovered } = parsed.data;
+    const { runs, uncovered } = parsed.data;
     const errors = moduleErrors(runs, uncovered, ctx);
     const valid: { module: ModuleId; params: Record<string, unknown>; as?: string }[] = [];
     for (const run of runs.slice(0, COMPOSE_CONFIG.MAX_RUNS)) {
@@ -290,5 +280,5 @@ export function checkSelection(content: string, ctx: SelectionContext): Selectio
     const assembled = assembleRuns(valid);
     errors.push(...assembled.errors);
     if (errors.length > 0) return { ok: false, errors };
-    return { ok: true, selection: { runs: assembled.runs, language, uncovered } };
+    return { ok: true, selection: { runs: assembled.runs, uncovered } };
 }

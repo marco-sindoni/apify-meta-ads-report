@@ -1,118 +1,107 @@
 /**
- * The settings each analysis ran with, written in the report language and shown under the header
- * (009 real runs: a filter left out by the composer must be visible to the reader). Built by code from
- * the executed params; values differing from the module defaults only, never `topK` (a composer setting).
+ * The settings each analysis ran with, written in the report language and shown under the header, so a filter left
+ * out by the composer is visible to the reader. Built by code from the executed params; values differing from the
+ * module defaults only, never `topK` (a composer setting).
  */
 import type { ModuleId } from '../data/types.js';
 import type { ExecutedRun } from '../compose/types.js';
 import { FALLBACK_TEXTS } from '../compose/layout/fallback-texts.js';
 import type { Catalog } from '../modules/catalog.js';
-import { formatHour, formatNumber, formatWeekday } from './format.js';
-import { fixedLabel } from './labels.js';
+import { formatDate, formatNumber } from './format.js';
+import { codeLabel, type LabelKind } from './labels.js';
 import type { PageFilters, ReportLocale, TextsLanguage } from './types.js';
 
 type Words = Record<string, string>;
 
 const SETTINGS: Record<TextsLanguage, Words> = {
     en: {
-        categories: 'Categories',
-        excludeCategories: 'Excluded categories',
-        gaps: 'Gaps',
-        minReviews: 'Minimum reviews',
-        cellSizeMeters: 'Zone side',
-        days: 'Days',
-        fromHour: 'From',
-        toHour: 'Until',
-        rating: 'Rating',
-        reviews: 'Reviews',
-        has: 'With',
-        lacks: 'Without',
-        postalCodes: 'Postal codes',
-        neighborhoods: 'Neighborhoods',
-        nameContains: 'Name contains',
+        advertisers: 'Advertisers',
+        minDays: 'Running for at least',
+        period: 'Period',
+        offer: 'Offer',
+        status: 'Status',
+        formats: 'Formats',
+        platforms: 'Platforms',
+        offers: 'Offers',
+        angles: 'Message angles',
+        startedFrom: 'Started from',
+        startedTo: 'Started until',
+        textContains: 'Text contains',
         groupBy: 'Grouped by',
         sortBy: 'Sorted by',
         order: 'Order',
-        minGroupSize: 'Groups of at least',
     },
     it: {
-        categories: 'Categorie',
-        excludeCategories: 'Categorie escluse',
-        gaps: 'Carenze',
-        minReviews: 'Recensioni minime',
-        cellSizeMeters: 'Lato delle zone',
-        days: 'Giorni',
-        fromHour: 'Dalle',
-        toHour: 'Fino alle',
-        rating: 'Voto',
-        reviews: 'Recensioni',
-        has: 'Con',
-        lacks: 'Senza',
-        postalCodes: 'CAP',
-        neighborhoods: 'Quartieri',
-        nameContains: 'Nome contiene',
-        groupBy: 'Raggruppate per',
-        sortBy: 'Ordinate per',
+        advertisers: 'Inserzionisti',
+        minDays: 'In corso da almeno',
+        period: 'Periodo',
+        offer: 'Offerta',
+        status: 'Stato',
+        formats: 'Formati',
+        platforms: 'Piattaforme',
+        offers: 'Offerte',
+        angles: 'Leve del messaggio',
+        startedFrom: 'Avviati dal',
+        startedTo: 'Avviati fino al',
+        textContains: 'Testo contiene',
+        groupBy: 'Raggruppati per',
+        sortBy: 'Ordinati per',
         order: 'Ordine',
-        minGroupSize: 'Gruppi di almeno',
     },
 };
 
 const VALUES: Record<TextsLanguage, Record<string, Words>> = {
     en: {
+        period: { month: 'month', week: 'week' },
+        status: { any: 'any', running: 'still running', stopped: 'stopped' },
         groupBy: {
-            category: 'category',
-            postalCode: 'postal code',
-            neighborhood: 'neighborhood',
-            ratingBand: 'rating band',
-            reviewsBand: 'reviews band',
-            website: 'website',
-            phone: 'phone',
-            claimed: 'claimed listing',
-            none: 'none (list of places)',
+            none: 'none (list of ads)',
+            advertiser: 'advertiser',
+            format: 'format',
+            platform: 'platform',
+            offer: 'offer',
+            angle: 'message angle',
+            cta: 'call to action',
+            domain: 'landing domain',
+            startMonth: 'start month',
         },
-        sortBy: {
-            count: 'number of places',
-            avgRating: 'average rating',
-            totalReviews: 'total reviews',
-            medianReviews: 'median reviews',
-            websiteShare: 'share with a website',
-            claimedShare: 'share claimed',
-            name: 'name',
-            rating: 'rating',
-            reviews: 'reviews',
-        },
+        sortBy: { daysRunning: 'days running', startDate: 'start date', versions: 'versions', euReach: 'EU reach' },
         order: { desc: 'descending', asc: 'ascending' },
-        range: { atLeast: 'at least {value}', below: 'below {value}' },
+        unit: { days: '{value} days' },
     },
     it: {
+        period: { month: 'mese', week: 'settimana' },
+        status: { any: 'tutti', running: 'ancora in corso', stopped: 'fermati' },
         groupBy: {
-            category: 'categoria',
-            postalCode: 'CAP',
-            neighborhood: 'quartiere',
-            ratingBand: 'fascia di voto',
-            reviewsBand: 'fascia di recensioni',
-            website: 'sito web',
-            phone: 'telefono',
-            claimed: 'scheda rivendicata',
-            none: 'nessuno (elenco di attività)',
+            none: 'nessuno (elenco di annunci)',
+            advertiser: 'inserzionista',
+            format: 'formato',
+            platform: 'piattaforma',
+            offer: 'offerta',
+            angle: 'leva del messaggio',
+            cta: "invito all'azione",
+            domain: 'sito di arrivo',
+            startMonth: 'mese di avvio',
         },
         sortBy: {
-            count: 'numero di attività',
-            avgRating: 'voto medio',
-            totalReviews: 'recensioni totali',
-            medianReviews: 'recensioni mediane',
-            websiteShare: 'quota con sito web',
-            claimedShare: 'quota rivendicate',
-            name: 'nome',
-            rating: 'voto',
-            reviews: 'recensioni',
+            daysRunning: 'giorni di attività',
+            startDate: 'data di inizio',
+            versions: 'versioni',
+            euReach: 'copertura UE',
         },
         order: { desc: 'decrescente', asc: 'crescente' },
-        range: { atLeast: 'almeno {value}', below: 'sotto {value}' },
+        unit: { days: '{value} giorni' },
     },
 };
 
+/** Settings holding codes of the data. */
+const CODED: Record<string, LabelKind> = {
+    offer: 'offer',
+    offers: 'offer',
+    angles: 'angle',
+    formats: 'format',
+    platforms: 'platform',
+};
 const HIDDEN = new Set(['topK']);
 /** Shown even when equal to the default: it says what the table is. */
 const ALWAYS = new Set(['groupBy']);
@@ -128,39 +117,17 @@ export function moduleTitle(module: ModuleId, lang: TextsLanguage, catalog: Cata
 /** Settings of every executed run, in the report language. */
 export function pageFilters(runs: readonly ExecutedRun[], catalog: Catalog, locale: ReportLocale): PageFilters[] {
     const lang = locale.texts;
+    const words = VALUES[lang];
     const num = (v: unknown) => formatNumber(v, 'decimal', locale.numberLocale);
     const list = (v: unknown, each: (x: unknown) => string) => (Array.isArray(v) ? v.map(each).join(', ') : each(v));
 
     const value = (name: string, v: unknown): string => {
-        const words = VALUES[lang];
-        switch (name) {
-            case 'gaps':
-                return list(v, (x) => fixedLabel(lang, x) ?? String(x));
-            case 'has':
-            case 'lacks':
-                return list(v, (x) => fixedLabel(lang, `field.${String(x)}`) ?? String(x));
-            case 'days':
-                return list(v, (x) => formatWeekday(Number(x), locale.numberLocale));
-            case 'fromHour':
-            case 'toHour':
-                return formatHour(Number(v), locale.numberLocale);
-            case 'cellSizeMeters':
-                return `${num(v)} m`;
-            case 'groupBy':
-            case 'sortBy':
-            case 'order':
-                return words[name]?.[String(v)] ?? String(v);
-            case 'rating':
-            case 'reviews': {
-                const range = v as { atLeast?: number; below?: number };
-                return (['atLeast', 'below'] as const)
-                    .filter((k) => range[k] !== undefined)
-                    .map((k) => (words.range?.[k] ?? k).replace('{value}', num(range[k])))
-                    .join(', ');
-            }
-            default:
-                return list(v, (x) => (typeof x === 'number' ? num(x) : String(x)));
-        }
+        const kind = CODED[name];
+        if (kind) return list(v, (x) => codeLabel(kind, String(x), locale));
+        if (name === 'minDays') return words.unit!.days!.replace('{value}', num(v));
+        if (name === 'startedFrom' || name === 'startedTo') return formatDate(String(v), locale.numberLocale);
+        if (words[name]) return words[name][String(v)] ?? String(v);
+        return list(v, (x) => (typeof x === 'number' ? num(x) : String(x)));
     };
 
     return runs.map((run) => {

@@ -19,9 +19,13 @@ export interface ChartData {
     otherCount: number;
 }
 
+/** "2026-12", "2026-12-14", "18-24", "65+", and the age row without a band. */
+const SCALE_LABEL = /^(\d{4}-\d{2}(-\d{2})?|\d{2}-\d{2}|\d{2}\+|Unknown|Non indicato)$/;
+
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /**
+ * Dates, months and age bands: order kept, only the last `max` shown (they are a scale, not a ranking).
  * One series: sorted by value, largest first, cut to `max` with the rest summed into "Other".
  * Several series: order kept, the rest summed per series.
  */
@@ -34,6 +38,14 @@ export function groupCategories(
     const n = labels.length;
     const clean = series.map((s) => ({ category: s.category, values: labels.map((_, i) => num(s.values[i])) }));
     let order = labels.map((_, i) => i);
+    if (n > 0 && labels.every((l) => SCALE_LABEL.test(l))) {
+        const last = order.slice(-max);
+        return {
+            labels: last.map((i) => labels[i]!),
+            series: clean.map((s) => ({ category: s.category, values: last.map((i) => s.values[i]!) })),
+            otherCount: 0,
+        };
+    }
     if (clean.length === 1) {
         const v = clean[0]!.values;
         order.sort((a, b) => (v[b] ?? -Infinity) - (v[a] ?? -Infinity) || a - b);

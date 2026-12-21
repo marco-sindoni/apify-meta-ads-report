@@ -1,6 +1,5 @@
 import type { Catalog } from '../../modules/catalog.js';
 import type { ResultStore } from '../../modules/store.js';
-import { ZONE_BOUNDS_COLUMNS } from '../../modules/types.js';
 import { DATA_TOOL } from '../config.js';
 import type { ModuleId } from '../../data/types.js';
 import type { ExecutedRun } from '../types.js';
@@ -32,10 +31,10 @@ export function standardModuleTitle(module: ModuleId, language: string, catalog:
 }
 
 /** Standard label of a table column or aggregate field in the report language, or undefined. */
-export function standardColumnLabel(module: ModuleId, column: string, language: string): string | undefined {
+export function standardColumnLabel(column: string, language: string): string | undefined {
     const t = standardTextsFor(language);
     if (!t) return undefined;
-    return t.texts.modules?.[module]?.columns[column] ?? (t.english ? humanize(column) : undefined);
+    return t.texts.columns[column] ?? (t.english ? humanize(column) : undefined);
 }
 
 /** "reviewsCount" → "Reviews count", "byGap" → "By gap". */
@@ -68,7 +67,7 @@ export function buildFallbackLayout(
         const declaration = catalog.declaration(run.module);
         const m = t.modules?.[run.module];
         const tableTitle = (name: string) => m?.tables[name] ?? humanize(name === 'all' ? 'details' : name);
-        const columnLabel = (name: string) => m?.columns[name] ?? humanize(name);
+        const columnLabel = (name: string) => t.columns[name] ?? humanize(name);
         const id = `${idPrefix}${String.fromCharCode(97 + i)}`; // ra, rb, … (identifiers without digits)
         const parts: string[] = [];
         const sameModuleBefore = runs.slice(0, i).filter((r) => r.module === run.module).length;
@@ -103,7 +102,7 @@ export function buildFallbackLayout(
             const card = `${id}Agg${String.fromCharCode(65 + k)}`;
             lines.push(`${q} = ${query(key, '[]')}`);
             lines.push(
-                `${card} = Card([CardHeader(${str(m?.aggregates[aggregate] ?? humanize(aggregate))}), HorizontalBarChart(${q}.label, [Series(${str(t.places)}, ${q}.count)])])`,
+                `${card} = Card([CardHeader(${str(m?.aggregates[aggregate] ?? humanize(aggregate))}), HorizontalBarChart(${q}.label, [Series(${str(t.ads)}, ${q}.count)])])`,
             );
             parts.push(card);
         });
@@ -115,34 +114,17 @@ export function buildFallbackLayout(
             if (table.emptyByDesign && (!Array.isArray(tableRows) || tableRows.length === 0)) return;
             const q = `${id}Table${String.fromCharCode(65 + k)}Data`;
             const card = `${id}Table${String.fromCharCode(65 + k)}`;
-            // A week table is shown only as a WeekGrid (spec 008): its 168 rows are not useful as a table.
-            if (table.weekValue !== undefined) {
-                lines.push(`${q} = ${query(key, '[]')}`);
-                lines.push(
-                    `${card} = Card([CardHeader(${str(tableTitle(table.name))}), WeekGrid(${q}, ${str(table.weekValue)})])`,
-                );
-                parts.push(card);
-                return;
-            }
             const columns = table.columns
                 .slice(0, MAX_TABLE_COLUMNS)
                 .map((c) => `Col(${str(columnLabel(c.name))}, ${q}.${c.name})`)
                 .join(', ');
             lines.push(`${q} = ${query(key, '[]')}`);
-            lines.push(`${card} = Card([CardHeader(${str(tableTitle(table.name))}), Table([${columns}])])`);
+            const chart = table.chart;
+            const bars = chart
+                ? `BarChart(${q}.${chart.label}, [${chart.values.map((v) => `Series(${str(columnLabel(v))}, ${q}.${v})`).join(', ')}]), `
+                : '';
+            lines.push(`${card} = Card([CardHeader(${str(tableTitle(table.name))}), ${bars}Table([${columns}])])`);
             parts.push(card);
-            // A zone map for zone tables (spec 007), otherwise a map for every table with coordinates (spec 005).
-            const names = table.columns.map((c) => c.name);
-            const zones = ZONE_BOUNDS_COLUMNS.every((c) => names.includes(c));
-            if (zones && table.zoneValue !== undefined) {
-                const mapCard = `${id}Map${String.fromCharCode(65 + k)}`;
-                lines.push(`${mapCard} = Card([CardHeader(${str(t.map)}), ZoneMap(${q}, ${str(table.zoneValue)})])`);
-                parts.push(mapCard);
-            } else if (!zones && names.includes('lat') && names.includes('lng')) {
-                const mapCard = `${id}Map${String.fromCharCode(65 + k)}`;
-                lines.push(`${mapCard} = Card([CardHeader(${str(t.map)}), PlaceMap(${q})])`);
-                parts.push(mapCard);
-            }
         });
 
         const notes = store.get(`${run.runId}.notes`);

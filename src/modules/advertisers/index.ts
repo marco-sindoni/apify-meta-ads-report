@@ -174,7 +174,6 @@ export const advertisersModule = defineModule<AdvertisersParams>({
             columns: [
                 { name: 'rank', description: 'Position, 1 = most ads', format: 'count' },
                 { name: 'advertiser', description: 'Page name' },
-                { name: 'category', description: 'Page category' },
                 { name: 'ads', description: 'Ads analyzed', format: 'count' },
                 { name: 'activeAds', description: 'Ads still running', format: 'count' },
                 { name: 'newLast30', description: 'Ads started in the last 30 days', format: 'count' },
@@ -192,6 +191,7 @@ export const advertisersModule = defineModule<AdvertisersParams>({
                 { name: 'topDomain', description: 'Main landing domain' },
                 { name: 'euReach', description: 'EU/UK reach summed over ads, or null', format: 'count' },
                 { name: 'igFollowers', description: 'Instagram followers, or null', format: 'count' },
+                { name: 'category', description: 'Page category' },
                 { name: 'advertiserId', description: 'Facebook page id' },
             ],
             summaryColumns: ['rank', 'advertiser', 'ads', 'activeAds', 'newLast30', 'medianDays', 'topDomain'],

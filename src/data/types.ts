@@ -65,9 +65,7 @@ export const AdSchema = z.object({
     /** EU (plus UK) reach from Meta's transparency data; null when absent. */
     euReach: z.number().nullable(),
     reachCountries: z.array(z.object({ country: z.string(), reach: z.number() })),
-    ageGenderReach: z.array(
-        z.object({ age: z.string(), male: z.number(), female: z.number(), unknown: z.number() }),
-    ),
+    ageGenderReach: z.array(z.object({ age: z.string(), male: z.number(), female: z.number(), unknown: z.number() })),
     brandedPartner: z.string().nullable(),
     offers: z.array(OfferCodeSchema),
     angles: z.array(AngleCodeSchema),

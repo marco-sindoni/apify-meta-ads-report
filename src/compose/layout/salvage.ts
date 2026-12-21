@@ -24,16 +24,7 @@ export interface SalvageResult {
 const WHOLE_PROGRAM: ReadonlySet<LayoutError['code']> = new Set(['truncated', 'missing-root', 'too-large']);
 
 /** Components that show data of a run: a run keeps a view if one of them reads one of its Queries. */
-const VIEWS: ReadonlySet<string> = new Set([
-    'Col',
-    'HorizontalBarChart',
-    'BarChart',
-    'PieChart',
-    'Series',
-    'PlaceMap',
-    'ZoneMap',
-    'WeekGrid',
-]);
+const VIEWS: ReadonlySet<string> = new Set(['Col', 'HorizontalBarChart', 'BarChart', 'PieChart', 'Series']);
 
 interface Node {
     k?: string;

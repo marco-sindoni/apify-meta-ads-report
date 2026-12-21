@@ -2,10 +2,10 @@
 export const OUTPUT = {
     reportKey: 'report.html',
     reportContentType: 'text/html; charset=utf-8',
-    detailsKey: 'places.json',
+    detailsKey: 'ads.json',
     detailsContentType: 'application/json; charset=utf-8',
-    /** Smallest report worth making: the minimum of `maxPlaces` in the input (FR-012). */
-    minPlaces: 10,
+    /** Smallest report worth making, when the spending limit reduces the ads. */
+    minAds: 10,
     summaryMaxBytes: 20_000,
     summaryTopRows: 5,
     /** Scraped texts in the summary are cut to this many characters (research R5). */
@@ -16,9 +16,9 @@ export const OUTPUT = {
     retention: "Links work as long as this run's storage is kept (data retention of your Apify plan).",
 } as const;
 
-/** Pay-per-event events (M1). Prices live in the monetization settings (spec 010). */
+/** Pay-per-event events (M1). Prices live in the monetization settings (spec 002). */
 export const EVENTS = {
     report: 'report',
-    placeAnalyzed: 'place-analyzed',
+    adAnalyzed: 'ad-analyzed',
 } as const;
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];

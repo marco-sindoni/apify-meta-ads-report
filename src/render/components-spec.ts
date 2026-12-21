@@ -1,7 +1,7 @@
 /**
  * The report component library (spec 005, research R1, R6): names, positional props and descriptions.
- * The 14 components of the spec 004 library keep the same schema (MIT-licensed OpenUI schemas, reproduced);
- * `PlaceMap` is ours. No React here: the page passes its components, the generator passes placeholders.
+ * The 14 components of the spec 004 library keep the same schema (MIT-licensed OpenUI schemas, reproduced).
+ * No React here: the page passes its components, the generator passes placeholders.
  */
 import { createLibrary, defineComponent } from '@openuidev/lang-core';
 import { z } from 'zod';
@@ -22,17 +22,8 @@ export const REPORT_COMPONENTS = [
     'PieChart',
     'Tabs',
     'TabItem',
-    'PlaceMap',
-    'ZoneMap',
-    'WeekGrid',
 ] as const;
 export type ReportComponentName = (typeof REPORT_COMPONENTS)[number];
-
-/** Rows shown highlighted on the map: tables are in priority order (contracts/render.md). */
-export const MAP_HIGHLIGHTED_ROWS = 10;
-
-/** ZoneMap palette, light to dark: 5 equal-interval classes (spec 007, research R7). */
-export const ZONE_COLORS: readonly string[] = ['#dbeafe', '#93c5fd', '#60a5fa', '#2563eb', '#1e3a8a'];
 
 const FlexProps = {
     direction: z.enum(['row', 'column']).optional(),
@@ -64,26 +55,18 @@ const GROUPS = [
         name: 'Tables',
         components: ['Table', 'Col'],
         notes: [
-            '- Table is COLUMN-oriented: Table([Col("Name", data.name), Col("Reviews", data.reviewsCount, "number")]). Use array pluck: data.fieldName, with fields listed for the key.',
+            '- Table is COLUMN-oriented: Table([Col("Advertiser", data.advertiser), Col("Days", data.daysRunning, "number")]). Use array pluck: data.fieldName, with fields listed for the key.',
             '- Tables are paginated and sortable by the reader; numbers are formatted automatically.',
         ],
     },
     {
         name: 'Charts',
-        components: ['BarChart', 'HorizontalBarChart', 'Series', 'PieChart', 'WeekGrid'],
+        components: ['BarChart', 'HorizontalBarChart', 'Series', 'PieChart'],
         notes: [
-            '- WeekGrid(data, "column") colors the hours of the week by a numeric column of a table with day and hour: WeekGrid(week, "offerShare", "Open places by hour").',
-            '- Charts accept column arrays: HorizontalBarChart(agg.label, [Series("Places", agg.count)]).',
+            '- Charts accept column arrays: HorizontalBarChart(agg.label, [Series("Ads", agg.count)]).',
+            '- Periods and age bands keep their order: BarChart(periods.period, [Series("Ads started", periods.started)]).',
             '- Long category lists are cut to the largest values plus "Other" automatically.',
             '- Use Cards to wrap charts with CardHeader for titled sections.',
-        ],
-    },
-    {
-        name: 'Maps',
-        components: ['PlaceMap', 'ZoneMap'],
-        notes: [
-            '- PlaceMap(data) takes a whole table Query of places (rows with lat and lng): PlaceMap(leads, "Where the leads are"). Tables of zones are never drawn with PlaceMap.',
-            '- ZoneMap(data, "column") colors square zones by a numeric column of a table with south, west, north, east: ZoneMap(zones, "score", "Underserved zones").',
         ],
     },
 ];
@@ -180,43 +163,13 @@ export function buildReportLibrary<C>(impl: Record<ReportComponentName, C>, with
         z.object({ columns: z.array(Col.ref) }),
         'Data table — column-oriented. Each Col holds its own data array.',
     );
-    const PlaceMap = def(
-        'PlaceMap',
-        z.object({ rows: z.any(), caption: z.string().optional() }),
-        'Map of places positioned by latitude/longitude, with street background when available. Pass a whole table Query (rows with lat, lng, name). The first rows are highlighted.',
-    );
-    const zoneProps = {
-        rows: z.any(),
-        value: z.string(),
-        caption: z.string().optional(),
-    };
-    const ZoneMap = def(
-        'ZoneMap',
-        withColFormat ? z.object({ ...zoneProps, format: z.enum(NUMBER_FORMATS).optional() }) : z.object(zoneProps),
-        'Map of square zones colored by a numeric column (value = column name), with legend. Pass a whole table Query with south, west, north, east, label.',
-    );
-    const WeekGrid = def(
-        'WeekGrid',
-        withColFormat ? z.object({ ...zoneProps, format: z.enum(NUMBER_FORMATS).optional() }) : z.object(zoneProps),
-        'Grid of the 7 days by 24 hours colored by a numeric column (value = column name), uncovered hours outlined. Pass a whole table Query with day and hour.',
-    );
-    const content = [
-        TextContent,
-        CardHeader,
-        Callout,
-        Separator,
-        HorizontalBarChart,
-        PieChart,
-        BarChart,
-        Table,
-        WeekGrid,
-    ];
+    const content = [TextContent, CardHeader, Callout, Separator, HorizontalBarChart, PieChart, BarChart, Table];
     const TabItem = def(
         'TabItem',
         z.object({
             value: z.string(),
             trigger: z.string(),
-            content: z.array(z.union([...content.map((c) => c.ref), PlaceMap.ref, ZoneMap.ref])),
+            content: z.array(z.union([...content.map((c) => c.ref)])),
         }),
         'value is unique id, trigger is tab label, content is array of components',
     );
@@ -229,7 +182,7 @@ export function buildReportLibrary<C>(impl: Record<ReportComponentName, C>, with
     const Card = def(
         'Card',
         z.object({
-            children: z.array(z.union([...content.map((c) => c.ref), Tabs.ref, Stack.ref, PlaceMap.ref, ZoneMap.ref])),
+            children: z.array(z.union([...content.map((c) => c.ref), Tabs.ref, Stack.ref])),
             variant: z.enum(['card', 'sunk', 'clear']).optional(),
             ...FlexProps,
         }),
@@ -254,9 +207,6 @@ export function buildReportLibrary<C>(impl: Record<ReportComponentName, C>, with
             PieChart,
             Tabs,
             TabItem,
-            PlaceMap,
-            ZoneMap,
-            WeekGrid,
         ],
     });
 }

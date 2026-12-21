@@ -1,7 +1,7 @@
 /**
  * Prepares a validated layout program for the page (research R2, R3, R6): removes statements that the root
  * does not reach, replaces placeholders with formatted numbers, annotates table columns with their format,
- * and collects the data keys and maps it uses.
+ * and collects the data keys it uses.
  */
 import { columnFormat, placeholderFormat } from '../compose/layout/fields.js';
 import { PLACEHOLDER_PATTERN } from '../compose/layout/placeholders.js';
@@ -70,34 +70,6 @@ export function queryKeys(parsed: OpenUiParseResult): Map<string, string> {
     return keys;
 }
 
-interface ElementLike {
-    type?: string;
-    typeName?: string;
-    props?: Record<string, unknown>;
-    statementId?: string;
-}
-
-/** Every PlaceMap and ZoneMap whose rows are a Query result (contracts/render.md, spec 007). */
-function collectMaps(parsed: OpenUiParseResult, keys: Map<string, string>): PreparedProgram['maps'] {
-    const maps: PreparedProgram['maps'] = [];
-    const visit = (value: unknown, statementId: string | undefined): void => {
-        if (Array.isArray(value)) return value.forEach((v) => visit(v, statementId));
-        if (typeof value !== 'object' || value === null) return;
-        const element = value as ElementLike;
-        if (element.type === 'element') {
-            const sid = element.statementId ?? statementId;
-            if (element.typeName === 'PlaceMap' || element.typeName === 'ZoneMap') {
-                const rows = element.props?.rows as { k?: string; n?: string; refType?: string } | undefined;
-                const key = rows?.k === 'RuntimeRef' && rows.n ? keys.get(rows.n) : undefined;
-                if (key) maps.push({ statementId: sid ?? 'root', dataKey: key });
-            }
-            for (const v of Object.values(element.props ?? {})) visit(v, sid);
-        }
-    };
-    visit(parsed.root, undefined);
-    return maps;
-}
-
 /** Replaces `{{key}}` with the formatted value; missing or non-numeric values become a dash (FR-011, FR-014). */
 export function replacePlaceholders(
     program: string,
@@ -156,50 +128,6 @@ export function annotateColumns(
     return out;
 }
 
-const STR = /"(?:[^"\\\n]|\\.)*"/.source;
-const VALUE_CALL = new RegExp(
-    `(ZoneMap|WeekGrid)\\(\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*,\\s*(${STR})\\s*(?:,\\s*(${STR})\\s*)?\\)`,
-    'y',
-);
-
-/**
- * Adds the declared format of the value column to `ZoneMap(q, "column"[, caption])` (spec 007) and
- * `WeekGrid(q, "column"[, caption])` (spec 008) calls outside string literals, as the render-only fourth prop;
- * an absent caption becomes "".
- */
-export function annotateZoneMaps(
-    program: string,
-    formatOf: (queryId: string, field: string) => string | undefined,
-): string {
-    let out = '';
-    let i = 0;
-    while (i < program.length) {
-        const ch = program[i]!;
-        if (ch === '"') {
-            let j = i + 1;
-            while (j < program.length && program[j] !== '"') j += program[j] === '\\' ? 2 : 1;
-            out += program.slice(i, j + 1);
-            i = j + 1;
-            continue;
-        }
-        const prev = i > 0 ? program[i - 1]! : ' ';
-        if ((ch === 'Z' || ch === 'W') && !/[A-Za-z0-9_]/.test(prev)) {
-            VALUE_CALL.lastIndex = i;
-            const m = VALUE_CALL.exec(program);
-            if (m) {
-                const [, component, queryId, value, caption] = m;
-                const format = formatOf(queryId!, JSON.parse(value!) as string);
-                out += format ? `${component}(${queryId}, ${value}, ${caption ?? '""'}, "${format}")` : m[0];
-                i += m[0].length;
-                continue;
-            }
-        }
-        out += ch;
-        i += 1;
-    }
-    return out;
-}
-
 /** data-model.md PreparedProgram. */
 export function prepareProgram(
     program: string,
@@ -220,13 +148,12 @@ export function prepareProgram(
         const key = keys.get(queryId);
         return key ? columnFormat(key, field, store, catalog) : undefined;
     };
-    const annotated = annotateZoneMaps(annotateColumns(withNumbers, formatOf), formatOf);
+    const annotated = annotateColumns(withNumbers, formatOf);
 
     return {
         program: annotated,
         dataKeys: [...new Set(keys.values())].sort(),
         missingPlaceholders: missing,
         prunedStatements: pruned,
-        maps: collectMaps(parsed, keys),
     };
 }

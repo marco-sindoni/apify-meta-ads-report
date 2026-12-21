@@ -43,21 +43,22 @@ export function adRow(a: Ad, rank: number): AdRow {
     };
 }
 
+/** The first eight are those of the standard layout. */
 export const AD_ROW_COLUMNS: readonly ColumnDeclaration[] = [
     { name: 'rank', description: 'Position, 1 = first', format: 'count' },
     { name: 'advertiser', description: 'Page name' },
     { name: 'daysRunning', description: 'Days the ad has been running', format: 'count' },
+    { name: 'text', description: 'Start of the ad text' },
+    { name: 'libraryUrl', description: 'Link to the ad in the Meta Ad Library' },
+    { name: 'offers', description: 'Offer codes, comma separated' },
+    { name: 'format', description: 'image, video, carousel, dynamic or other' },
+    { name: 'cta', description: 'Call to action' },
     { name: 'startDate', description: 'Start date YYYY-MM-DD' },
     { name: 'active', description: 'Still running' },
     { name: 'versions', description: 'Versions grouped by Meta', format: 'count' },
-    { name: 'format', description: 'image, video, carousel, dynamic or other' },
     { name: 'platforms', description: 'Platforms, comma separated' },
-    { name: 'offers', description: 'Offer codes, comma separated' },
-    { name: 'text', description: 'Start of the ad text' },
-    { name: 'cta', description: 'Call to action' },
     { name: 'landingDomain', description: 'Landing domain' },
     { name: 'euReach', description: 'EU/UK reach, or null', format: 'count' },
-    { name: 'libraryUrl', description: 'Link to the ad in the Meta Ad Library' },
     { name: 'id', description: 'Ad Library id' },
 ];
 

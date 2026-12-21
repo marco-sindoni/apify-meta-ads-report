@@ -121,7 +121,7 @@ function reach(row: Obj): Pick<Ad, 'euReach' | 'reachCountries' | 'ageGenderReac
         obj(field(byLocation, 'uk_transparency', 'ukTransparency')),
     ];
     const aaa = obj(field(row, 'aaa_info', 'aaaInfo'));
-    if (Object.keys(blocks[0]).length === 0 && Object.keys(aaa).length > 0) blocks[0] = aaa;
+    if (Object.keys(blocks[0] ?? {}).length === 0 && Object.keys(aaa).length > 0) blocks[0] = aaa;
 
     let total: number | null = null;
     const countries = new Map<string, number>();
@@ -152,9 +152,7 @@ function reach(row: Obj): Pick<Ad, 'euReach' | 'reachCountries' | 'ageGenderReac
     return {
         euReach: total,
         reachCountries: [...countries].map(([country, r]) => ({ country, reach: r })).sort((a, b) => b.reach - a.reach),
-        ageGenderReach: [...ages]
-            .map(([age, g]) => ({ age, ...g }))
-            .sort((a, b) => a.age.localeCompare(b.age)),
+        ageGenderReach: [...ages].map(([age, g]) => ({ age, ...g })).sort((a, b) => a.age.localeCompare(b.age)),
     };
 }
 
@@ -193,7 +191,8 @@ export function toAd(row: Obj, rawFormat: RawFormat, collectedAt: string): Ad {
 
     return {
         id,
-        libraryUrl: httpUrl(field(row, 'ad_library_url', 'adLibraryUrl')) ?? `https://www.facebook.com/ads/library/?id=${id}`,
+        libraryUrl:
+            httpUrl(field(row, 'ad_library_url', 'adLibraryUrl')) ?? `https://www.facebook.com/ads/library/?id=${id}`,
         advertiserId: String(snake ? row.page_id : row.pageID),
         advertiserName: String(snake ? row.page_name : row.pageName).trim(),
         advertiserCategory: text(arr(field(snapshot, 'page_categories', 'pageCategories'))[0]),

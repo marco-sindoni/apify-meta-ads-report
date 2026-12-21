@@ -3,7 +3,7 @@ import type { OutputStore } from '../../src/output/store.js';
 import type { ActorDeps, PipelineLogger } from '../../src/pipeline.js';
 import { createFakeGateway } from '../acquire/fake-gateway.js';
 import { FakeLlm, type Scripted } from '../compose/fake-llm.js';
-import { milanoRows, newYorkRows } from '../data/helpers.js';
+import { curiousRows, officialRows } from '../data/helpers.js';
 
 export type StoreCall =
     | { op: 'saveRecord'; key: string; value: string; contentType: string }
@@ -64,7 +64,7 @@ export class FakeCharger implements Charger {
 
     constructor(
         readonly payPerEvent = true,
-        readonly prices: Record<string, number> = { report: 0.5, 'place-analyzed': 0.01 },
+        readonly prices: Record<string, number> = { report: 0.5, 'ad-analyzed': 0.01 },
         readonly maxTotalChargeUsd = Infinity,
     ) {}
 
@@ -121,7 +121,7 @@ export function actorDeps(
     } = {},
 ) {
     const gateway = createFakeGateway({
-        datasets: options.datasets ?? { ny: newYorkRows(), milano: milanoRows() },
+        datasets: options.datasets ?? { curious: curiousRows(), official: officialRows() },
     });
     const output = options.output ?? new FakeOutputStore();
     const charger = options.charger ?? new FakeCharger();

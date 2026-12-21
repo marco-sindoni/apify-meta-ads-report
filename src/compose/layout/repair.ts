@@ -47,9 +47,6 @@ const PROPS: Record<string, readonly string[]> = {
     Series: ['category', 'values'],
     Col: ['label', 'data', 'type'],
     TabItem: ['value', 'trigger', 'content'],
-    PlaceMap: ['rows', 'caption'],
-    ZoneMap: ['rows', 'value', 'caption'],
-    WeekGrid: ['rows', 'value', 'caption'],
 };
 
 /** Elements dropped whole when their text keeps digits (FR-006 b). */
@@ -61,9 +58,6 @@ const OPTIONAL_TEXT = new Set([
     'HorizontalBarChart.yLabel',
     'BarChart.xLabel',
     'BarChart.yLabel',
-    'PlaceMap.caption',
-    'ZoneMap.caption',
-    'WeekGrid.caption',
 ]);
 
 /** Props whose strings are shown as text (checked for the report language, spec 012). */
@@ -322,8 +316,7 @@ function repairDigits(s: Session, ctx: RepairContext): void {
             const data = /^([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*)$/.exec(argText(s.program, call, 1) ?? '');
             const key = data ? queries.get(data[1]!) : undefined;
             if (data && key) {
-                const module = ctx.store.composerPackage(key.split('.')[0]!).module;
-                standard = standardColumnLabel(module, data[2]!, ctx.language);
+                standard = standardColumnLabel(data[2]!, ctx.language);
             }
         }
         if (standard && !DIGIT.test(standard) && !foreignLanguage(standard, ctx.language)) {

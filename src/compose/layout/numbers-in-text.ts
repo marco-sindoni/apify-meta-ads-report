@@ -47,16 +47,9 @@ export function parseWritten(raw: string, numberLocale: string): { value: number
 
 const normalize = (text: string) => text.replace(/[\s\u00A0\u202F]/g, '');
 
-/** "22" or "22:00" as an hour 0–24. */
-function writtenHour(raw: string): number | undefined {
-    const m = /^(\d{1,2})(?::00)?$/.exec(raw);
-    const hour = m ? Number(m[1]) : NaN;
-    return Number.isInteger(hour) && hour >= 0 && hour <= 24 ? hour : undefined;
-}
-
 /**
  * The only offered placeholder whose value the written number stands for: same text as the renderer would print, or
- * same value (percent as a share, hour as a clock time). Undefined when none or more than one matches: a number is
+ * same value (percent as a share). Undefined when none or more than one matches: a number is
  * never replaced by guess (FR-006 a).
  */
 export function matchPlaceholder(
@@ -67,14 +60,12 @@ export function matchPlaceholder(
     numberLocale: string,
 ): string | undefined {
     const written = parseWritten(raw, numberLocale);
-    const hour = writtenHour(raw);
     const matches = placeholders.filter((key) => {
         const value = store.get(key);
         if (typeof value !== 'number' || !Number.isFinite(value)) return false;
         const format = placeholderFormat(key, store, catalog);
         if (normalize(formatNumber(value, format, numberLocale)) === normalize(raw)) return true;
-        if (format === 'hour') return hour !== undefined && hour === value;
-        if (format === 'weekday' || format === 'weekband' || format === 'coordinate' || !written) return false;
+        if (!written) return false;
         if (format === 'percent') return written.percent && Math.abs(written.value / 100 - value) < 1e-9;
         return !written.percent && written.value === value;
     });

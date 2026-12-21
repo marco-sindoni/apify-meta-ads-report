@@ -13,18 +13,21 @@ export const RunSummarySchema = z.strictObject({
     query: z.string().max(OUTPUT.summaryQuestionMax).nullable(),
     language: z.string(),
     source: z.discriminatedUnion('kind', [
-        z.strictObject({ kind: z.literal('search'), searchTerms: z.array(z.string()), location: z.string() }),
+        z.strictObject({ kind: z.literal('advertisers'), urls: z.array(z.string()) }),
+        z.strictObject({ kind: z.literal('keyword'), keyword: z.string(), country: z.string() }),
         z.strictObject({ kind: z.literal('dataset'), datasetId: z.string() }),
     ]),
-    placesAnalyzed: z.number().int().min(0),
-    places: z.strictObject({
+    adsAnalyzed: z.number().int().min(0),
+    ads: z.strictObject({
         rowsRead: z.number().int().min(0),
         invalid: z.number().int().min(0),
-        permanentlyClosed: z.number().int().min(0),
-        temporarilyClosed: z.number().int().min(0),
+        political: z.number().int().min(0),
+        scraperErrors: z.number().int().min(0),
         duplicates: z.number().int().min(0),
         overLimit: z.number().int().min(0),
     }),
+    /** Input pages the scraper could not read (private, missing or misspelled), as given. */
+    pagesNotFound: z.array(z.string()),
     limitReduced: z
         .strictObject({
             requested: z.number().int(),
@@ -70,16 +73,25 @@ export interface SummaryInput {
     report: RenderedReport;
     provenance: DataProvenance;
     quality: QualityReport;
-    placesAnalyzed: number;
+    adsAnalyzed: number;
     cap: SpendingCap;
     catalog: Catalog;
     urls: { report: string; details: string };
 }
 
+/** The source of the ads, as the customer gave it. */
+export function outputSource(provenance: DataProvenance): RunSummary['source'] {
+    if (provenance.mode === 'dataset') return { kind: 'dataset', datasetId: provenance.datasetId };
+    if (provenance.keyword !== undefined) {
+        return { kind: 'keyword', keyword: provenance.keyword, country: provenance.country ?? 'ALL' };
+    }
+    return { kind: 'advertisers', urls: [...(provenance.advertisers ?? [])] };
+}
+
 const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
 /**
- * A table cell for agents: scraped strings cut, `{ code }` lists (gaps) as codes, `{ untrusted }` unwrapped.
+ * A table cell for agents: scraped strings cut, `{ code }` lists as codes, `{ untrusted }` unwrapped.
  * Anything else that is not a plain value is dropped.
  */
 export function compactValue(value: unknown, max: number = OUTPUT.summaryTextMax): unknown {
@@ -140,19 +152,17 @@ export function buildSummary(input: SummaryInput): RunSummary {
         formatVersion: 1,
         query: input.question ? cut(input.question, OUTPUT.summaryQuestionMax) : null,
         language: input.report.locale.language,
-        source:
-            provenance.mode === 'search'
-                ? { kind: 'search', searchTerms: provenance.searchTerms ?? [], location: provenance.location ?? '' }
-                : { kind: 'dataset', datasetId: provenance.datasetId },
-        placesAnalyzed: input.placesAnalyzed,
-        places: {
+        source: outputSource(provenance),
+        adsAnalyzed: input.adsAnalyzed,
+        ads: {
             rowsRead: quality.rowsRead,
             invalid: quality.rowsInvalid,
-            permanentlyClosed: quality.excluded.permanentlyClosed,
-            temporarilyClosed: quality.excluded.temporarilyClosed,
+            political: quality.excluded.political,
+            scraperErrors: quality.excluded.errors,
             duplicates: quality.excluded.duplicates,
             overLimit: quality.truncatedByLimit,
         },
+        pagesNotFound: [...quality.notFoundSources],
         limitReduced:
             cap.kind === 'reduced'
                 ? { requested: cap.requested, applied: cap.applied, reason: 'spending-limit' }

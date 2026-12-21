@@ -16,7 +16,6 @@ export const SelectionSchema = z.object({
             as: z.string().optional(),
         }),
     ),
-    language: z.string().regex(/^[a-z]{2}$/, { error: 'language must be a two-letter ISO 639-1 code, e.g. "en"' }),
     uncovered: z
         .array(
             z.object({
@@ -31,7 +30,6 @@ export type Selection = z.infer<typeof SelectionSchema>;
 /** Answer of step 1 (spec 011, data-model.md ModuleChoice). Modules are checked against the catalog. */
 export const ModuleChoiceSchema = z.object({
     runs: z.array(z.object({ module: z.string(), part: cap(COMPOSE_CONFIG.MAX_GENERATED_CHARS) })),
-    language: z.string().regex(/^[a-z]{2}$/, { error: 'language must be a two-letter ISO 639-1 code, e.g. "en"' }),
     uncovered: z
         .array(
             z.object({
@@ -58,7 +56,7 @@ function plainNode(node: JsonNode): JsonNode {
     }
     if (node.items && typeof node.items === 'object') out.items = plainNode(node.items as JsonNode);
     if (node.properties && typeof node.properties === 'object') {
-        // Object settings such as a range {atLeast, below} (spec 009): closed, nothing required.
+        // Object settings such as a range: closed, nothing required.
         out.properties = Object.fromEntries(
             Object.entries(node.properties as Record<string, JsonNode>).map(([k, v]) => [k, plainNode(v)]),
         );
@@ -72,7 +70,7 @@ function plainNode(node: JsonNode): JsonNode {
  * one module per request; the 009 single schema with every module was refused by the primary model's
  * provider: 25 optional fields, limit 24). A free
  * `{ type: "object" }` came back always empty from the real model (spec 006, first real runs): structured output
- * closes objects without properties, so the model could never set categories, gaps or limits.
+ * closes objects without properties, so the model could never set filters or limits.
  */
 export function paramsJsonSchema(paramsSchemas: readonly z.ZodType[]): JsonNode {
     const properties: Record<string, JsonNode> = {};
@@ -94,8 +92,8 @@ export function paramsJsonSchema(paramsSchemas: readonly z.ZodType[]): JsonNode 
 }
 
 /**
- * Step 1 of the choice (spec 011): modules only, with the part of the question each run covers, the language
- * and the uncovered parts. Every field is required, so the schema has no optional field (provider limits, R1).
+ * Step 1 of the choice (spec 011): modules only, with the part of the question each run covers and the
+ * uncovered parts. Every field is required, so the schema has no optional field (provider limits, R1).
  */
 export function moduleChoiceJsonSchema(moduleIds: readonly ModuleId[]) {
     return {
@@ -104,7 +102,7 @@ export function moduleChoiceJsonSchema(moduleIds: readonly ModuleId[]) {
         schema: {
             type: 'object',
             additionalProperties: false,
-            required: ['runs', 'language', 'uncovered'],
+            required: ['runs', 'uncovered'],
             properties: {
                 runs: {
                     type: 'array',
@@ -119,7 +117,6 @@ export function moduleChoiceJsonSchema(moduleIds: readonly ModuleId[]) {
                         },
                     },
                 },
-                language: { type: 'string', description: 'ISO 639-1 code of the language of the question' },
                 uncovered: {
                     type: 'array',
                     items: {

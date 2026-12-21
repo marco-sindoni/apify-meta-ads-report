@@ -57,11 +57,19 @@ export function computeModules(p: DatasetProfile): ModuleAvailability {
         longevity:
             p.activeCount > 0
                 ? { available: true }
-                : { available: false, reason: 'None of the ads is still running, so there is no running time to rank.' },
+                : {
+                      available: false,
+                      reason: 'None of the ads is still running, so there is no running time to rank.',
+                  },
         calendar: { available: true },
         messaging: status(needCoverage(p, 'text', 'Ad texts', t.messaging.text)),
         audience: status(
-            needCoverage(p, 'euReach', 'EU/UK reach data (Meta publishes it only for ads shown in the EU or UK)', t.audience.euReach),
+            needCoverage(
+                p,
+                'euReach',
+                'EU/UK reach data (Meta publishes it only for ads shown in the EU or UK)',
+                t.audience.euReach,
+            ),
             reachCount < t.audience.minAdsWithReach
                 ? `Only ${reachCount} ads have reach data; at least ${t.audience.minAdsWithReach} are required.`
                 : null,

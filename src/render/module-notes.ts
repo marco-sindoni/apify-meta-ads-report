@@ -1,93 +1,46 @@
 /**
- * Module notes in the report language (008 review). Modules write English messages, kept in the summary;
- * the page shows them translated by module and code, with the numbers of `values` formatted in the
- * report locale. English pages keep the module message.
+ * Module notes in the report language. Modules write English messages, kept in the summary; the page shows them
+ * translated by code, with the numbers of `values` formatted in the report locale. A code means the same thing in
+ * every module (tested). English pages keep the module message.
  */
-import type { DENSITY_NOTE_CODES } from '../modules/density/schema.js';
-import type { EXPLORE_NOTE_CODES } from '../modules/explore/schema.js';
-import type { HOURS_NOTE_CODES } from '../modules/hours/schema.js';
-import type { LEADS_NOTE_CODES } from '../modules/leads/schema.js';
-import type { ModuleId } from '../data/types.js';
 import { formatNumber } from './format.js';
-import { fixedLabel } from './labels.js';
 import { fillText } from './texts.js';
 import type { ReportLocale, TextsLanguage } from './types.js';
 
-type Codes<T extends readonly string[]> = Record<T[number], string>;
-
-interface ModuleNoteTexts {
-    leads: Codes<typeof LEADS_NOTE_CODES>;
-    density: Codes<typeof DENSITY_NOTE_CODES>;
-    hours: Codes<typeof HOURS_NOTE_CODES>;
-    explore: Codes<typeof EXPLORE_NOTE_CODES>;
-}
-
-export const MODULE_NOTE_TEXTS: Partial<Record<TextsLanguage, ModuleNoteTexts>> = {
+export const MODULE_NOTE_TEXTS: Partial<Record<TextsLanguage, Record<string, string>>> = {
     it: {
-        leads: {
-            'no-leads': 'Nessuna attività ha una delle lacune scelte: nessun contatto trovato.',
-            'no-matching-category': 'Nessuna attività ha una delle categorie richieste.',
-            'all-filtered-out': 'Nessuna attività ha almeno {minReviews} recensioni.',
-            'gap-not-evaluable':
-                'La lacuna "{gap}" non è stata valutata: il campo "{field}" non è stato raccolto per nessuna attività.',
-        },
-        density: {
-            'relative-measure':
-                'Le zone sono confrontate solo con il resto dell\'area raccolta: mancano i dati sulla popolazione, quindi "poco servita" è relativo alle attività trovate.',
-            'no-context':
-                'Non è stato possibile il confronto con altre categorie: ogni attività conta come offerta e si confrontano solo le recensioni per attività.',
-            'no-matching-category':
-                'Nessuna attività ha una delle categorie richieste: nessuna classifica delle zone poco servite.',
-            'too-few-zones':
-                'Troppe poche attività o zone da confrontare ({places} attività, {zones} zone con almeno {minPlaces} attività): nessuna classifica delle zone poco servite.',
-            'isolated-excluded': '{count} attività lontane da tutte le altre sono state escluse dalle zone.',
-            'possibly-incomplete':
-                "La raccolta potrebbe non coprire tutta l'area (è stato raggiunto il limite di attività): le zone ai bordi sono meno affidabili.",
-            'possible-gaps':
-                '{count} zone vuote sono circondate da zone con attività: possono essere parchi, acqua o aree senza residenti, quindi vanno verificate prima di trarre conclusioni.',
-            'cell-size-raised':
-                'La dimensione delle zone è stata portata a {size} m per restare entro {maxZones} zone.',
-        },
-        hours: {
-            'declared-hours':
-                'Gli orari sono quelli regolari dichiarati su Google Maps: niente festività, chiusure straordinarie o affluenza.',
-            'no-context':
-                'Non è stato possibile il confronto con altre categorie: ogni ora è confrontata solo con la stessa ora negli altri giorni.',
-            'no-matching-category':
-                'Nessuna attività ha una delle categorie richieste: nessuna classifica delle fasce orarie.',
-            'too-few-places':
-                'Troppe poche attività con orari leggibili per un confronto ({places}, ne servono almeno {minPlaces}): nessuna classifica delle fasce orarie.',
-            'hours-missing':
-                '{count} attività non hanno orari o hanno giorni illeggibili: sono escluse da quei giorni, non contate come chiuse.',
-            'no-uncovered':
-                'Nessuna fascia oraria risulta scoperta: le attività cercate sono aperte quando lo sono le altre.',
-            filtered:
-                'Sono stati classificati solo i giorni e le ore richiesti; la griglia settimanale mostra tutta la settimana.',
-        },
-        explore: {
-            'no-match': 'Nessuna attività corrisponde ai filtri.',
-            'missing-values': '{count} attività sono state escluse perché manca il dato: {field}.',
-            'field-not-collected':
-                'Il dato "{field}" non è stato raccolto per nessuna attività: quel filtro non è stato applicato.',
-            'group-field-sparse':
-                '{count} attività non hanno il dato "{field}" e sono raggruppate come "Non indicato" (il dato è noto per il {coverage}% di quelle trovate).',
-            'small-groups-excluded':
-                'Sono stati esclusi {groups} gruppi con meno di {minGroupSize} attività ({places} attività in tutto).',
-            'groups-merged': '{groups} gruppi più piccoli oltre i primi {maxGroups} sono riuniti in "Altri".',
-            'few-places': '{groups} gruppi hanno meno di {fewPlaces} attività: le loro medie non sono affidabili.',
-            'collection-incomplete':
-                'La raccolta potrebbe essere incompleta (è stato raggiunto il limite di attività): conteggi e quote valgono solo per le attività raccolte.',
-        },
+        'no-matching-advertiser': 'Nessun annuncio è degli inserzionisti richiesti.',
+        'single-ad-advertisers':
+            'Alcuni inserzionisti ({count}) hanno un solo annuncio: la loro durata mediana dice poco.',
+        'no-active-ads': 'Nessuno di questi annunci è ancora in corso.',
+        'all-filtered-out': 'Nessun annuncio in corso dura da almeno {minDays} giorni.',
+        'older-ads-outside-calendar':
+            '{count} annunci sono partiti prima del primo periodo mostrato e non sono nel calendario.',
+        'only-active-ads':
+            'Sono stati raccolti solo annunci ancora in corso: mancano i lanci degli annunci già fermati, quindi i periodi passati sono sottostimati.',
+        'ads-without-text': "{count} annunci non hanno un testo leggibile e sono esclusi dall'analisi dei messaggi.",
+        'keyword-detection':
+            'Offerte e leve sono riconosciute dalle parole del testo, non da immagini o video: qualcuna può mancare.',
+        'offer-not-found': "Nessun annuncio usa l'offerta richiesta.",
+        'no-reach-data': 'Nessuno di questi annunci ha dati di copertura per UE o Regno Unito.',
+        'reach-eu-uk-only':
+            'Meta pubblica la copertura solo per gli annunci mostrati in UE o Regno Unito. La stessa persona può essere contata una volta per annuncio: le somme non sono persone uniche.',
+        'ads-without-reach': '{count} annunci non hanno dati di copertura e sono esclusi.',
+        'no-match': 'Nessun annuncio corrisponde ai filtri.',
+        'multi-value-groups':
+            'Un annuncio può stare in più gruppi, quindi la somma dei gruppi può superare gli annunci trovati.',
+        'ads-without-group': '{count} annunci trovati non hanno un valore per questo raggruppamento.',
+        'groups-cut': 'Sono mostrati solo i primi {shown} gruppi su {total}.',
+        'collection-incomplete':
+            'È stato raggiunto il limite di annunci: conteggi e quote valgono solo per gli annunci raccolti.',
     },
 };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** The notes of one run in the report language; unknown modules or codes keep the module message. */
-export function localizeNotes(module: ModuleId | undefined, notes: unknown, locale: ReportLocale): unknown {
-    const texts = module
-        ? (MODULE_NOTE_TEXTS[locale.texts] as Record<string, Record<string, string>> | undefined)?.[module]
-        : undefined;
+/** The notes of one run in the report language; unknown codes keep the module message. */
+export function localizeNotes(notes: unknown, locale: ReportLocale): unknown {
+    const texts = MODULE_NOTE_TEXTS[locale.texts];
     if (!texts || !Array.isArray(notes)) return notes;
     return notes.map((n) => {
         if (!isRecord(n) || typeof n.code !== 'string' || !Object.hasOwn(texts, n.code)) return n;
@@ -95,9 +48,7 @@ export function localizeNotes(module: ModuleId | undefined, notes: unknown, loca
         const filled = Object.fromEntries(
             Object.entries(values).map(([k, v]) => [
                 k,
-                typeof v === 'number'
-                    ? formatNumber(v, 'count', locale.numberLocale)
-                    : (fixedLabel(locale.texts, v) ?? String(v)),
+                typeof v === 'number' ? formatNumber(v, 'count', locale.numberLocale) : String(v),
             ]),
         );
         return { ...n, message: fillText(texts[n.code]!, filled) };

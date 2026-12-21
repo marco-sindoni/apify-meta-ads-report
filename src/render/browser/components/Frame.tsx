@@ -11,7 +11,7 @@ export function Frame({ config, children }: { config: PageConfig; children: Reac
                 <h1>{config.header.title}</h1>
                 <p className="r-meta">
                     <span>{config.header.source}</span>
-                    <span>{config.header.places}</span>
+                    <span>{config.header.ads}</span>
                     <span>{config.header.generated}</span>
                 </p>
                 {config.filters.length > 0 ? (

@@ -5,8 +5,7 @@ import { COMPOSE_CONFIG, DATA_TOOL } from '../config.js';
 import { getParser } from '../openui/parser.js';
 import { isTextArrayProp, isTextProp } from '../openui/text-props.js';
 import type { ExpressionKind, LayoutError, LayoutValidation } from '../types.js';
-import { WEEK_GRID_COLUMNS, ZONE_BOUNDS_COLUMNS } from '../../modules/types.js';
-import { availableFields, columnFormat } from './fields.js';
+import { availableFields } from './fields.js';
 import { DIGIT, extractPlaceholders, stripPlaceholders } from './placeholders.js';
 
 interface AstNode {
@@ -51,7 +50,11 @@ export function validateLayout(
     rawProgram: string,
     store: ResultStore,
     catalog: Catalog = defaultCatalog(),
-    options: { language?: string } = {},
+    options: {
+        language?: string;
+        /** The standard layout, written by our code: no size limits (they bound the LLM's answers). */
+        standard?: boolean;
+    } = {},
 ): LayoutValidation {
     const program = normalizeProgram(rawProgram);
     const errors: LayoutError[] = [];
@@ -61,7 +64,7 @@ export function validateLayout(
     const push = (code: LayoutError['code'], message: string, statementId?: string, kind?: ExpressionKind) =>
         errors.push({ code, message, ...(statementId ? { statementId } : {}), ...(kind ? { kind } : {}) });
 
-    if (program.length > COMPOSE_CONFIG.MAX_PROGRAM_CHARS) {
+    if (!options.standard && program.length > COMPOSE_CONFIG.MAX_PROGRAM_CHARS) {
         push('too-large', `The program is too long: keep it under ${COMPOSE_CONFIG.MAX_PROGRAM_CHARS} characters.`);
     }
 
@@ -70,7 +73,7 @@ export function validateLayout(
     if (meta.incomplete) {
         push('truncated', 'The program is incomplete (cut off or unbalanced): write a complete, shorter program.');
     }
-    if (meta.statementCount > COMPOSE_CONFIG.MAX_STATEMENTS) {
+    if (!options.standard && meta.statementCount > COMPOSE_CONFIG.MAX_STATEMENTS) {
         push(
             'too-large',
             `The program has ${meta.statementCount} statements: use at most ${COMPOSE_CONFIG.MAX_STATEMENTS}.`,
@@ -175,7 +178,7 @@ export function validateLayout(
             push(
                 'digits-in-text',
                 // The text is not quoted: it may be a scraped name copied by the composer (principle III).
-                `${where} contains digits: write every number, day, hour and clock time as a {{placeholder}} or in words without numbers, and never copy names with digits into text.`,
+                `${where} contains digits: write every number, date and percentage as a {{placeholder}} or in words without numbers, and never copy names with digits into text.`,
                 statementId,
             );
         }
@@ -194,106 +197,6 @@ export function validateLayout(
                 : `${where}: "${key}" is a single value without fields: use it in a placeholder {{${key}}} instead.`,
             statementId,
         );
-    };
-
-    const hasBounds = (fields: readonly string[]) => ZONE_BOUNDS_COLUMNS.every((c) => fields.includes(c));
-
-    // PlaceMap needs a whole table with lat and lng (spec 005); zone tables (with bounds) go on a ZoneMap (spec 007),
-    // or their centers would be drawn as places, with the places legend.
-    const placeTable = (fields: ReturnType<typeof availableFields>) =>
-        fields?.kind === 'table' &&
-        fields.fields.includes('lat') &&
-        fields.fields.includes('lng') &&
-        !hasBounds(fields.fields);
-    const checkMap = (element: ElementNode, statementId?: string) => {
-        const rows = element.props.rows;
-        const ref = isAst(rows) && rows.k === 'RuntimeRef' && rows.refType === 'query' ? String(rows.n) : undefined;
-        const key = ref ? queryKeys.get(ref) : undefined;
-        if (ref && !key) return; // unknown key: already reported
-        const fields = key ? availableFields(key, store, catalog) : undefined;
-        if (placeTable(fields)) return;
-        if (key && fields?.kind === 'table' && hasBounds(fields.fields)) {
-            push(
-                'invalid-map',
-                `${key} holds zones, not places: draw it with ZoneMap(q, "<numeric column>") instead of PlaceMap.`,
-                statementId,
-            );
-            return;
-        }
-        const tables = available.filter((k) => placeTable(availableFields(k, store, catalog)));
-        push(
-            'invalid-map',
-            `PlaceMap needs a whole table Query with lat and lng columns, e.g. PlaceMap(q) with q reading one of: ${listKeys(tables)}.`,
-            statementId,
-        );
-    };
-
-    // ZoneMap needs a whole table with bounds and a numeric column of it as value (spec 007).
-    const checkZoneMap = (element: ElementNode, statementId?: string) => {
-        const rows = element.props.rows;
-        const ref = isAst(rows) && rows.k === 'RuntimeRef' && rows.refType === 'query' ? String(rows.n) : undefined;
-        const key = ref ? queryKeys.get(ref) : undefined;
-        if (ref && !key) return; // unknown key: already reported
-        const fields = key ? availableFields(key, store, catalog) : undefined;
-        if (!key || fields?.kind !== 'table' || !hasBounds(fields.fields)) {
-            const tables = available.filter((k) => {
-                const f = availableFields(k, store, catalog);
-                return f?.kind === 'table' && hasBounds(f.fields);
-            });
-            push(
-                'invalid-map',
-                `ZoneMap needs a whole table Query with south, west, north and east columns, e.g. ZoneMap(q, "score") with q reading one of: ${listKeys(tables)}.`,
-                statementId,
-            );
-            return;
-        }
-        const value = element.props.value;
-        const numericValues = fields.fields.filter(
-            (f) =>
-                columnFormat(key, f, store, catalog) !== undefined &&
-                columnFormat(key, f, store, catalog) !== 'coordinate',
-        );
-        if (typeof value !== 'string' || !numericValues.includes(value)) {
-            push(
-                'invalid-map',
-                `ZoneMap value${typeof value === 'string' ? ` "${value}"` : ''} is not a numeric column of ${key}: use one of: ${listKeys(numericValues)}.`,
-                statementId,
-            );
-        }
-    };
-
-    // WeekGrid needs a whole table with day and hour and a numeric column of it as value (spec 008).
-    const hasWeek = (fields: readonly string[]) => WEEK_GRID_COLUMNS.every((c) => fields.includes(c));
-    const checkWeekGrid = (element: ElementNode, statementId?: string) => {
-        const rows = element.props.rows;
-        const ref = isAst(rows) && rows.k === 'RuntimeRef' && rows.refType === 'query' ? String(rows.n) : undefined;
-        const key = ref ? queryKeys.get(ref) : undefined;
-        if (ref && !key) return; // unknown key: already reported
-        const fields = key ? availableFields(key, store, catalog) : undefined;
-        if (!key || fields?.kind !== 'table' || !hasWeek(fields.fields)) {
-            const tables = available.filter((k) => {
-                const f = availableFields(k, store, catalog);
-                return f?.kind === 'table' && hasWeek(f.fields);
-            });
-            push(
-                'invalid-chart',
-                `WeekGrid needs a whole table Query with day and hour columns, e.g. WeekGrid(q, "offerShare") with q reading one of: ${listKeys(tables)}.`,
-                statementId,
-            );
-            return;
-        }
-        const value = element.props.value;
-        const numericValues = fields.fields.filter((f) => {
-            const format = columnFormat(key, f, store, catalog);
-            return format !== undefined && !['coordinate', 'weekday', 'hour', 'weekband'].includes(format);
-        });
-        if (typeof value !== 'string' || !numericValues.includes(value)) {
-            push(
-                'invalid-chart',
-                `WeekGrid value${typeof value === 'string' ? ` "${value}"` : ''} is not a numeric column of ${key}: use one of: ${listKeys(numericValues)}.`,
-                statementId,
-            );
-        }
     };
 
     // Expressions: only literals, components and Query data references (member access on a Query result).
@@ -389,9 +292,6 @@ export function validateLayout(
 
     const visitElement = (element: ElementNode, parentStatement?: string): void => {
         const statementId = element.statementId ?? parentStatement;
-        if (element.typeName === 'PlaceMap') checkMap(element, statementId);
-        if (element.typeName === 'ZoneMap') checkZoneMap(element, statementId);
-        if (element.typeName === 'WeekGrid') checkWeekGrid(element, statementId);
         for (const [prop, value] of Object.entries(element.props))
             visitValue(value, element.typeName, prop, statementId);
     };

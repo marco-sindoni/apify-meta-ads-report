@@ -4,7 +4,6 @@ import { LAYOUT_DIAGNOSTICS_ENV, layoutDiagnosticsOn } from './compose/diagnosti
 import { createOpenRouterClient } from './compose/llm/openrouter.js';
 import { createApifyCharger, createApifyOutputStore } from './output/index.js';
 import { runActor } from './pipeline.js';
-import { createMapDeps, MAP_ENV, readMapConfig } from './render/index.js';
 import {
     buildTelemetryRecord,
     createApifyTelemetrySink,
@@ -15,19 +14,19 @@ import {
 } from './telemetry/index.js';
 
 /**
- * Entry point. Pipeline (each stage is specified in specs/ before it is implemented):
- *   1. input          → parse and validate actor input                         (spec 002)
- *   2. acquire        → run Google Maps Scraper, or read an existing dataset   (spec 002)
- *   3. validate       → format check on a sample, field coverage, reject without charging (spec 001)
- *   4. normalize      → Place model, opening-hours parsing, closed places excluded        (spec 001)
- *   5. analyze        → module catalog runs analysis modules in code (spec 003)
- *   6. compose        → LLM picks modules and layout from aggregates only (spec 004)
- *   7. render         → self-contained HTML report (spec 005)
- *   8. output/charge  → report.html, places.json, summary item, pay-per-event after the three are saved (spec 006)
- *   9. telemetry      → one anonymous record in the operator's dataset, after everything else (spec 013)
- * Before acquisition (stage 1b) the user's spending limit may reduce maxPlaces or stop the run without charging.
- * All stages live in pipeline.ts (runActor). Nothing before stage 8 charges: every failure ends the run with
- * Actor.fail and no event. Stage 9 never changes the report, the charges or the outcome.
+ * Entry point. Stages (specs/001-meta-ads-report):
+ *   1. input          → parse and validate the actor input
+ *   2. acquire        → run the Meta Ad Library scraper, or read an existing dataset
+ *   3. validate       → format check on a sample, field coverage, reject without charging
+ *   4. normalize      → Ad model: running days, platforms, offers and angles, EU/UK reach
+ *   5. analyze        → the module catalog runs the analyses in code
+ *   6. compose        → the LLM picks modules and layout from aggregates only
+ *   7. render         → self-contained HTML report
+ *   8. output/charge  → report.html, ads.json, summary item, pay-per-event after the three are saved
+ *   9. telemetry      → one anonymous record in the operator's dataset, after everything else
+ * Before acquisition (stage 1b) the user's spending limit may reduce the number of ads or stop the run without
+ * charging. All stages live in pipeline.ts (runActor). Nothing before stage 8 charges: every failure ends the run
+ * with Actor.fail and no event. Stage 9 never changes the report, the charges or the outcome.
  */
 await Actor.init();
 
@@ -41,10 +40,6 @@ let error: unknown;
 let failMessage: string | undefined;
 
 try {
-    // Street map background from OpenFreeMap: on unless the operator wrote REPORT_MAP_TILES=off (spec 014 FR-006).
-    const map = readMapConfig(process.env);
-    if (map.problems.length > 0) log.warning(`Map background (${MAP_ENV.switch}): ${map.problems.join('; ')}`);
-    const mapDeps = createMapDeps(map.config, process.env.ACTOR_BUILD_NUMBER?.trim() || 'local');
     // Operator layout diagnostics (spec 012): saves rejected layout answers; only for tests on the project fixtures.
     const layoutDiagnostics = layoutDiagnosticsOn(process.env);
     if (layoutDiagnostics) log.warning(`${LAYOUT_DIAGNOSTICS_ENV} is on: rejected layout answers are saved.`);
@@ -56,7 +51,6 @@ try {
         charger: createApifyCharger(),
         runId: Actor.configuration.actorRunId ?? 'local',
         trace,
-        ...(mapDeps ? { map: mapDeps } : {}),
         ...(layoutDiagnostics ? { layoutDiagnostics } : {}),
     });
     if (outcome.status === 'failed') failMessage = outcome.message;

@@ -1,5 +1,5 @@
-/** Size cap (estimated tokens) of the whole catalog description for the composer (FR-005); 3,300 for four modules (spec 009, research R10). */
-export const CATALOG_TOKEN_CAP = 3300;
+/** Size cap (estimated tokens) of the whole catalog description for the composer; six modules measure about 3,600. */
+export const CATALOG_TOKEN_CAP = 4500;
 
 /**
  * Conservative token estimate of a value as JSON: ceil(characters / 3) (research R4).
@@ -9,3 +9,6 @@ export function estimateTokens(value: unknown): number {
     const json = JSON.stringify(value);
     return json === undefined ? 0 : Math.ceil(json.length / 3);
 }
+
+/** Size cap (estimated tokens) of the composer package of one run with default settings. */
+export const COMPOSER_TOKEN_CAP = 2500;

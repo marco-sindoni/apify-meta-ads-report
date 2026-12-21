@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { INPUT_LIMITS, requestedAds } from '../input.js';
 import { redact, redactDeep } from './redact.js';
 import type { RunTrace } from './trace.js';
 
@@ -24,7 +25,7 @@ const llmCall = z.strictObject({
 
 /**
  * One anonymous record per run (spec 013, data-model.md TelemetryRecord v1). English, machine-read. Never: ids of
- * the run, the user or the storages, links, scraped place data, LLM-written text, error messages, secrets (FR-004).
+ * the run, the user or the storages, links, scraped ad data, LLM-written text, error messages, secrets (FR-004).
  */
 export const TelemetryRecordSchema = z.strictObject({
     formatVersion: z.literal(1),
@@ -41,22 +42,25 @@ export const TelemetryRecordSchema = z.strictObject({
     language: z.string().nullable(),
     source: z
         .discriminatedUnion('mode', [
-            z.strictObject({ mode: z.literal('search'), searchTerms: z.array(z.string()), location: z.string() }),
+            // Pages are counted, never named (FR-022).
+            z.strictObject({ mode: z.literal('advertisers'), pages: z.number().int() }),
+            z.strictObject({ mode: z.literal('keyword'), keyword: z.string(), country: z.string() }),
             z.strictObject({ mode: z.literal('dataset') }),
         ])
         .nullable(),
-    places: z
+    ads: z
         .strictObject({
             requested: z.number().int(),
             analyzed: z.number().int().nullable(),
             rowsRead: z.number().int().nullable(),
             invalid: z.number().int().nullable(),
-            permanentlyClosed: z.number().int().nullable(),
-            temporarilyClosed: z.number().int().nullable(),
+            political: z.number().int().nullable(),
+            scraperErrors: z.number().int().nullable(),
             duplicates: z.number().int().nullable(),
             overLimit: z.number().int().nullable(),
         })
         .nullable(),
+    activeStatus: z.string().nullable(),
     limitReduced: z.strictObject({ requested: z.number().int(), applied: z.number().int() }).nullable(),
     modules: z.array(
         z.strictObject({ module: z.string(), source: z.string(), params: z.record(z.string(), z.unknown()) }),
@@ -74,7 +78,6 @@ export const TelemetryRecordSchema = z.strictObject({
         totalOutputTokens: z.number(),
     }),
     charged: z.record(z.string(), z.number()),
-    basemap: z.string().nullable(),
     reportBytes: z.number().int().nullable(),
     truncated: z.boolean(),
 });
@@ -113,40 +116,30 @@ function outcomeOf(trace: RunTrace, error: unknown): Pick<TelemetryRecord, 'outc
 }
 
 function sourceOf(trace: RunTrace): TelemetryRecord['source'] {
-    const p = trace.provenance;
-    if (p) {
-        return p.mode === 'search'
-            ? {
-                  mode: 'search',
-                  searchTerms: (p.searchTerms ?? []).map((t) => redact(t)),
-                  location: redact(p.location ?? ''),
-              }
-            : { mode: 'dataset' };
-    }
     const input = trace.input;
     if (!input) return null;
     if (input.datasetId) return { mode: 'dataset' };
-    return {
-        mode: 'search',
-        searchTerms: (input.searchTerms ?? []).map((t) => redact(t)),
-        location: redact(input.location ?? ''),
-    };
+    if (input.advertisers?.length) return { mode: 'advertisers', pages: input.advertisers.length };
+    return { mode: 'keyword', keyword: redact(input.keyword ?? ''), country: input.country };
 }
 
-function placesOf(trace: RunTrace): TelemetryRecord['places'] {
+function adsOf(trace: RunTrace): TelemetryRecord['ads'] {
     if (!trace.input) return null;
     const q = trace.quality;
     return {
-        requested: trace.input.maxPlaces,
-        analyzed: trace.placesAnalyzed ?? null,
+        requested: trace.input.datasetId ? INPUT_LIMITS.datasetMaxAds : requestedAds(trace.input),
+        analyzed: trace.adsAnalyzed ?? null,
         rowsRead: q?.rowsRead ?? null,
         invalid: q?.rowsInvalid ?? null,
-        permanentlyClosed: q?.excluded.permanentlyClosed ?? null,
-        temporarilyClosed: q?.excluded.temporarilyClosed ?? null,
+        political: q?.excluded.political ?? null,
+        scraperErrors: q?.excluded.errors ?? null,
         duplicates: q?.excluded.duplicates ?? null,
         overLimit: q?.truncatedByLimit ?? null,
     };
 }
+
+const withoutNames = (params: Record<string, unknown>) =>
+    Array.isArray(params.advertisers) ? { ...params, advertisers: params.advertisers.length } : params;
 
 const asParams = (value: unknown): Record<string, unknown> => (redactDeep(value) ?? {}) as Record<string, unknown>;
 
@@ -170,13 +163,15 @@ export function buildTelemetryRecord(trace: RunTrace, ctx: RecordContext): Telem
         question: question ? redact(question) : null,
         language: report?.locale.language ?? composition?.language ?? null,
         source: sourceOf(trace),
-        places: placesOf(trace),
+        ads: adsOf(trace),
+        activeStatus: trace.input?.activeStatus ?? null,
         limitReduced:
             trace.cap?.kind === 'reduced' ? { requested: trace.cap.requested, applied: trace.cap.applied } : null,
         modules: (composition?.runs ?? []).map((r) => ({
             module: r.module,
             source: r.source,
-            params: asParams(r.params),
+            // Page names are scraped data: only how many were chosen.
+            params: asParams(withoutNames(r.params)),
         })),
         refusedModules: (composition?.refusedRuns ?? []).map((r) => ({ module: r.module, code: r.code })),
         uncoveredParts: (composition?.uncoveredParts ?? []).map((p) => redact(p)),
@@ -207,7 +202,6 @@ export function buildTelemetryRecord(trace: RunTrace, ctx: RecordContext): Telem
             totalOutputTokens: usage?.totalOutputTokens ?? 0,
         },
         charged: { ...(trace.charged ?? {}) },
-        basemap: report?.basemap.kind ?? null,
         reportBytes: report?.bytes ?? null,
         truncated: false,
     };

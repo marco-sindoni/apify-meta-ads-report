@@ -32,7 +32,7 @@ export function availableFields(key: string, store: ResultStore, catalog: Catalo
     const { runId, rest } = parts;
     const declaration = catalog.declaration(store.composerPackage(runId).module);
     const table = declaration.tables.find((t) => t.name === rest);
-    if (table?.internal) return undefined; // only for places.json (spec 007)
+    if (table?.internal) return undefined; // only for ads.json
     if (table) return { kind: 'table', fields: table.columns.map((c) => c.name) };
     if (declaration.aggregates.includes(rest)) return { kind: 'aggregate', fields: AGGREGATE_FIELDS };
     if (rest === 'metrics') {

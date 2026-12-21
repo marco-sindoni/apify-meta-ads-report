@@ -117,6 +117,5 @@ export class FakeLlm implements LlmClient {
 /** JSON answer of the select step. */
 export const selection = (
     runs: { module: string; params?: object; as?: string }[],
-    language = 'en',
     uncovered: { part: string; reason: string }[] = [],
-): string => JSON.stringify({ runs: runs.map((r) => ({ params: {}, ...r })), language, uncovered });
+): string => JSON.stringify({ runs: runs.map((r) => ({ params: {}, ...r })), uncovered });

@@ -1,9 +1,7 @@
 /** Types of the acquisition phase (spec 002, data-model.md). */
 
 /** What the scraper searches (spec 001 FR-001). */
-export type AdSources =
-    | { kind: 'advertisers'; urls: string[] }
-    | { kind: 'keyword'; keyword: string; country: string };
+export type AdSources = { kind: 'advertisers'; urls: string[] } | { kind: 'keyword'; keyword: string; country: string };
 
 export interface SearchRequest {
     mode: 'search';

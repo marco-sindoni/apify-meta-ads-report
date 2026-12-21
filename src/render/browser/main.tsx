@@ -29,7 +29,6 @@ const toolProvider = {
 const settings = {
     numberLocale: config.numberLocale,
     texts: config.texts as Record<PageTextKey, string>,
-    basemap: config.basemap,
 };
 
 function App() {

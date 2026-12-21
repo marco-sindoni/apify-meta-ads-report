@@ -1,8 +1,8 @@
 import { log } from 'apify';
-import type { Place, QualityReport } from '../data/types.js';
+import type { Ad, QualityReport } from '../data/types.js';
 import { createCatalog, type Catalog } from '../modules/catalog.js';
 import type { ResultStore } from '../modules/store.js';
-import type { CollectionInfo } from '../modules/types.js';
+import type { RunContext } from '../modules/types.js';
 import { CallBudget, type CallLogger } from './budget.js';
 import { COMPOSE_CONFIG } from './config.js';
 import { correctionMessages, layoutHints } from './correction.js';
@@ -27,10 +27,10 @@ import type {
 
 export interface ComposeInput {
     question?: string;
-    places: readonly Place[];
+    ads: readonly Ad[];
     quality: QualityReport;
-    /** How complete the data may be, for the modules (spec 007). Default: complete. */
-    collection?: CollectionInfo;
+    /** Collection facts for the modules: moment and completeness. */
+    context?: RunContext;
     /** Default: createCatalog(). */
     catalog?: Catalog;
     llm: LlmClient;
@@ -91,7 +91,7 @@ async function composeLayout(
     };
     const fallback = (notes: UserNote[]): LayoutOutcome => {
         const program = buildFallbackLayout(runs, store, catalog, language);
-        const checked = validateLayout(program, store, catalog);
+        const checked = validateLayout(program, store, catalog, { standard: true });
         // The fallback is valid by construction (tested); a failure here is a bug.
         if (!checked.ok) throw new Error(`Fallback layout is invalid: ${checked.errors.map(formatError).join(' ')}`);
         return { layout: toLayout(checked), origin: 'fallback', notes };
@@ -222,9 +222,9 @@ export async function compose(input: ComposeInput): Promise<Composition> {
 
     const plan = await planRuns({
         ...(question ? { question } : {}),
-        places: input.places,
+        ads: input.ads,
         quality: input.quality,
-        ...(input.collection ? { collection: input.collection } : {}),
+        ...(input.context ? { context: input.context } : {}),
         catalog,
         budget,
         logger,

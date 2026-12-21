@@ -20,7 +20,10 @@ const ENGLISH = new Set(
     summary overview analysis covered uncovered coverage filters filter high low small large big new first last
     second percent people customers customer owner owners unclaimed claimed module modules catalog available
     cannot write writes written answer answers question questions predictions prediction forecast forecasts sales
-    revenue price prices income`.split(/\s+/),
+    revenue price prices income ad ads advertiser advertisers advertise running started launched launch
+    launches longest shortest offer offers discount discounts shipping month months quarter year years men women age
+    ages country countries reach reached formats platforms message messages angle angles landing page pages share
+    competitor competitors their recent recently audience people`.split(/\s+/),
 );
 
 const ITALIAN = new Set(
@@ -35,7 +38,10 @@ const ITALIAN = new Set(
     gruppo gruppi altri altre altro totale mediana classifica elenco mappa tabella grafico sintesi rispetto alle
     agli al allo alla ed ma se già qui perché sotto sopra dopo prima fino durante vicino alta bassi bassa nuovo
     nuove nuovi primo prime primi ultimi persone clienti cliente proprietari rivendicate rivendicata rivendicato
-    nessuno nessuna sì poco tardi sempre mai`.split(/\s+/),
+    nessuno nessuna sì poco tardi sempre mai annuncio annunci inserzionista inserzionisti concorrente concorrenti
+    corso avviati avviato lanci lancio offerta offerte sconto sconti spedizione mese mesi trimestre anno anni uomini
+    donne età paese paesi copertura formato formati piattaforma piattaforme messaggio messaggi leva leve pagina pagine
+    durata recenti pubblico`.split(/\s+/),
 );
 
 const LEXICONS: Record<string, ReadonlySet<string>> = { en: ENGLISH, it: ITALIAN };

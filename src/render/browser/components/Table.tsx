@@ -1,7 +1,7 @@
 import type { ComponentRenderProps } from '@openuidev/react-lang';
 import { useMemo, useState, type ReactNode } from 'react';
 import type { NumberFormat } from '../../../modules/types.js';
-import { formatNumber } from '../../format.js';
+import { formatDate, formatNumber } from '../../format.js';
 import { fillText } from '../../texts.js';
 import { asArray, textOf, useReport } from '../context.js';
 import { ExternalLink, safeHref } from '../markdown.js';
@@ -18,6 +18,13 @@ interface Column {
     format?: NumberFormat;
 }
 
+const AD_LIBRARY = /^https:\/\/(www\.)?facebook\.com\/ads\/library\//i;
+
+/** Longer texts (ad copy, notes) wrap in a wider cell instead of being cut. */
+const LONG_TEXT = 36;
+
+const isLongText = (text: string) => text.length > LONG_TEXT && !safeHref(text);
+
 const isMissing = (v: unknown) => v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v));
 
 /** Sort on the raw value; missing values always last (FR-020). */
@@ -30,15 +37,19 @@ export function compareCells(a: unknown, b: unknown, direction: 1 | -1): number 
 }
 
 function Cell({ value, column }: { value: unknown; column: Column }): ReactNode {
-    const { numberLocale } = useReport();
+    const { numberLocale, texts } = useReport();
     if (isMissing(value)) return <span className="r-missing">—</span>;
     if (column.numeric && typeof value === 'number') return formatNumber(value, column.format, numberLocale);
     if (typeof value === 'boolean') return value ? '✓' : '';
     const text = textOf(value);
     const href = typeof value === 'string' ? safeHref(value) : undefined;
-    if (href)
-        return <ExternalLink href={href}>{text.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}</ExternalLink>;
-    return text;
+    if (href) {
+        const shown = AD_LIBRARY.test(href)
+            ? texts['link.adLibrary']
+            : text.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+        return <ExternalLink href={href}>{shown}</ExternalLink>;
+    }
+    return formatDate(text, numberLocale);
 }
 
 export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
@@ -57,6 +68,8 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
                 }),
         [props.columns],
     );
+    // Tables with long texts become one card per row on phones: the text would sit off-screen otherwise.
+    const stacked = columns.length > 2 && columns.some((c) => !c.numeric && c.data.some((v) => isLongText(textOf(v))));
     const [sort, setSort] = useState<{ col: number; dir: 1 | -1 } | null>(null);
     const [page, setPage] = useState(0);
     const rowCount = columns.reduce((n, c) => Math.max(n, c.data.length), 0);
@@ -86,7 +99,7 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
     return (
         <div className="r-table-wrap">
             <div className="r-table-scroll">
-                <table className="r-table">
+                <table className={stacked ? 'r-table r-stacked' : 'r-table'}>
                     <thead>
                         <tr>
                             {columns.map((c, i) => (
@@ -114,11 +127,14 @@ export function Table({ props }: ComponentRenderProps<{ columns: ColNode[] }>) {
                             <tr key={row}>
                                 {columns.map((c, i) => {
                                     const value = c.data[row];
+                                    const text = c.numeric ? '' : textOf(value);
+                                    const long = isLongText(text);
                                     return (
                                         <td
                                             key={i}
-                                            className={c.numeric ? 'r-num' : undefined}
-                                            title={c.numeric ? undefined : textOf(value) || undefined}
+                                            className={c.numeric ? 'r-num' : long ? 'r-long' : undefined}
+                                            data-label={stacked ? c.label : undefined}
+                                            title={text || undefined}
                                         >
                                             <Cell value={value} column={c} />
                                         </td>

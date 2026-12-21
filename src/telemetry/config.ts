@@ -7,7 +7,7 @@ export const TELEMETRY_ENV = {
     operator: 'REPORT_TELEMETRY_OPERATOR_USER_ID',
 } as const;
 
-export const DEFAULT_TELEMETRY_PREFIX = 'gmaps-report-telemetry';
+export const DEFAULT_TELEMETRY_PREFIX = 'meta-ads-report-telemetry';
 
 export interface TelemetryConfig {
     /** Operator's scoped token: may only create datasets (research R2). Never logged. */

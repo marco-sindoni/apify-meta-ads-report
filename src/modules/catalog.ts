@@ -1,24 +1,23 @@
-import type { DatasetProfile, ModuleId, Place, QualityReport } from '../data/types.js';
+import type { Ad, DatasetProfile, ModuleId, QualityReport } from '../data/types.js';
 import { describeParams, summarizeParams, type ParamDescription } from './describe.js';
-import { densityModule } from './density/index.js';
+import { advertisersModule } from './advertisers/index.js';
+import { audienceModule } from './audience/index.js';
+import { calendarModule } from './calendar/index.js';
 import { exploreModule } from './explore/index.js';
-import { hoursModule } from './hours/index.js';
-import { leadsModule } from './leads/index.js';
+import { longevityModule } from './longevity/index.js';
+import { messagingModule } from './messaging/index.js';
 import type { ResultStore } from './store.js';
-import {
-    COMPLETE_COLLECTION,
-    RUN_ID_PATTERN,
-    WEEK_GRID_COLUMNS,
-    ZONE_BOUNDS_COLUMNS,
-    type CollectionInfo,
-    type RegisteredModule,
-    type RunRefusal,
-    type RunRequest,
-    type TableDeclaration,
-} from './types.js';
+import { RUN_ID_PATTERN, type RunContext, type RegisteredModule, type RunRefusal, type RunRequest } from './types.js';
 
-/** Modules of the MVP catalog (specs 003, 007, 008, 009). */
-export const MVP_MODULES: readonly RegisteredModule[] = [leadsModule, densityModule, hoursModule, exploreModule];
+/** Modules of the catalog (spec 001 FR-012 – FR-017). */
+export const MVP_MODULES: readonly RegisteredModule[] = [
+    advertisersModule,
+    longevityModule,
+    calendarModule,
+    messagingModule,
+    audienceModule,
+    exploreModule,
+];
 
 export interface ModuleDescription {
     id: ModuleId;
@@ -35,7 +34,7 @@ export interface ModuleDescription {
 
 /** The only view of the catalog that reaches the LLM: no rows, no scraped text (FR-004). */
 export interface CatalogDescription {
-    dataset: Pick<DatasetProfile, 'language' | 'placeCount' | 'coverage'>;
+    dataset: Pick<DatasetProfile, 'language' | 'adCount' | 'advertiserCount' | 'activeCount' | 'coverage'>;
     modules: ModuleDescription[];
 }
 
@@ -47,10 +46,10 @@ export interface Catalog {
     check(request: RunRequest, quality: QualityReport, store: ResultStore): RunRefusal | undefined;
     run(
         request: RunRequest,
-        places: readonly Place[],
+        ads: readonly Ad[],
         quality: QualityReport,
         store: ResultStore,
-        collection?: CollectionInfo,
+        context?: RunContext,
     ): { status: 'ok'; runId: string } | RunRefusal;
 }
 
@@ -58,45 +57,24 @@ const refuse = (code: RunRefusal['code'], message: string): RunRefusal => ({ sta
 
 const round2 = (x: number) => Math.round(x * 100) / 100;
 
-/** `zoneValue` (spec 007) and `weekValue` (spec 008): a numeric declared column on a table with the needed columns. */
-function checkValueColumn(
-    definition: RegisteredModule,
-    table: TableDeclaration,
-    key: 'zoneValue' | 'weekValue',
-    needed: readonly string[],
-): void {
-    const name = table[key];
-    if (name === undefined) return;
-    const value = table.columns.find((c) => c.name === name);
-    if (value?.format === undefined) {
-        throw new Error(`Module "${definition.id}", table "${table.name}": ${key} must be a numeric declared column`);
-    }
-    const columns = new Set(table.columns.map((c) => c.name));
-    const missing = needed.filter((c) => !columns.has(c));
-    if (missing.length > 0) {
-        throw new Error(`Module "${definition.id}", table "${table.name}": ${key} needs columns ${missing.join(', ')}`);
-    }
-}
-
-/** Checks the spec 006 table declarations: summary, place key and place columns must be declared columns. */
+/** Checks the spec 006 table declarations: summary, ad key and ad columns must be declared columns. */
 export function checkTableDeclarations(definition: RegisteredModule): void {
     for (const table of definition.tables) {
         const columns = new Set(table.columns.map((c) => c.name));
         const unknown = [
             ...(table.summaryColumns ?? []),
-            ...(table.placeColumns ?? []),
-            ...(table.placeKey !== undefined ? [table.placeKey] : []),
+            ...(table.adColumns ?? []),
+            ...(table.adKey !== undefined ? [table.adKey] : []),
+            ...(table.chart ? [table.chart.label, ...table.chart.values] : []),
         ].filter((name) => !columns.has(name));
         if (unknown.length > 0) {
             throw new Error(
                 `Module "${definition.id}", table "${table.name}": undeclared columns ${unknown.join(', ')}`,
             );
         }
-        if (table.placeColumns !== undefined && table.placeKey === undefined) {
-            throw new Error(`Module "${definition.id}", table "${table.name}": placeColumns needs placeKey`);
+        if (table.adColumns !== undefined && table.adKey === undefined) {
+            throw new Error(`Module "${definition.id}", table "${table.name}": adColumns needs adKey`);
         }
-        checkValueColumn(definition, table, 'zoneValue', ZONE_BOUNDS_COLUMNS);
-        checkValueColumn(definition, table, 'weekValue', WEEK_GRID_COLUMNS);
     }
 }
 
@@ -160,11 +138,13 @@ export function createCatalog(definitions: readonly RegisteredModule[] = MVP_MOD
         },
 
         describe(quality) {
-            const { language, placeCount, coverage } = quality.profile;
+            const { language, adCount, advertiserCount, activeCount, coverage } = quality.profile;
             return {
                 dataset: {
                     language,
-                    placeCount,
+                    adCount,
+                    advertiserCount,
+                    activeCount,
                     coverage: Object.fromEntries(
                         Object.entries(coverage).map(([k, v]) => [k, round2(v)]),
                     ) as DatasetProfile['coverage'],
@@ -198,11 +178,11 @@ export function createCatalog(definitions: readonly RegisteredModule[] = MVP_MOD
             return 'status' in prepared ? prepared : undefined;
         },
 
-        run(request, places, quality, store, collection = COMPLETE_COLLECTION) {
+        run(request, ads, quality, store, context = {}) {
             const prepared = prepare(request, quality, store);
             if ('status' in prepared) return prepared;
             const { definition, runId, params } = prepared;
-            const result = definition.run(places, params, { profile: quality.profile, collection });
+            const result = definition.run(ads, params, { profile: quality.profile, ...context });
             // A result that breaks its declared schema is a bug, not a user error (FR-007).
             definition.resultSchema.parse(result);
             store.add(runId, definition.id, result, params as Record<string, unknown>);

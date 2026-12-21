@@ -1,12 +1,12 @@
 import type { DataProvenance } from '../acquire/types.js';
 import type { Composition } from '../compose/index.js';
-import type { Place, QualityReport } from '../data/types.js';
+import type { Ad, QualityReport } from '../data/types.js';
 import type { Catalog } from '../modules/catalog.js';
 import type { RenderedReport } from '../render/index.js';
 import type { SpendingCap } from './budget.js';
 import { chargeDelivered, chargePlan, type ChargeLine, type ChargeLogger, type Charger } from './charge.js';
 import { OUTPUT } from './constants.js';
-import { buildPlacesDetail } from './details.js';
+import { buildAdsDetail } from './details.js';
 import type { OutputStore } from './store.js';
 import { buildSummary, summaryBytes, type RunSummary } from './summary.js';
 
@@ -31,7 +31,7 @@ export interface DeliveryInput {
     question?: string;
     composition: Composition;
     report: RenderedReport;
-    places: readonly Place[];
+    ads: readonly Ad[];
     quality: QualityReport;
     provenance: DataProvenance;
     cap: SpendingCap;
@@ -56,7 +56,7 @@ export type DeliveryOutcome =
       };
 
 /**
- * Stage 8 (spec 006): report.html → places.json → summary → charge → status message. Nothing is charged unless the
+ * Stage 8 (spec 006): report.html → ads.json → summary → charge → status message. Nothing is charged unless the
  * three outputs are saved (FR-011); a charging error does not fail the run (FR-015).
  */
 export async function deliverReport(input: DeliveryInput, deps: DeliveryDeps): Promise<DeliveryOutcome> {
@@ -65,9 +65,9 @@ export async function deliverReport(input: DeliveryInput, deps: DeliveryDeps): P
     let detailsBytes: number;
     try {
         await output.saveRecord(OUTPUT.reportKey, input.report.html, OUTPUT.reportContentType);
-        const details = buildPlacesDetail(input);
+        const details = buildAdsDetail(input);
         if (details.trimmed) {
-            logger.warning(`places.json over ${OUTPUT.detailsMaxBytes} bytes: serviceHours and attributes left out.`);
+            logger.warning(`ads.json over ${OUTPUT.detailsMaxBytes} bytes: reach breakdowns left out.`);
         }
         await output.saveRecord(OUTPUT.detailsKey, details.json, OUTPUT.detailsContentType);
         detailsBytes = Buffer.byteLength(details.json, 'utf8');
@@ -75,7 +75,7 @@ export async function deliverReport(input: DeliveryInput, deps: DeliveryDeps): P
             report: await output.publicUrl(OUTPUT.reportKey),
             details: await output.publicUrl(OUTPUT.detailsKey),
         };
-        summary = buildSummary({ ...input, placesAnalyzed: input.places.length, urls });
+        summary = buildSummary({ ...input, adsAnalyzed: input.ads.length, urls });
         await output.pushSummary(summary);
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
@@ -83,7 +83,7 @@ export async function deliverReport(input: DeliveryInput, deps: DeliveryDeps): P
         return { status: 'failed', message: `Saving the report failed: ${message}` };
     }
 
-    const plan = chargePlan(input.places.length, input.composition.runs.length, charger);
+    const plan = chargePlan(input.ads.length, input.composition.runs.length, charger);
     let charged: ChargeLine[];
     if (charger.pricing().payPerEvent) {
         charged = await chargeDelivered(plan, charger, deps.runId, logger);
@@ -98,7 +98,7 @@ export async function deliverReport(input: DeliveryInput, deps: DeliveryDeps): P
     }
 
     try {
-        await output.setStatus(`Report ready: ${input.places.length} places analyzed. ${summary.reportUrl}`, true);
+        await output.setStatus(`Report ready: ${input.ads.length} ads analyzed. ${summary.reportUrl}`, true);
     } catch (err) {
         logger.warning('Could not set the status message.', {
             error: err instanceof Error ? err.message : String(err),

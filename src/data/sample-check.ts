@@ -6,8 +6,7 @@ const REQUIRED_FIELDS =
     'ad id, page id, page name, start date and snapshot (curious_coder/facebook-ads-library-scraper or apify/facebook-ads-scraper output)';
 
 export type SampleCheckResult =
-    | { ok: true; sampled: number; validRows: number; format: RawFormat }
-    | { ok: false; rejection: RejectedResult };
+    { ok: true; sampled: number; validRows: number; format: RawFormat } | { ok: false; rejection: RejectedResult };
 
 export function percent(ratio: number): string {
     return `${Math.round(ratio * 100)}%`;
