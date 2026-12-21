@@ -9,11 +9,11 @@ export type Tier = (typeof TIERS)[number];
 export type TierPrices = Readonly<Record<Tier, number>>;
 
 export const PRICES = Object.freeze({
-    /** Date of the price list (spec 001 M1; decided by Claude on Marco's delegation of 2026-12-21). */
+    /** Date of the price list (spec 001 M1; raised before launch: Marco asked for firm prices on 2026-12-21). */
     listedAt: '2026-12-21',
     events: Object.freeze({
-        report: Object.freeze({ FREE: 0.1, BRONZE: 0.1, SILVER: 0.08, GOLD: 0.06 }) as TierPrices,
-        adAnalyzed: Object.freeze({ FREE: 0.002, BRONZE: 0.002, SILVER: 0.0018, GOLD: 0.0016 }) as TierPrices,
+        report: Object.freeze({ FREE: 0.2, BRONZE: 0.2, SILVER: 0.17, GOLD: 0.14 }) as TierPrices,
+        adAnalyzed: Object.freeze({ FREE: 0.004, BRONZE: 0.004, SILVER: 0.0036, GOLD: 0.0032 }) as TierPrices,
     }),
     /** Share of the event revenue paid to the developer (Apify keeps 20%). */
     developerShare: 0.8,

@@ -20,6 +20,7 @@ Features follow spec-kit: specify → plan → tasks → implement. Marco delega
 - `npx tsx scripts/render-preview.ts` — preview reports in `out/`, no LLM, no network
 - `NODE_USE_ENV_PROXY=1 npx tsx scripts/real-runs.ts --confirm-paid-run [--skip-push] [--diagnostics] [n|S1|S2]` — builds the private actor and runs the real questions; paid: check the cap in `docs/spese.md` first and log the cost there
 - `npx tsx scripts/pricing/build-tables.ts` — regenerates the price tables (prices in `scripts/pricing/prices.ts`)
+- `NODE_USE_ENV_PROXY=1 npx tsx scripts/launch.ts <setup|test-tasks|publish|tasks|check> --confirm` — Store page, prices and public tasks via API (`docs/lancio.md`); `test-tasks` is paid
 - `npx tsx scripts/telemetry-report.ts --from YYYY-MM` — telemetry export and summary
 
 ## Layout

@@ -15,18 +15,18 @@ import {
 describe('pricing tables', () => {
     it('matches hand-computed totals for 100 ads on the free plan', () => {
         const search = costEstimate(100, 'search', 'FREE');
-        // 0.10 + 100 × 0.002 = 0.30 events; (100 + 30) × 0.00075 + 0.00005 scraper; LLM 10 × 0.0033 + 0.001 start.
-        expect(search.eventsUsd).toBeCloseTo(0.3, 6);
+        // 0.20 + 100 × 0.004 = 0.60 events; (100 + 30) × 0.00075 + 0.00005 scraper; LLM 10 × 0.0053 + 0.001 start.
+        expect(search.eventsUsd).toBeCloseTo(0.6, 6);
         expect(search.scraperUsd).toBeCloseTo(0.09755, 6);
-        expect(search.customerTotalUsd).toBeCloseTo(0.45155, 6);
-        expect(costEstimate(100, 'dataset', 'FREE').customerTotalUsd).toBeCloseTo(0.354, 6);
+        expect(search.customerTotalUsd).toBeCloseTo(0.75155, 6);
+        expect(costEstimate(100, 'dataset', 'FREE').customerTotalUsd).toBeCloseTo(0.654, 6);
     });
 
     it('matches hand-computed developer margins', () => {
-        // GOLD, 20 ads, search: 0.8 × (0.06 + 0.032) − (0.0025 + 0.0001) = 0.0710.
-        expect(costEstimate(20, 'search', 'GOLD').operatorNetUsd).toBeCloseTo(0.071, 6);
-        // BRONZE, 500 ads, dataset: 0.8 × 1.10 − 0.0014 = 0.8786.
-        expect(costEstimate(500, 'dataset', 'BRONZE').operatorNetUsd).toBeCloseTo(0.8786, 6);
+        // GOLD, 20 ads, search: 0.8 × (0.14 + 0.064) − (0.0025 + 0.0001) = 0.1606.
+        expect(costEstimate(20, 'search', 'GOLD').operatorNetUsd).toBeCloseTo(0.1606, 6);
+        // BRONZE, 500 ads, dataset: 0.8 × 2.20 − 0.0014 = 1.7586.
+        expect(costEstimate(500, 'dataset', 'BRONZE').operatorNetUsd).toBeCloseTo(1.7586, 6);
         expect(costEstimate(100, 'search', 'FREE').operatorNetUsd).toBe(0);
     });
 
@@ -43,7 +43,7 @@ describe('pricing tables', () => {
     });
 
     it('sets the minimum spending limit to a 10-ad report', () => {
-        expect(MINIMAL_MAX_TOTAL_CHARGE_USD).toBe(0.12);
+        expect(MINIMAL_MAX_TOTAL_CHARGE_USD).toBe(0.24);
     });
 
     it('replaces only the marked block', () => {

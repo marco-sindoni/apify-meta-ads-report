@@ -115,7 +115,7 @@ Chi ha già un dataset di uno dei due scraper supportati passa il suo ID e paga 
 - **FR-018**: Scelta dei moduli, impaginazione OpenUI, correzione e riserva come nel primo actor (scelta in due passi, riparazione nel codice, impaginazione standard se l'LLM sbaglia), con descrizioni e regole riscritte per gli annunci.
 - **FR-019**: Il report è autosufficiente, in italiano o inglese, senza immagini né script esterni; ogni testo degli annunci è sottoposto a escape; i link vanno alla Ad Library o al dominio di destinazione, con `rel="noopener noreferrer"`. La mappa del primo actor non c'è.
 - **FR-020**: Output: `report.html` e `ads.json` nel key-value store, un riepilogo nel dataset (schema v1, solo dati), come nel primo actor.
-- **FR-021**: Eventi a pagamento, addebitati solo dopo aver salvato i tre output: `report` (una volta per run) e `ad-analyzed` (uno per annuncio analizzato). Prezzi per piano dello Store (FREE / Starter / Scale / Business): `report` 0,10 / 0,10 / 0,08 / 0,06 $; `ad-analyzed` 0,002 / 0,002 / 0,0018 / 0,0016 $.
+- **FR-021**: Eventi a pagamento, addebitati solo dopo aver salvato i tre output: `report` (una volta per run) e `ad-analyzed` (uno per annuncio analizzato). Prezzi per piano dello Store (FREE / Starter / Scale / Business): `report` 0,20 / 0,20 / 0,17 / 0,14 $; `ad-analyzed` 0,004 / 0,004 / 0,0036 / 0,0032 $ (listino definitivo della spec 002).
 - **FR-022**: Telemetria anonima come nel primo actor (spenta di default, dataset mensile dell'operatore con prefisso proprio, nessun dato degli annunci).
 
 ### Key Entities
