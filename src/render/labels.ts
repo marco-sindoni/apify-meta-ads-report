@@ -134,6 +134,7 @@ const COLUMN_KINDS: Record<string, LabelKind> = {
     angle: 'angle',
     topAngle: 'angle',
     format: 'format',
+    topFormat: 'format',
     platforms: 'platform',
     country: 'country',
     topCountry: 'country',

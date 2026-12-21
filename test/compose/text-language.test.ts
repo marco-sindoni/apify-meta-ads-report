@@ -2,27 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { foreignLanguage } from '../../src/compose/layout/text-language.js';
 
 describe('foreignLanguage (spec 012: every report text in its own language)', () => {
-    it.each(['Leads found', 'Relative to the places found', 'Declared hours', 'Score', 'Name', 'Open on Sunday'])(
+    it.each(['Ads found', 'Relative to the ads found', 'Longest running ads', 'Share', 'Name', 'Women and men'])(
         'English in an Italian report: %s',
         (text) => expect(foreignLanguage(text, 'it')).toBe('en'),
     );
 
-    it.each(['Farmacie senza sito web', 'Nome', 'Punteggio', 'Fasce scoperte', 'Aperte la domenica'])(
+    it.each(['Annunci senza offerta', 'Nome', 'Copertura', 'Inserzionisti a confronto', 'In corso da un mese'])(
         'Italian in an English report: %s',
         (text) => expect(foreignLanguage(text, 'en')).toBe('it'),
     );
 
     it.each([
-        ['it', 'Lead prioritari'],
-        ['it', '{{leads.metrics.leadCount}} lead trovati su {{leads.metrics.placesAnalyzed}} attività'],
-        ['it', 'Top {{density.params.topK}} zone'],
+        ['it', 'Panoramica competitor'],
+        ['it', '{{longevity.metrics.activeAds}} annunci su {{advertisers.metrics.adsAnalyzed}}'],
+        ['it', 'Top {{longevity.params.topK}} per durata'],
         ['it', 'Rating medio'],
-        ['it', 'Zone sotto-servite'],
-        ['en', 'Restaurants without a website'],
+        ['it', 'Video e caroselli'],
+        ['en', 'Ads without an offer'],
         ['en', 'Top pick: La Pergola is open late'],
-        ['en', 'Pizza places to call'],
+        ['en', 'Brands to watch'],
         ['it', ''],
-        ['it', '{{hours.metrics.topBand}}'],
+        ['it', '{{longevity.metrics.activeAds}}'],
     ])('%s report, own language or loanwords: %s', (language, text) => {
         expect(foreignLanguage(text, language)).toBeUndefined();
     });

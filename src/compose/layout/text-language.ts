@@ -3,7 +3,7 @@ import { stripPlaceholders } from './placeholders.js';
 /**
  * Wrong-language check for the texts the LLM writes (spec 012, rule "every report fully in its own language").
  * Deterministic and offline: two small lexicons of common words that exist in only one of the two languages the
- * report texts support. Loanwords used in both (lead, top, web, rating, email, report...) and words spelled the same
+ * report texts support. Loanwords used in both (lead, top, web, competitor, rating, email, report...) and words spelled the same
  * in both (zone, media, solo, come, dove...) are in neither list, and
  * words in no list are ignored, so names and data words never count.
  */
@@ -23,7 +23,7 @@ const ENGLISH = new Set(
     revenue price prices income ad ads advertiser advertisers advertise running started launched launch
     launches longest shortest offer offers discount discounts shipping month months quarter year years men women age
     ages country countries reach reached formats platforms message messages angle angles landing page pages share
-    competitor competitors their recent recently audience people`.split(/\s+/),
+    their recent recently audience people`.split(/\s+/),
 );
 
 const ITALIAN = new Set(

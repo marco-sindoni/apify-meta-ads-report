@@ -165,6 +165,8 @@ async function main(argv: string[]): Promise<number> {
 
             const composition = logData(log, 'Composition summary') ?? {};
             const scraperRunId = logData(log, 'Data acquired')?.scraperRunId;
+            // The usage of a run is final some seconds after its end.
+            if (typeof scraperRunId === 'string') await new Promise((done) => setTimeout(done, 20_000));
             const scraper = typeof scraperRunId === 'string' ? await client.run(scraperRunId).get() : undefined;
             const stats = (full?.stats ?? {}) as { durationMillis?: number; memMaxBytes?: number };
             const selection = String((composition.origin as { selection?: string } | undefined)?.selection ?? '');

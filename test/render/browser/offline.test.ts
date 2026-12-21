@@ -21,6 +21,8 @@ describe('self-contained report offline', () => {
         for (const expected of ['Report sugli annunci dei concorrenti', 'Cosa promettono i concorrenti', 'Offerte'])
             expect(text).toContain(expected);
         expect(await r.page.locator('.r-hbar-row').count()).toBeGreaterThan(3);
+        await r.page.getByRole('tab', { name: 'Leve' }).click();
+        expect(await r.page.locator('.r-pie path, .r-pie .r-legend li').count()).toBeGreaterThan(3);
         await r.page.getByRole('tab', { name: 'Annunci' }).click();
         expect(await r.page.locator('.r-table tbody tr').count()).toBeGreaterThan(5);
         expect(await r.page.locator('.r-unavailable').count()).toBe(0);

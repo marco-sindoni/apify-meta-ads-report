@@ -195,7 +195,9 @@ describe('messages of the two steps', () => {
             catalog.describe(italian.quality),
             buildAdvertiserList(italian.ads),
         );
-        expect(system?.content).toContain('Use "explore" only for parts that no other module answers');
+        expect(system?.content).toContain(
+            'Use "explore" for a list, a grouping or a sort of ads that no other module answers',
+        );
         const sent = payload(context!.content);
         expect(Object.keys(sent)).toEqual(['catalog', 'advertisers']);
         for (const module of sent.catalog.modules)

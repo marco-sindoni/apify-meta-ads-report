@@ -8,7 +8,7 @@ export const COMPOSE_CONFIG = Object.freeze({
     PARAMS_INPUT_CAP: 4000,
     PARAMS_MAX_OUTPUT: 500,
     /** Below the 2,048-token output cap of the Apify OpenRouter proxy. */
-    LAYOUT_MAX_OUTPUT: 1500,
+    LAYOUT_MAX_OUTPUT: 2000,
     CALL_TIMEOUT_MS: 45_000,
     /** Worst case of spec 011: 2 (step 1) + 4 (step 2) + 2 (corrections) + 2 (layout). */
     MAX_LLM_CALLS: 10,

@@ -50,10 +50,9 @@ export const QUESTIONS: readonly RealQuestion[] = [
         data: 'gymshark',
         language: 'en',
         question: 'Show me the video ads that have been running for at least 60 days',
-        expected: 'explore con video e almeno 60 giorni (o longevity con 60 giorni)',
+        expected: 'explore con video e almeno 60 giorni',
         check: (s) =>
-            runs(s, 'explore').some((r) => list(r.params.formats).includes('video') && r.params.minDays === 60) ||
-            runs(s, 'longevity').some((r) => r.params.minDays === 60),
+            runs(s, 'explore').some((r) => list(r.params.formats).includes('video') && r.params.minDays === 60),
     },
     {
         data: 'gymshark',
